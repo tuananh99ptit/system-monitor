@@ -2,6 +2,7 @@
 #include "dashboard_widget.h"   
 #include "top_toolbar.h"        
 #include "socket_client.h"
+
 #include <QDebug>
 #include <QVBoxLayout>
 #include <QWidget>
@@ -29,6 +30,11 @@ MainWindow::MainWindow(QWidget* parent)
 
     connect(socketClient_, &SocketClient::statusReceived,   // When SocketClient receives new data from IPC
             dashboard_, &DashboardWidget::updateStatus);    // Forward data to DashboardWidget (without using the socket directly)
+    
+    connect(socketClient_, &SocketClient::servicedError,    // When a connection error occurs or no data is available from the service
+            this, [](const QString& msg) {                  // Log a warning for easier debugging during testing
+                qWarning() << msg;
+            });
 
     socketClient_->connectToService();                      // Start the connection / worker thread to the monitor service
 }   

@@ -1,52 +1,46 @@
 #include "socket_client.h"
 
-// Khởi tạo UnixSocketClient với socket path và ClientData dùng chung
+// Initialize UnixSocketClient with the socket path and shared ClientData
 SocketClient::SocketClient(const QString& socketPath, QObject* parent)
-    :QObject(parent), client_(clientData_, socketPath.toStdString()) {}
+    : QObject(parent), client_(clientData_, socketPath.toStdString()) {}
 
 SocketClient::~SocketClient() {
-    // Đảm bảo dừng luồng nền trước khi hủy đối tượng
+    // Ensure the background thread is stopped before destroying the object
     disconnectFromService();
 }
 
 bool SocketClient::connectToService() {
-    if(client_.isRunning()) {
-        // Báo trạng thái đang kết nối
-        emit connectionStatusChanged(QStringLiteral("Connected to IPC service"));
+    // Avoid duplicate startups if already running
+    if (client_.isRunning()) {
         return true;
     }
 
-    // Khởi chạy background thread kết nối Unix socket
-    const bool started = client_.start();
-    if(started) {
-        // Trạng thái hoạt động
-        emit connectionStatusChanged(QStringLiteral("IPC client started (/tmp/system_monitor.sock)"));
-    } else {
-        // Báo lỗi nếu không khởi chạy được
-        emit connectionStatusChanged(QStringLiteral("Failed to start IPC client"));
+    // Start connecting to the Monitor Service and receiving background data
+    const bool check_ok = client_.start();
+    if (!check_ok) {
+        // Report error if startup fails
+        emit servicedError(QStringLiteral("Cannot start IPC client to Monitor Service"));
     }
-    return started;
+    return check_ok;
 }
 
 void SocketClient::disconnectFromService() {
-    // Chỉ gọi stop() khi luồng đang hoạt động
-    if(client_.isRunning()) {
-        // Dừng thread và đóng socket FD an toàn
+    // Only stop if the client is currently running
+    if (client_.isRunning()) {
+        // Safely stop the background thread and close the socket
         client_.stop();
-        // Cập nhật trạng thái ngắt kết nối
-        emit connectionStatusChanged(QStringLiteral("Disconnected from IPC Service"));
     }
 }
 
-void SocketClient::requestStatus(){
-    // Chưa nhận frame dữ liệu nào từ server
-    if(!clientData_.hasData()) {
-        // Báo đang chờ dữ liệu
-        emit connectionStatusChanged(QStringLiteral("Waiting for data from monitor service..."));
+void SocketClient::requestStatus() {
+    // Check whether any data has been received from the service yet
+    if (!clientData_.hasData()) {
+        // Report that no real data is available yet
+        emit servicedError(QStringLiteral("No data received from Monitor Service yet"));
         return;
     }
-    // Lấy bản sao dữ liệu thread-safe từ base MonitorData
+
+    // Retrieve a snapshot copy of the real system metrics from ClientData
     const SystemInfo info = clientData_.Get();
-    // Phát signal để DashboardWidget cập nhật giao diện
     emit statusReceived(info);
 }

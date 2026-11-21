@@ -1,40 +1,43 @@
 #pragma once
+
 #include "client_data.h"
 #include "monitor_data.h"
 #include "unix_socket_client.h"
+
 #include <QObject>
 #include <QString>
 
 class SocketClient : public QObject {
-    // Bật Meta-Object để dùng signals và kết nối slot
+    // Enable Meta-Object system to use signals and slot connections
     Q_OBJECT;
+
 public:
-    // Khởi tạo wrapper IPC gắn với QObject parent
+    // Initialize the IPC wrapper attached to the QObject parent
     explicit SocketClient(const QString& socketPath = QStringLiteral("/tmp/system_monitor.sock"), QObject* parent = nullptr);
 
-    // Dừng luồng socket an toàn khi hủy wrapper
-    ~SocketClient()override;
+    // Safely stop the socket thread when destroying the wrapper
+    ~SocketClient() override;
 
-    // Khởi động kết nối / worker thread tới service
+    // Start the connection / worker thread to the Monitor Service via Unix socket
     bool connectToService();
 
-    // Dừng kết nối và giải phóng worker thread
+    // Disconnect and stop the UnixSocketClient worker
     void disconnectFromService();
 
-    // Đọc trạng thái mới nhất từ ClientData và phát signal
+    // Read the latest real data from ClientData and emit the statusReceived signal
     void requestStatus();
 
 signals:
-    // Phát dữ liệu SystemInfo sang cho DashboardWidget
+    // Emit SystemInfo data to DashboardWidget
     void statusReceived(const SystemInfo& info);
 
-    // Thông báo trạng thái kết nối IPC tới UI
-    void connectionStatusChanged(const QString& status);
+    // Emit error/status messages when no data is available yet
+    void servicedError(const QString& message);
 
 private:
-    // Lưu dữ liệu thread-safe nhận từ IPC layer
+    // Thread-safe data container for the IPC client side
     ClientData clientData_;
 
-    // Client Unix domain socket tái sử dụng từ Phase 4
+    // Low-level socket client object handling IPC communication
     UnixSocketClient client_;
 };

@@ -49,7 +49,3 @@ void DashboardWidget::updateStatus(const SystemInfo& info) {
         info.processCount                                              // Process count from service/IPC
     );
 }
-
-void DashboardWidget::onRefreshRequested() {
-    ++refreshCount;
-}

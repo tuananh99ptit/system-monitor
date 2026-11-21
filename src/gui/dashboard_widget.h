@@ -17,8 +17,6 @@ public:
     void updateMetrics(int cpuPercent, int memoryPercent, int diskPercent, int processCount);
 
 public slots:
-    // Slot triggered when the Refresh button on the toolbar is clicked
-    void onRefreshRequested();
 
     // Update CPU, Memory, Disk, and Process metrics from SystemInfo
     void updateStatus(const SystemInfo& info);
@@ -35,7 +33,4 @@ private:
 
     // Label displaying total process count
     QLabel* processLabel_ = nullptr;
-
-    // Count the number of refreshes to generate test data
-    int refreshCount = 0;
 };
