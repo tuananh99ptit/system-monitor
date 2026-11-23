@@ -5,8 +5,10 @@ add_library(gui_lib STATIC
     dashboard_widget.h
     top_toolbar.cpp
     top_toolbar.h
-    socket_client.h
     socket_client.cpp
+    socket_client.h
+    socket_worker.cpp
+    socket_worker.h
 )
 
 target_include_directories(gui_lib PUBLIC
@@ -14,6 +16,7 @@ target_include_directories(gui_lib PUBLIC
 )
 
 target_link_libraries(gui_lib PUBLIC
+    Qt6::Core
     Qt6::Widgets
     ipc_lib
 )
