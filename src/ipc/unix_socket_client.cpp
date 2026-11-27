@@ -1,75 +1,76 @@
-#include "unix_socket_client.h"
-#include "protocol.h"
+#include "unix_socket_client.h" // Declares the UnixSocketClient class
+#include "protocol.h"           // Provides ipc::Protocol to frame requests and parse responses
 
-#include <chrono>
-#include <cstring>
-#include <iostream>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <unistd.h>
+#include <chrono>       // Provides std::chrono::milliseconds for the wait interval and backoff
+#include <cstring>      // Provides std::memset and std::strncpy for sockaddr_un
+#include <iostream>     // Provides std::cout, std::cerr and perror()
+#include <sys/socket.h> // Provides socket(), connect(), shutdown()
+#include <sys/un.h>     // Defines struct sockaddr_un for Unix Domain Socket
+#include <unistd.h>     // Provides close()
+#include <vector>       // Provides std::vector holding ipc::ProcessEntry
 
-// Constructor: Initialize socket path and store reference to the ClientData cache
+// Constructor: stores the socket path and a reference to the shared ClientData
 UnixSocketClient::UnixSocketClient(ClientData& clientData, const std::string& socketPath)
     : socketPath_(socketPath), clientData_(clientData) {}
 
-// Destructor: Automatically call stop() to clean up the thread and close the socket safely following RAII
+// Destructor: automatically calls stop() to stop the background thread and close the socket per RAII
 UnixSocketClient::~UnixSocketClient() {
     stop();
 }
 
-// Start client method: set the running flag and launch the background socketThread_
+// Start the client's background communication thread
 bool UnixSocketClient::start() {
-    // If already running, do not restart
-    if(running_.load()) {
+    // If the thread is already running, don't create another one
+    if (running_.load()) {
         return true;
     }
-    // Set the loop control flag - Set running_ = true before creating the thread to avoid a race condition when entering run()
+
+    // Set running_ = true before creating the std::thread to avoid a race condition when entering run()
     running_.store(true);
 
-    // Initialize std::thread to run the private member method UnixSocketClient::run on 'this' object
+    // Launch the UnixSocketClient::run member function on the background thread
     socketThread_ = std::thread(&UnixSocketClient::run, this);
     return true;
 }
 
-// Safely stop the background communication thread (Graceful Shutdown)
+// Stop the background thread safely (Graceful Shutdown)
 void UnixSocketClient::stop() {
-    // Lower running_ flag to false; if already stopped, join the thread and return
-    if(!running_.exchange(false)) {
-        if(socketThread_.joinable()) {
+    // Lower running_ to false; if it was already false, join (if needed) and return
+    if (!running_.exchange(false)) {
+        if (socketThread_.joinable()) {
             socketThread_.join();
         }
         return;
     }
 
-    // Lock mutex to protect the file descriptor and proactively call shutdown() to immediately wake up any blocked recv() or connect() in run()
+    // Lock fdMutex_ and call shutdown() to wake it up immediately if it's blocked in recv()/connect()
     {
         std::lock_guard<std::mutex> lock(fdMutex_);
-        if(socketFd_ >= 0) {
+        if (socketFd_ >= 0) {
             shutdown(socketFd_, SHUT_RDWR);
         }
     }
 
-    // Wait for the background worker thread to finish completely before reclaiming thread resources
-    if(socketThread_.joinable()) {
+    // Wait for the background thread to fully finish before closing the socket descriptor
+    if (socketThread_.joinable()) {
         socketThread_.join();
     }
 
-    // Completely close the File Descriptor after the background thread has stopped
+    // Close the socket descriptor after the background thread has fully stopped
     closeSocket();
     std::cout << "[Client] Socket thread stopped safely.\n";
 }
 
-// Check the running status of the Client thread
+// Check whether the client thread is running
 bool UnixSocketClient::isRunning() const {
     return running_.load();
 }
 
-// Establish a connection to the Monitor Service via Unix Domain Socket
+// Connect to the Monitor Service via Unix Domain Socket
 bool UnixSocketClient::connectToServer() {
-
-    // Request the OS to allocate an AF_UNIX Socket File Descriptor
+    // Create a stream socket in the AF_UNIX address family
     int fd = socket(AF_UNIX, SOCK_STREAM, 0);
-    if(fd < 0) {
+    if (fd < 0) {
         perror("[Client Error] Failed to create socket");
         return false;
     }
@@ -80,25 +81,24 @@ bool UnixSocketClient::connectToServer() {
     addr.sun_family = AF_UNIX;
     std::strncpy(addr.sun_path, socketPath_.c_str(), sizeof(addr.sun_path) - 1);
 
-    // Call connect() to connect to the Service's socket file
-    // If connection fails, close the newly created fd
-    if (connect(fd, reinterpret_cast<struct sockaddr*>(&addr), sizeof(addr)) < 0){
+    // Connect to the Monitor Service's socket file; on failure, close the fd and return false
+    if (connect(fd, reinterpret_cast<struct sockaddr*>(&addr), sizeof(addr)) < 0) {
         perror("[Client Error] Failed to connect to Server (Monitor Service not running?)");
         close(fd);
         return false;
     }
 
-    // Store the valid File Descriptor in the member variable under mutex protection
+    // Store the valid socket descriptor in socketFd_ under the protection of fdMutex_
     {
         std::lock_guard<std::mutex> lock(fdMutex_);
         socketFd_ = fd;
     }
 
-     std::cout << "[Client] Connected to Server at: " << socketPath_ << "\n";
-     return true;
+    std::cout << "[Client] Connected to Server at: " << socketPath_ << "\n";
+    return true;
 }
 
-// Safely close the File Descriptor
+// Close the socket descriptor safely under the mutex
 void UnixSocketClient::closeSocket() {
     std::lock_guard<std::mutex> lock(fdMutex_);
     if (socketFd_ >= 0) {
@@ -107,50 +107,70 @@ void UnixSocketClient::closeSocket() {
     }
 }
 
-// Main loop running on the background thread following a periodic Request / Response model
+// Main loop of the background thread: shares a single socket connection to request both get_status and get_processes
 void UnixSocketClient::run() {
-    while(running_.load()) {
-        // Connection loop: If not yet connected to the Service, retry every second
-        if(!connectToServer()) {
-            for (int i = 0; i < 10  && running_.load(); ++i) {
+    while (running_.load()) {
+        // If not yet connected to the service, wait 1 second (10 x 100ms) and retry
+        if (!connectToServer()) {
+            for (int i = 0; i < 10 && running_.load(); ++i) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(100));
             }
             continue;
         }
 
-        // Request/Response communication loop once connected successfully
-        while(running_.load()) {
-            // Step 1: Create JSON Request message containing {"type":"get_status"}
-            std::string request = ipc ::Protocol ::CreateGetStatusRequest();
-
-            // Step 2: Send Request message to the Service via socket
-            if(!ipc::Protocol::SendMessage(socketFd_, request)) {
-                std::cerr << "[Client Error] Connection lost while sending Request.\n";
-                break;          // Exit loop if sending fails
+        // Data exchange loop once successfully connected to the server
+        while (running_.load()) {
+            // 1. Build and send the request {"type":"get_status"} on the current socket connection
+            std::string statusRequest = ipc::Protocol::CreateGetStatusRequest();
+            if (!ipc::Protocol::SendMessage(socketFd_, statusRequest)) {
+                std::cerr << "[Client Error] Connection lost while sending get_status Request.\n";
+                break; // Connection lost -> exit the inner loop to try reconnecting
             }
 
-            // Step 3: Wait to receive Response message from the Service (Blocking data read)
-            std::string response;
-            if(!ipc::Protocol::ReceiveMessage(socketFd_, response)){
-                std::cerr << "[Client] Server closed the connection.\n";
-                break;          // Exit loop when Server disconnects
+            // 2. Receive the JSON response for get_status from the server
+            std::string statusResponse;
+            if (!ipc::Protocol::ReceiveMessage(socketFd_, statusResponse)) {
+                std::cerr << "[Client] Server closed the connection during get_status.\n";
+                break; // Server closed the connection -> exit the inner loop
             }
 
-            // Step 4: Decode JSON Response string into StatusPayload struct and update ClientData
+            // 3. Parse the JSON response into StatusPayload and store it in ClientData
             ipc::StatusPayload parsedStatus{};
-            if(ipc::Protocol::ParseStatusRespone(response, parsedStatus)) {
-                // Safely update data into cache for Main Thread to draw UI
+            if (ipc::Protocol::ParseStatusRespone(statusResponse, parsedStatus)) {
                 clientData_.update(parsedStatus);
             } else {
-                std::cerr << "[Client Warning] Failed to parse JSON Response.\n";
+                std::cerr << "[Client Warning] Failed to parse get_status JSON Response.\n";
             }
 
-            // Step 5: Sleep for 1 second before sending the next request (split into 10 ticks of 100ms for fast stop responsiveness)
+            // 4. Then send the request {"type":"get_processes"} on the SAME socketFd_ (no new connection opened)
+            std::string procRequest = ipc::Protocol::CreateGetProcessesRequest();
+            if (!ipc::Protocol::SendMessage(socketFd_, procRequest)) {
+                std::cerr << "[Client Error] Connection lost while sending get_processes Request.\n";
+                break; // Send error -> exit the inner loop to reconnect
+            }
+
+            // 5. Receive the JSON array response of processes from the server
+            std::string procResponse;
+            if (!ipc::Protocol::ReceiveMessage(socketFd_, procResponse)) {
+                std::cerr << "[Client] Server closed the connection during get_processes.\n";
+                break; // Connection lost -> exit the inner loop
+            }
+
+            // 6. Parse the JSON process array into vector<ProcessEntry> and update ClientData
+            std::vector<ipc::ProcessEntry> parsedProcesses;
+            if (ipc::Protocol::ParseProcessesResponse(procResponse, parsedProcesses)) {
+                clientData_.updateProcesses(parsedProcesses);
+            } else {
+                std::cerr << "[Client Warning] Failed to parse get_processes JSON Response.\n";
+            }
+
+            // 7. Sleep 1 second (split into 10 x 100ms) before the next cycle so stop() responds quickly
             for (int i = 0; i < 10 && running_.load(); ++i) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(100));
             }
         }
-        // Close socket upon disconnection to prepare for reconnection in the outer loop
+
+        // Close the current socket before returning to the outer loop to retry connecting
         closeSocket();
     }
 }

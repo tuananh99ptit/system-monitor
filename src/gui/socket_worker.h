@@ -1,30 +1,36 @@
-#pragma once
+#pragma once // Ensures this header file is included only once per translation unit
 
-#include "monitor_data.h"               // Defines the SystemInfo struct shared between IPC and the GUI
-#include "socket_client.h"              // Reuses the SocketClient wrapper built in Task 4 & Task 5
+#include "monitor_data.h"         // Defines the SystemInfo struct shared between the data layer and the GUI
+#include "process_table_widget.h" // Defines the ProcessInfo struct for the process list displayed in the table
+#include "socket_client.h"        // Reuses the SocketClient class built in previous tasks
 
-#include <QObject>
-#include <QString>
-#include <atomic>                       // Uses std::atomic<bool> to stop the loop safely across threads
+#include <QObject> // Qt's foundational class for objects using the signals/slots mechanism and moveToThread
+#include <QString> // Qt's standard string type (used for the socket path and error messages)
+#include <atomic>  // Provides std::atomic<bool> for a thread-safe run flag
+#include <vector>  // Provides std::vector for passing the ProcessInfo list via signal
 
 class SocketWorker : public QObject {
-    Q_OBJECT                            // Enables the Meta-Object system to declare signals and slots
+    Q_OBJECT // Enable Qt's Meta-Object system to compile the signals and slots declarations
 
-public: 
+public:
+    // Do not pass a default parent so the object can easily have its thread affinity changed via moveToThread()
     explicit SocketWorker(const QString& socketPath = QStringLiteral("/tmp/system_monitor.sock"),
-                          QObject* parent = nullptr);       // No parent widget so moveToThread works easily
-    
-    ~SocketWorker() override = default;                     // Releases resources when the object is destroyed
+                          QObject* parent = nullptr);
+
+    ~SocketWorker() override = default;     // Default destructor, explicitly overriding QObject's virtual destructor
 
 public slots:
-    void process();                                         // Loop running on the worker thread to fetch and push periodic updates
-    void stop();                                            // Sets the stop flag from another thread safely
+    void process(); // Loop running on the background thread (QThread) to periodically fetch and push updated data
+    void stop();    // Set the stop flag safely from another thread (e.g., when closing the application)
+    void refreshNow(); // Request an immediate data refresh when the user presses Refresh
 
 signals:
-    void statusUpdated(const SystemInfo& info);             // Emits new data to the GUI thread via signal/slot
-    void workerError(const QString& message);               // Reports connection errors or errors during background execution
+    void statusUpdated(const SystemInfo& info);                       // Emit new overall metrics to the GUI thread via signal/slot
+    void processesUpdated(const std::vector<ProcessInfo>& processes); // Emit the new real process list to the GUI thread (Task 7)
+    void workerError(const QString& message);                         // Report connection errors or errors during background execution
 
 private:
-    QString socketPath_;                                    // Path to the Unix domain socket for monitor_service
-    std::atomic<bool> running_{false};                      // Control flag for the while loop in process()
+    QString socketPath_;                        // Path to the monitor_service Unix Domain Socket
+    std::atomic<bool> running_{false};          // Flag controlling the while loop in process(), thread-safe
+    std::atomic<bool> refreshRequested_{false}; // Flag indicating the user just pressed Refresh to refresh early
 };

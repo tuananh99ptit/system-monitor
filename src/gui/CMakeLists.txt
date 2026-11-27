@@ -9,6 +9,8 @@ add_library(gui_lib STATIC
     socket_client.h
     socket_worker.cpp
     socket_worker.h
+    process_table_widget.h
+    process_table_widget.cpp
 )
 
 target_include_directories(gui_lib PUBLIC

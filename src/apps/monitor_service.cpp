@@ -2,44 +2,45 @@
 #include "monitor_worker.h"
 #include "signal_handler.h"
 #include "unix_socket_server.h"
-#include "chrono"
-#include "iostream"
-#include "unistd.h"
+#include <chrono>
+#include <iostream>
+#include <unistd.h>
 
-int main () {
-    // 1. Install system signal handlers (SIGINT, SIGTERM) to support graceful process shutdown (systemd-ready)
-    if(!ShutdownSignal::Install()) {
+int main() {
+    // 1. Install system signal handlers (SIGINT, SIGTERM) to stop the service gracefully
+    if (!ShutdownSignal::Install()) {
         std::cerr << "[Service Error] Failed to install signal handlers\n";
-        return 1; 
-    }
-    // Print startup message with Process ID (PID) and Parent Process ID (PPID)
-    std::cout << "Monitor Service Started (pid=" << getpid() << ", ppid=" << getppid() << ")\n";
-
-    // 2. Initialize the shared central data store (Thread-safe MonitorData)
-    MonitorData monitorData;
-
-    // 3. Start the Worker thread to periodically read hardware metrics from /proc and write to monitorData
-    MonitorWorker worker(monitorData);
-    worker.Start();
-
-    // 4. Start the Socket Server Thread to listen for and serve Request/Response over Unix Domain Socket
-    UnixSocketServer server(monitorData, "/tmp/system_monitor.sock");
-    if(!server.start()) {
-        std::cerr << "[Service Error] Failed to start UnixSocketServer\n";
-        // Stop worker if the server fails to start
-        worker.Stop();
         return 1;
     }
 
-    // 5. Main Thread sleeps while waiting for the shutdown signal (zero CPU overhead, checks every second)
-    while(!ShutdownSignal::IsRequested()) {
+    // Print the PID and PPID of the service process for easy tracking/management
+    std::cout << "Monitor Service Started (pid=" << getpid() << ", ppid=" << getppid() << ")\n";
+
+    // 2. Initialize the thread-safe central data area
+    MonitorData monitorData;
+
+    // 3. Start the worker thread that periodically collects system metrics
+    MonitorWorker worker(monitorData);
+    worker.Start();
+
+    // 4. Start UnixSocketServer listening at /tmp/system_monitor.sock
+    // The handling of "get_status" and "get_processes" requests is inside UnixSocketServer
+    UnixSocketServer server(monitorData, "/tmp/system_monitor.sock");
+    if (!server.start()) {
+        std::cerr << "[Service Error] Failed to start UnixSocketServer\n";
+        worker.Stop(); // Stop the worker if the socket server fails to start
+        return 1;
+    }
+
+    // 5. The main thread sleeps waiting for a stop signal, checking every 1 second to save CPU
+    while (!ShutdownSignal::IsRequested()) {
         ShutdownSignal::SleepUnlessRequested(std::chrono::seconds(1));
     }
 
-    // 6. Upon receiving a stop signal (Ctrl+C / SIGTERM), perform a Graceful Shutdown in reverse order
+    // 6. Shut down in reverse order: stop the socket server first, then stop the worker
     std::cout << "\n[Service] Stopping process...\n";
-    server.stop(); // Stop the server network thread first
-    worker.Stop(); // Stop the hardware collection thread afterward
+    server.stop();
+    worker.Stop();
 
     std::cout << "Monitor Service stopped.\n";
     return 0;
