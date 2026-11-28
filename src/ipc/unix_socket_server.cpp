@@ -31,14 +31,24 @@ bool IsNumericPid(const char* name) {
 // Normalize the state character in /proc/<pid>/stat to a human-readable label for the GUI table
 std::string NormalizeProcessState(char rawState) {
     switch (rawState) {
-        case 'R': // Running / Runnable
+        case 'R':
             return "RUN";
-        case 'S': // Interruptible sleep
-        case 'D': // Uninterruptible disk sleep
+        case 'S':
             return "SLEEP";
-        case 'Z': // Zombie
+        case 'D':
+            return "DISK_SLEEP";
+        case 'I':
+            return "IDLE";
+        case 'Z':
             return "ZOMBIE";
-        default:  // Other states (e.g., T, t, X...) keep the original character
+        case 'T':
+            return "STOP";
+        case 't':
+            return "TRACE_STOP";
+        case 'X':
+        case 'x':
+            return "DEAD";
+        default:
             return std::string(1, rawState);
     }
 }

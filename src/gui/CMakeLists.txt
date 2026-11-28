@@ -11,6 +11,10 @@ add_library(gui_lib STATIC
     socket_worker.h
     process_table_widget.h
     process_table_widget.cpp
+    process_model.h
+    process_model.cpp
+    process_filter_proxy_model.h
+    process_filter_proxy_model.cpp
 )
 
 target_include_directories(gui_lib PUBLIC

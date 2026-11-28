@@ -1,59 +1,90 @@
-#include "process_table_widget.h" // Declares the ProcessTableWidget class and the ProcessInfo struct
+// src/gui/process_table_widget.cpp
+#include "process_table_widget.h"           // Declares the ProcessTableWidget class and the ProcessInfo struct
+#include "process_filter_proxy_model.h"     // Declares the ProcessFilterProxyModel filter/search/sort class
+#include "process_model.h"                  // Declares the ProcessModel class inheriting from QAbstractTableModel
 
-#include <QHeaderView>       // Controls the table's column/row header bar (e.g., stretching the last column)
-#include <QScrollBar>        // Controls the vertical/horizontal scrollbar to preserve scroll position when updating the table
-#include <QString>           // Qt's standard string type
-#include <QStringList>       // List of QString used to set the column header names
-#include <QTableWidget>      // Table widget displaying data in rows and columns
-#include <QTableWidgetItem>  // Represents each data cell inside QTableWidget
-#include <QVBoxLayout>       // Layout arranging child widgets vertically
+#include <QAbstractItemView>                // Provides the SelectionBehavior and EditTriggers enums
+#include <QComboBox>                        // Dropdown for selecting the state filter (ALL, RUN, SLEEP, I)
+#include <QHBoxLayout>                      // Arranges the search/filter bar horizontally and the two views side by side
+#include <QHeaderView>                      // Configures the QTableView header
+#include <QLabel>                           // Label describing the filter/search fields
+#include <QLineEdit>                        // Input field for the search keyword
+#include <QListView>                        // Second view displaying a compact list of the same data
+#include <QScrollBar>                       // Preserves the vertical scroll position when updating data
+#include <QTableView>                       // Main view displaying the 3-column table
+#include <QVBoxLayout>                      // Arranges the vertical layout for the whole widget
 
 ProcessTableWidget::ProcessTableWidget(QWidget* parent)
-    : QWidget(parent) { // Call the base QWidget constructor and assign parent so Qt manages the lifetime
-    table_ = new QTableWidget(this); // Create the QTableWidget, passing this as parent so memory is freed automatically
-    table_->setColumnCount(3);       // Configure the table to have 3 data columns (columns 0, 1, 2)
+    : QWidget(parent) { // Call the base QWidget constructor and assign parent
 
-    table_->setHorizontalHeaderLabels(QStringList{
-        QStringLiteral("PID"),       // Column 0: process ID
-        QStringLiteral("NAME"),      // Column 1: process name
-        QStringLiteral("STATE")});   // Column 2: process state (RUN, SLEEP, ZOMBIE...)
+    model_ = new ProcessModel(this);              // Create the ProcessModel (single source of data)
+    proxy_ = new ProcessFilterProxyModel(this);   // Create the proxy sitting between the model and the views
+    proxy_->setSourceModel(model_);               // Attach ProcessModel to the proxy
 
-    table_->setEditTriggers(QAbstractItemView::NoEditTriggers);  // Disable direct editing of cell content in the table
-    table_->setSelectionBehavior(QAbstractItemView::SelectRows); // When clicking a cell, select the entire row instead of individual cells
-    table_->setAlternatingRowColors(true);                       // Enable alternating background colors between rows for readability
-    table_->horizontalHeader()->setStretchLastSection(true);     // Stretch the last column (STATE) to fill the remaining horizontal space
+    // Search + Filter control bar on top
+    auto* filterLayout = new QHBoxLayout();
+    auto* searchLabel = new QLabel(QStringLiteral("Search:"), this);
+    searchEdit_ = new QLineEdit(this);
+    searchEdit_->setPlaceholderText(QStringLiteral("Search by NAME or PID..."));
+    searchEdit_->setClearButtonEnabled(true);
 
-    auto* layout = new QVBoxLayout(this); // Create a vertical layout attached to ProcessTableWidget
-    layout->addWidget(table_);            // Place the QTableWidget into the vertical layout
-    setLayout(layout);                    // Apply the layout to the current widget
+    auto* stateLabel = new QLabel(QStringLiteral("State:"), this);
+    stateCombo_ = new QComboBox(this);
+    stateCombo_->addItems({
+    QStringLiteral("ALL"),
+    QStringLiteral("RUN"),
+    QStringLiteral("SLEEP"),
+    QStringLiteral("DISK_SLEEP"),
+    QStringLiteral("IDLE"),
+    QStringLiteral("ZOMBIE"),
+    QStringLiteral("STOP")
+});
+
+    filterLayout->addWidget(searchLabel);
+    filterLayout->addWidget(searchEdit_, 1);
+    filterLayout->addWidget(stateLabel);
+    filterLayout->addWidget(stateCombo_);
+
+    // View 1: main QTableView displaying PID | NAME | STATE and supporting sorting by column
+    tableView_ = new QTableView(this);
+    tableView_->setModel(proxy_);
+    tableView_->setSortingEnabled(true);
+    tableView_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    tableView_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    tableView_->setAlternatingRowColors(true);
+    tableView_->horizontalHeader()->setStretchLastSection(true);
+
+    // View 2: secondary QListView sharing the same proxy/model (demonstrates 1 model -> multiple views)
+    compactListView_ = new QListView(this);
+    compactListView_->setModel(proxy_);
+    compactListView_->setModelColumn(1); // Display the NAME column on the list view, synced with the same filter & sort
+    compactListView_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    compactListView_->setAlternatingRowColors(true);
+    compactListView_->setMaximumWidth(220);
+
+    // Place the QTableView and QListView side by side to show both views updating together with Search/Filter/Sort
+    auto* viewsLayout = new QHBoxLayout();
+    viewsLayout->addWidget(tableView_, 3);
+    viewsLayout->addWidget(compactListView_, 1);
+
+    // Connect the search typing and state-change events to the proxy
+    connect(searchEdit_, &QLineEdit::textChanged, proxy_, &ProcessFilterProxyModel::setSearchQuery);
+    connect(stateCombo_, &QComboBox::currentTextChanged, proxy_, &ProcessFilterProxyModel::setStateFilter);
+
+    auto* mainLayout = new QVBoxLayout(this);
+    mainLayout->addLayout(filterLayout);
+    mainLayout->addLayout(viewsLayout, 1);
+    setLayout(mainLayout);
 }
 
 void ProcessTableWidget::updateProcesses(const std::vector<ProcessInfo>& processes) {
-    QScrollBar* vBar = table_->verticalScrollBar();           // Get the pointer to the table's vertical scrollbar
-    const int savedScrollPos = vBar ? vBar->value() : 0;      // Save the current scroll position before clearing and reloading rows
+    QScrollBar* vBar = tableView_->verticalScrollBar();    // Get the vertical scrollbar of the main table
+    const int savedScrollPos = vBar ? vBar->value() : 0;    // Save the scroll position before updating data
 
-    table_->setUpdatesEnabled(false); // Temporarily disable UI repainting when adding many rows to avoid flicker/jitter
-    table_->setRowCount(0);           // Clear all old rows before populating the new list (avoid accumulating rows)
+    model_->updateProcesses(processes); // Update the data in ProcessModel; the proxy + both views update automatically
 
-    for (int row = 0; row < static_cast<int>(processes.size()); ++row) { // Iterate over each process by row index
-        const ProcessInfo& proc = processes[static_cast<size_t>(row)]; // Get a reference to the current process element
-        table_->insertRow(row); // Insert a new empty row at position `row`
-
-        // Create the column 0 item (PID), convert int to QString, and right-align for easier numeric comparison
-        auto* pidItem = new QTableWidgetItem(QString::number(proc.pid));
-        pidItem->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        table_->setItem(row, 0, pidItem); // Attach the PID item to the cell (row, column 0); QTableWidget takes ownership of the item
-
-        // Create the column 1 item (NAME) from std::string to QString and place it in the cell (row, column 1)
-        table_->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(proc.name)));
-
-        // Create the column 2 item (STATE) from std::string to QString and place it in the cell (row, column 2)
-        table_->setItem(row, 2, new QTableWidgetItem(QString::fromStdString(proc.state)));
-    }
-
-    table_->setUpdatesEnabled(true); // Re-enable UI repainting after all rows have been populated
-
-    if (vBar) { // Restore the vertical scrollbar position so the user isn't jerked back to the top of the table while viewing the middle of the list
+    if (vBar) { 
+        // Restore the vertical scroll position so it doesn't jump back to the top while viewing
         vBar->setValue(savedScrollPos);
     }
 }
