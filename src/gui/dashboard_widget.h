@@ -1,36 +1,39 @@
-#pragma once
+#pragma once 
 
-#include <QWidget>
-#include "monitor_data.h"
+#include <QWidget>          // Base class for Qt GUI widgets
+#include "monitor_data.h"   // Defines the SystemInfo struct shared by the dashboard
 
-// Forward declaration to reduce header dependencies
-class QLabel;
+// Forward declarations to reduce header dependencies
+class CpuChartWidget;       //  Widget for the sliding-window CPU % history chart
+class QLabel;               //  Label widget displaying the metric text
 
 class DashboardWidget : public QWidget {
-    Q_OBJECT // Required for classes using Qt's signal/slot or meta-object system
+    Q_OBJECT;               // Required for classes using signals/slots or Qt's meta-object system
 
 public:
-    // Initialize the layout and initial labels
+    // Initialize the layout, the initial metric labels, and the CPU history chart
     explicit DashboardWidget(QWidget* parent = nullptr);
 
-    // Update the text for all metric labels
+    // Update the content of all metric labels and push a new CPU sample into the chart
     void updateMetrics(int cpuPercent, int memoryPercent, int diskPercent, int processCount);
 
 public slots:
-
-    // Update CPU, Memory, Disk, and Process metrics from SystemInfo
+    // Update the CPU, Memory, Disk, and Process metrics from a SystemInfo object
     void updateStatus(const SystemInfo& info);
 
 private:
-    // Label displaying CPU usage percentage
+    // Label displaying the CPU usage percentage
     QLabel* cpuLabel_ = nullptr;
 
-    // Label displaying RAM usage percentage
+    // Label displaying the RAM usage percentage
     QLabel* memoryLabel_ = nullptr;
 
-    // Label displaying Disk usage percentage
+    // Label displaying the disk usage percentage
     QLabel* diskLabel_ = nullptr;
 
-    // Label displaying total process count
+    // Label displaying the total number of processes
     QLabel* processLabel_ = nullptr;
+
+    // Line chart widget tracking the real-time CPU % history
+    CpuChartWidget* cpuChartWidget_ = nullptr;
 };

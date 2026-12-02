@@ -1,3 +1,5 @@
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Charts)
+
 add_library(gui_lib STATIC
     main_window.cpp
     main_window.h
@@ -15,6 +17,8 @@ add_library(gui_lib STATIC
     process_model.cpp
     process_filter_proxy_model.h
     process_filter_proxy_model.cpp
+    cpu_chart_widget.h
+    cpu_chart_widget.cpp
 )
 
 target_include_directories(gui_lib PUBLIC
@@ -24,5 +28,6 @@ target_include_directories(gui_lib PUBLIC
 target_link_libraries(gui_lib PUBLIC
     Qt6::Core
     Qt6::Widgets
+    Qt6::Charts
     ipc_lib
 )
