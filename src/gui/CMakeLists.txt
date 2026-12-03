@@ -19,6 +19,8 @@ add_library(gui_lib STATIC
     process_filter_proxy_model.cpp
     cpu_chart_widget.h
     cpu_chart_widget.cpp
+    settings_dialog.h
+    settings_dialog.cpp
 )
 
 target_include_directories(gui_lib PUBLIC
