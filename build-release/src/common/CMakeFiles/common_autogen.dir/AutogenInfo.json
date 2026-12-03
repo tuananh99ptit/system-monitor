@@ -1,0 +1,110 @@
+{
+	"BUILD_DIR" : "/home/anhtran99hn/system-monitor/build-release/src/common/common_autogen",
+	"CMAKE_BINARY_DIR" : "/home/anhtran99hn/system-monitor/build-release",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/anhtran99hn/system-monitor/build-release/src/common",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/anhtran99hn/system-monitor/src/common",
+	"CMAKE_EXECUTABLE" : "/usr/bin/cmake",
+	"CMAKE_LIST_FILES" : [ "/home/anhtran99hn/system-monitor/src/common/CMakeLists.txt" ],
+	"CMAKE_SOURCE_DIR" : "/home/anhtran99hn/system-monitor",
+	"DEP_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/common/common_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "common_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"/home/anhtran99hn/system-monitor/src/common/file_reader/file_reader.h",
+			"MU",
+			"TPRJY7RUNZ/moc_file_reader.cpp",
+			null
+		],
+		[
+			"/home/anhtran99hn/system-monitor/src/common/logger/logger.h",
+			"MU",
+			"6AY3GXVTTD/moc_logger.cpp",
+			null
+		],
+		[
+			"/home/anhtran99hn/system-monitor/src/common/utils/utils.h",
+			"MU",
+			"7HEHEGDA3T/moc_utils.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/home/anhtran99hn/system-monitor/build-release/src/common/common_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/common/common_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : [],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/home/anhtran99hn/system-monitor/src/common/logger",
+		"/home/anhtran99hn/system-monitor/src/common/file_reader",
+		"/home/anhtran99hn/system-monitor/src/common/utils",
+		"/home/anhtran99hn/system-monitor/src/common/config",
+		"/usr/include/c++/13",
+		"/usr/include/x86_64-linux-gnu/c++/13",
+		"/usr/include/c++/13/backward",
+		"/usr/lib/gcc/x86_64-linux-gnu/13/include",
+		"/usr/local/include",
+		"/usr/include/x86_64-linux-gnu",
+		"/usr/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_GADGET_EXPORT",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/usr/bin/c++",
+		"-std=c++17",
+		"-dM",
+		"-E",
+		"-c",
+		"/usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/common/common_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 1,
+	"PARSE_CACHE_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/common/CMakeFiles/common_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/usr/lib/qt6/libexec/moc",
+	"QT_UIC_EXECUTABLE" : "/usr/lib/qt6/libexec/uic",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 4,
+	"SETTINGS_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/common/CMakeFiles/common_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"/home/anhtran99hn/system-monitor/src/common/file_reader/file_reader.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/anhtran99hn/system-monitor/src/common/logger/logger.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/anhtran99hn/system-monitor/src/common/utils/utils.cpp",
+			"MU",
+			null
+		]
+	],
+	"UIC_OPTIONS" : [],
+	"UIC_SEARCH_PATHS" : [],
+	"UIC_SKIP" : [],
+	"UIC_UI_FILES" : [],
+	"VERBOSITY" : 0
+}

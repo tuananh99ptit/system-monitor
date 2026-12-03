@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_monitor_worker.dir/test_monitor_worker_autogen/mocs_compilation.cpp.o CMakeFiles/test_monitor_worker.dir/tests/test_monitor_worker.cpp.o -o test_monitor_worker  src/monitor/libmonitor_lib.a src/cpu/libcpu_lib.a src/memory/libmemory_lib.a src/disk/libdisk_lib.a src/process/libprocess_lib.a src/common/libcommon.a 

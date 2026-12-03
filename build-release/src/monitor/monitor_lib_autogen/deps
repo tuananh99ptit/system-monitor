@@ -1,0 +1,13 @@
+monitor_lib_autogen/timestamp: \
+	/home/anhtran99hn/system-monitor/src/monitor/CMakeLists.txt \
+	/home/anhtran99hn/system-monitor/src/monitor/monitor_data.cpp \
+	/home/anhtran99hn/system-monitor/src/monitor/monitor_data.h \
+	/home/anhtran99hn/system-monitor/src/monitor/monitor_worker.cpp \
+	/home/anhtran99hn/system-monitor/src/monitor/monitor_worker.h \
+	/usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake \
+	/usr/share/cmake-3.28/Modules/CheckIncludeFileCXX.cmake \
+	/usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake \
+	/usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake \
+	/usr/share/cmake-3.28/Modules/FindPackageMessage.cmake \
+	/usr/share/cmake-3.28/Modules/FindThreads.cmake \
+	/usr/bin/cmake

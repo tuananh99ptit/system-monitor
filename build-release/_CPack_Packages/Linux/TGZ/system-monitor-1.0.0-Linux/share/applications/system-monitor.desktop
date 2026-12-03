@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=System Monitor
+Comment=Linux System Monitor with CPU chart, process table, and settings
+Exec=monitor_gui
+Icon=system-monitor
+Type=Application
+Categories=System;Monitor;Utility;
+Terminal=false

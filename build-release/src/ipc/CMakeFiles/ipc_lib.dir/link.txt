@@ -1,0 +1,2 @@
+/usr/bin/ar qc libipc_lib.a CMakeFiles/ipc_lib.dir/ipc_lib_autogen/mocs_compilation.cpp.o CMakeFiles/ipc_lib.dir/unix_socket_server.cpp.o CMakeFiles/ipc_lib.dir/unix_socket_client.cpp.o CMakeFiles/ipc_lib.dir/protocol.cpp.o
+/usr/bin/ranlib libipc_lib.a

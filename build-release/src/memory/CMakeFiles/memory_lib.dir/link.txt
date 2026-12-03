@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmemory_lib.a CMakeFiles/memory_lib.dir/memory_lib_autogen/mocs_compilation.cpp.o CMakeFiles/memory_lib.dir/memory_monitor.cpp.o
+/usr/bin/ranlib libmemory_lib.a

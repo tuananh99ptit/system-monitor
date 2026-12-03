@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsignal_lib.a CMakeFiles/signal_lib.dir/signal_lib_autogen/mocs_compilation.cpp.o CMakeFiles/signal_lib.dir/signal_handler.cpp.o
+/usr/bin/ranlib libsignal_lib.a

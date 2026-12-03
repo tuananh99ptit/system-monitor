@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_shutdown.dir/test_shutdown_autogen/mocs_compilation.cpp.o CMakeFiles/test_shutdown.dir/tests/test_shutdown.cpp.o -o test_shutdown  src/signal/libsignal_lib.a 

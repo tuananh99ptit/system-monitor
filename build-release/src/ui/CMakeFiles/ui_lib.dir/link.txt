@@ -1,0 +1,2 @@
+/usr/bin/ar qc libui_lib.a CMakeFiles/ui_lib.dir/ui_lib_autogen/mocs_compilation.cpp.o CMakeFiles/ui_lib.dir/console_renderer.cpp.o
+/usr/bin/ranlib libui_lib.a

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcpu_lib.a CMakeFiles/cpu_lib.dir/cpu_lib_autogen/mocs_compilation.cpp.o CMakeFiles/cpu_lib.dir/cpu_monitor.cpp.o
+/usr/bin/ranlib libcpu_lib.a

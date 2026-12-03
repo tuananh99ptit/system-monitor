@@ -1,0 +1,3 @@
+/home/anhtran99hn/system-monitor/build-release/_CPack_Packages/Linux/TGZ/system-monitor-1.0.0-Linux/bin/monitor_gui
+/home/anhtran99hn/system-monitor/build-release/_CPack_Packages/Linux/TGZ/system-monitor-1.0.0-Linux/bin/monitor_service
+/home/anhtran99hn/system-monitor/build-release/_CPack_Packages/Linux/TGZ/system-monitor-1.0.0-Linux/share/applications/system-monitor.desktop

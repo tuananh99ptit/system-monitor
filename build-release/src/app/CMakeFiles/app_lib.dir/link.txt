@@ -1,0 +1,2 @@
+/usr/bin/ar qc libapp_lib.a CMakeFiles/app_lib.dir/app_lib_autogen/mocs_compilation.cpp.o CMakeFiles/app_lib.dir/app.cpp.o
+/usr/bin/ranlib libapp_lib.a
