@@ -63,3 +63,23 @@ target_link_libraries(test_shutdown PRIVATE signal_lib)
 
 add_executable(test_protocol tests/test_protocol.cpp)
 target_link_libraries(test_protocol PRIVATE ipc_lib)
+
+install(TARGETS monitor_gui
+RUNTIME DESTINATION bin
+)
+
+if(TARGET monitor_service)
+install(TARGETS monitor_service
+    RUNTIME DESTINATION bin
+)
+endif()
+
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/packaging/system-monitor.desktop"
+DESTINATION share/applications
+)
+
+set(CPACK_PACKAGE_NAME "system-monitor")
+set(CPACK_PACKAGE_VENDOR "system-monitor")
+set(CPACK_PACKAGE_VERSION "1.0.0")
+set(CPACK_GENERATOR "TGZ")
+include(CPack)
