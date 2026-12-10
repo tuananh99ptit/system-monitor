@@ -1,21 +1,21 @@
 <!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
 <node>
-  <!-- Khai báo tên D-Bus Interface chuẩn của hệ thống -->
+  <!-- Declare the standard system D-Bus Interface name -->
   <interface name="com.systemmonitor.Monitor">
 
-    <!-- Method 1: Gộp CPU, Memory chi tiết, Disk và ProcessCount vào 1 gói a{sv} -->
+    <!-- Method 1: Bundle CPU, detailed Memory, Disk, and ProcessCount into a single a{sv} package -->
     <method name="GetSystemInfo">
-      <!-- direction="out" nghĩa là tham số trả về từ Service A cho Client -->
+      <!-- direction="out" means the parameter is returned from Service A to the Client -->
       <arg name="info" type="a{sv}" direction="out"/>
-      <!-- Chỉ dẫn cho qdbusxml2cpp ánh xạ tham số trả về số 0 (Out0) sang kiểu QVariantMap -->
+      <!-- Directive for qdbusxml2cpp to map the 0th return parameter (Out0) to the QVariantMap type -->
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
     </method>
 
-    <!-- Method 2: Trả về danh sách các tiến trình đang chạy dưới dạng mảng aa{sv} -->
+    <!-- Method 2: Return the list of running processes as an aa{sv} array -->
     <method name="GetProcessList">
       <arg name="processes" type="aa{sv}" direction="out"/>
-      <!-- Chỉ dẫn cho qdbusxml2cpp ánh xạ Out0 sang QList<QVariantMap> (dấu < > viết là &lt; &gt; trong XML) -->
+      <!-- Directive for qdbusxml2cpp to map Out0 to QList<QVariantMap> (the < > characters are written as &lt; &gt; in XML) -->
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
     </method>
 

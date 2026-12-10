@@ -1,41 +1,37 @@
-#pragma once 
+#pragma once
 
-#include "process_table_widget.h" // Defines the ProcessInfo struct used in the updateProcesses() slot signature
-#include <QMainWindow>            // Standard Qt Widgets main window class
-#include <QString>                // Standard Qt string type (used for the theme name)
+#include "process_table_widget.h" // Kept to use the ProcessInfo struct in the updateProcesses() function signature
+#include <QMainWindow>            // Standard main window class of Qt Widgets
+#include <QString>                // String type used for the UI theme name (Dark / Light)
 
-// Forward declarations to reduce header dependencies between GUI classes
-struct AppSettings;       // Configuration struct saved by SettingsDialog / QSettings
-class DashboardWidget;    // Widget displaying the system's overview metrics in the central area
-class ProcessTableWidget; // Widget displaying the process list table (PID, NAME, STATE) for Task 7
-class TopToolbar;         // Top toolbar containing the Refresh button (and Settings button)
-class SocketClient;       // Qt wrapper class around UnixSocketClient and ClientData
-class QThread;            // Dedicated background thread running SocketWorker so the UI doesn't freeze
-class SocketWorker;       // Worker periodically fetching data via socket on the background thread
+// Forward declarations of component classes to reduce cross-header dependencies
+struct AppSettings;              // Struct storing the configuration read/written from QSettings
+class DashboardWidget;           // Widget displaying the 4 overall metrics and the CPU chart
+class ProcessTableWidget;        // Widget displaying the process list table (PID, NAME, STATE)
+class TopToolbar;               // Top toolbar containing the Refresh and Settings buttons
+class DBusPollingClient;        // New asynchronous D-Bus communication class (replaces SocketClient, QThread, SocketWorker)
 
 class MainWindow : public QMainWindow {
-    Q_OBJECT // Mandatory macro for the class to use the Signal/Slot mechanism and Qt's Meta-Object system
+    Q_OBJECT // Mandatory macro for MainWindow to define and connect signals/slots
 
 public:
-    explicit MainWindow(QWidget* parent = nullptr); // Initializes the UI, configuration, process table, and signal/slot connections
-    ~MainWindow() override;                         // Stops the background thread and safely releases resources when the window closes
+    explicit MainWindow(QWidget* parent = nullptr); // Initialize the UI and wire up DBusPollingClient
+    ~MainWindow() override;                         // Stop polling safely when the window closes
 
 public slots:
-    // Slot receiving the new process list from SocketWorker (via Qt::QueuedConnection) and pushing it to ProcessTableWidget
+    // Slot receiving the process list from DBusPollingClient and pushing it into ProcessTableWidget
     void updateProcesses(const std::vector<ProcessInfo>& processes);
 
 private slots:
-    void onRefreshClicked(); // Slot handling when TopToolbar emits the refreshClicked() signal
-    void onOpenSettings();   // Slot opening the SettingsDialog for the user to edit and save the configuration (Task 10)
-    void onSettingsApplied(const AppSettings& newSettings); // Slot applying the new theme and refresh interval immediately upon saving
+    void onRefreshClicked();                                // Handle when the user clicks the Refresh button on TopToolbar
+    void onOpenSettings();                                  // Open the SettingsDialog
+    void onSettingsApplied(const AppSettings& newSettings); // Apply the theme and refresh interval immediately after saving Settings
 
 private:
-    void applyTheme(const QString& theme); // Applies the Dark / Light theme to the main window
+    void applyTheme(const QString& theme);                  // Apply the Dark / Light color palette to the whole window
 
-    TopToolbar* toolbar_ = nullptr;              // Top toolbar containing the Refresh button (and Settings button)
-    DashboardWidget* dashboard_ = nullptr;       // Area displaying overview metrics (CPU, RAM, Disk, Process count)
-    ProcessTableWidget* processTable_ = nullptr; // Table displaying the actual process list for Task 7
-    SocketClient* socketClient_ = nullptr;       // Communication layer with monitor_service via Unix socket
-    QThread* workerThread_ = nullptr;            // Background thread running SocketWorker separate from the GUI thread
-    SocketWorker* worker_ = nullptr;             // Worker performing periodic data queries on the background thread
+    TopToolbar* toolbar_ = nullptr;              // Pointer to the toolbar
+    DashboardWidget* dashboard_ = nullptr;       // Pointer to the overall metrics area
+    ProcessTableWidget* processTable_ = nullptr; // Pointer to the process table
+    DBusPollingClient* dbusClient_ = nullptr;    // Pointer to the D-Bus polling coordinator on the GUI thread
 };
