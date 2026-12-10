@@ -69,17 +69,29 @@ include src/gui/CMakeFiles/gui_lib.dir/progress.make
 # Include the compile flags for this target's objects.
 include src/gui/CMakeFiles/gui_lib.dir/flags.make
 
+src/gui/monitor_proxy.moc: src/gui/monitor_proxy.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating monitor_proxy.moc"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/lib/qt6/libexec/moc @/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.moc_parameters
+
+src/gui/monitor_proxy.cpp: /home/anhtran99hn/system-monitor/dbus/com.systemmonitor.Monitor.xml
+src/gui/monitor_proxy.cpp: /usr/lib/qt6/bin/qdbuscpp2xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating monitor_proxy.cpp, monitor_proxy.h"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/lib/qt6/bin/qdbusxml2cpp -m -p monitor_proxy /home/anhtran99hn/system-monitor/dbus/com.systemmonitor.Monitor.xml
+
+src/gui/monitor_proxy.h: src/gui/monitor_proxy.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate src/gui/monitor_proxy.h
+
 src/gui/gui_lib_autogen/timestamp: /usr/lib/qt6/libexec/moc
 src/gui/gui_lib_autogen/timestamp: /usr/lib/qt6/libexec/uic
 src/gui/gui_lib_autogen/timestamp: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target gui_lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Automatic MOC and UIC for target gui_lib"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/cmake -E cmake_autogen /home/anhtran99hn/system-monitor/build-dbus/src/gui/CMakeFiles/gui_lib_autogen.dir/AutogenInfo.json ""
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/cmake -E touch /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/timestamp
 
 src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: src/gui/gui_lib_autogen/mocs_compilation.cpp
 src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o -MF CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o -c /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/mocs_compilation.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.i: cmake_force
@@ -93,7 +105,7 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.s: cmake_for
 src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o: /home/anhtran99hn/system-monitor/src/gui/main_window.cpp
 src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o -MF CMakeFiles/gui_lib.dir/main_window.cpp.o.d -o CMakeFiles/gui_lib.dir/main_window.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/main_window.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.i: cmake_force
@@ -107,7 +119,7 @@ src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o: /home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp
 src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o -MF CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o.d -o CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.i: cmake_force
@@ -121,7 +133,7 @@ src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o: /home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp
 src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o -MF CMakeFiles/gui_lib.dir/top_toolbar.cpp.o.d -o CMakeFiles/gui_lib.dir/top_toolbar.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.i: cmake_force
@@ -132,38 +144,39 @@ src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/top_toolbar.cpp.s"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp -o CMakeFiles/gui_lib.dir/top_toolbar.cpp.s
 
-src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
-src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o: /home/anhtran99hn/system-monitor/src/gui/socket_client.cpp
-src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o -MF CMakeFiles/gui_lib.dir/socket_client.cpp.o.d -o CMakeFiles/gui_lib.dir/socket_client.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/socket_client.cpp
+src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
+src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o: /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp
+src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o -MF CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o.d -o CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp
 
-src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_lib.dir/socket_client.cpp.i"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/src/gui/socket_client.cpp > CMakeFiles/gui_lib.dir/socket_client.cpp.i
+src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.i"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp > CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.i
 
-src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/socket_client.cpp.s"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/socket_client.cpp -o CMakeFiles/gui_lib.dir/socket_client.cpp.s
+src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.s"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp -o CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.s
 
-src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
-src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o: /home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp
-src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o -MF CMakeFiles/gui_lib.dir/socket_worker.cpp.o.d -o CMakeFiles/gui_lib.dir/socket_worker.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o: src/gui/monitor_proxy.cpp
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o: src/gui/monitor_proxy.moc
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o -MF CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o.d -o CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o -c /home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp
 
-src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_lib.dir/socket_worker.cpp.i"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp > CMakeFiles/gui_lib.dir/socket_worker.cpp.i
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_lib.dir/monitor_proxy.cpp.i"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp > CMakeFiles/gui_lib.dir/monitor_proxy.cpp.i
 
-src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/socket_worker.cpp.s"
-	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp -o CMakeFiles/gui_lib.dir/socket_worker.cpp.s
+src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/monitor_proxy.cpp.s"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp -o CMakeFiles/gui_lib.dir/monitor_proxy.cpp.s
 
 src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o: /home/anhtran99hn/system-monitor/src/gui/process_table_widget.cpp
 src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o -MF CMakeFiles/gui_lib.dir/process_table_widget.cpp.o.d -o CMakeFiles/gui_lib.dir/process_table_widget.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/process_table_widget.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.i: cmake_force
@@ -177,7 +190,7 @@ src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o: /home/anhtran99hn/system-monitor/src/gui/process_model.cpp
 src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o -MF CMakeFiles/gui_lib.dir/process_model.cpp.o.d -o CMakeFiles/gui_lib.dir/process_model.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/process_model.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.i: cmake_force
@@ -191,7 +204,7 @@ src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o: /home/anhtran99hn/system-monitor/src/gui/process_filter_proxy_model.cpp
 src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o -MF CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o.d -o CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/process_filter_proxy_model.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.i: cmake_force
@@ -205,7 +218,7 @@ src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o: /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp
 src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o -MF CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o.d -o CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.i: cmake_force
@@ -219,7 +232,7 @@ src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.s: cmake_force
 src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
 src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o: /home/anhtran99hn/system-monitor/src/gui/settings_dialog.cpp
 src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o -MF CMakeFiles/gui_lib.dir/settings_dialog.cpp.o.d -o CMakeFiles/gui_lib.dir/settings_dialog.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/settings_dialog.cpp
 
 src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.i: cmake_force
@@ -236,8 +249,8 @@ gui_lib_OBJECTS = \
 "CMakeFiles/gui_lib.dir/main_window.cpp.o" \
 "CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o" \
 "CMakeFiles/gui_lib.dir/top_toolbar.cpp.o" \
-"CMakeFiles/gui_lib.dir/socket_client.cpp.o" \
-"CMakeFiles/gui_lib.dir/socket_worker.cpp.o" \
+"CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o" \
+"CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o" \
 "CMakeFiles/gui_lib.dir/process_table_widget.cpp.o" \
 "CMakeFiles/gui_lib.dir/process_model.cpp.o" \
 "CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o" \
@@ -251,8 +264,8 @@ src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compil
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o
-src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o
-src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o
+src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o
+src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/process_table_widget.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o
@@ -260,7 +273,7 @@ src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/build.make
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX static library libgui_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX static library libgui_lib.a"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && $(CMAKE_COMMAND) -P CMakeFiles/gui_lib.dir/cmake_clean_target.cmake
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/gui_lib.dir/link.txt --verbose=$(VERBOSE)
 
@@ -273,6 +286,9 @@ src/gui/CMakeFiles/gui_lib.dir/clean:
 .PHONY : src/gui/CMakeFiles/gui_lib.dir/clean
 
 src/gui/CMakeFiles/gui_lib.dir/depend: src/gui/gui_lib_autogen/timestamp
+src/gui/CMakeFiles/gui_lib.dir/depend: src/gui/monitor_proxy.cpp
+src/gui/CMakeFiles/gui_lib.dir/depend: src/gui/monitor_proxy.h
+src/gui/CMakeFiles/gui_lib.dir/depend: src/gui/monitor_proxy.moc
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anhtran99hn/system-monitor /home/anhtran99hn/system-monitor/src/gui /home/anhtran99hn/system-monitor/build-dbus /home/anhtran99hn/system-monitor/build-dbus/src/gui /home/anhtran99hn/system-monitor/build-dbus/src/gui/CMakeFiles/gui_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : src/gui/CMakeFiles/gui_lib.dir/depend
 

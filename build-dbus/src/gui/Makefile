@@ -271,6 +271,30 @@ dashboard_widget.cpp.s:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.s
 .PHONY : dashboard_widget.cpp.s
 
+dbus_polling_client.o: dbus_polling_client.cpp.o
+.PHONY : dbus_polling_client.o
+
+# target to build an object file
+dbus_polling_client.cpp.o:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o
+.PHONY : dbus_polling_client.cpp.o
+
+dbus_polling_client.i: dbus_polling_client.cpp.i
+.PHONY : dbus_polling_client.i
+
+# target to preprocess a source file
+dbus_polling_client.cpp.i:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.i
+.PHONY : dbus_polling_client.cpp.i
+
+dbus_polling_client.s: dbus_polling_client.cpp.s
+.PHONY : dbus_polling_client.s
+
+# target to generate assembly for a file
+dbus_polling_client.cpp.s:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.s
+.PHONY : dbus_polling_client.cpp.s
+
 gui_lib_autogen/mocs_compilation.o: gui_lib_autogen/mocs_compilation.cpp.o
 .PHONY : gui_lib_autogen/mocs_compilation.o
 
@@ -318,6 +342,30 @@ main_window.s: main_window.cpp.s
 main_window.cpp.s:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.s
 .PHONY : main_window.cpp.s
+
+monitor_proxy.o: monitor_proxy.cpp.o
+.PHONY : monitor_proxy.o
+
+# target to build an object file
+monitor_proxy.cpp.o:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o
+.PHONY : monitor_proxy.cpp.o
+
+monitor_proxy.i: monitor_proxy.cpp.i
+.PHONY : monitor_proxy.i
+
+# target to preprocess a source file
+monitor_proxy.cpp.i:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.i
+.PHONY : monitor_proxy.cpp.i
+
+monitor_proxy.s: monitor_proxy.cpp.s
+.PHONY : monitor_proxy.s
+
+# target to generate assembly for a file
+monitor_proxy.cpp.s:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.s
+.PHONY : monitor_proxy.cpp.s
 
 process_filter_proxy_model.o: process_filter_proxy_model.cpp.o
 .PHONY : process_filter_proxy_model.o
@@ -415,54 +463,6 @@ settings_dialog.cpp.s:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.s
 .PHONY : settings_dialog.cpp.s
 
-socket_client.o: socket_client.cpp.o
-.PHONY : socket_client.o
-
-# target to build an object file
-socket_client.cpp.o:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.o
-.PHONY : socket_client.cpp.o
-
-socket_client.i: socket_client.cpp.i
-.PHONY : socket_client.i
-
-# target to preprocess a source file
-socket_client.cpp.i:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.i
-.PHONY : socket_client.cpp.i
-
-socket_client.s: socket_client.cpp.s
-.PHONY : socket_client.s
-
-# target to generate assembly for a file
-socket_client.cpp.s:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_client.cpp.s
-.PHONY : socket_client.cpp.s
-
-socket_worker.o: socket_worker.cpp.o
-.PHONY : socket_worker.o
-
-# target to build an object file
-socket_worker.cpp.o:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.o
-.PHONY : socket_worker.cpp.o
-
-socket_worker.i: socket_worker.cpp.i
-.PHONY : socket_worker.i
-
-# target to preprocess a source file
-socket_worker.cpp.i:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.i
-.PHONY : socket_worker.cpp.i
-
-socket_worker.s: socket_worker.cpp.s
-.PHONY : socket_worker.s
-
-# target to generate assembly for a file
-socket_worker.cpp.s:
-	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/socket_worker.cpp.s
-.PHONY : socket_worker.cpp.s
-
 top_toolbar.o: top_toolbar.cpp.o
 .PHONY : top_toolbar.o
 
@@ -510,12 +510,18 @@ help:
 	@echo "... dashboard_widget.o"
 	@echo "... dashboard_widget.i"
 	@echo "... dashboard_widget.s"
+	@echo "... dbus_polling_client.o"
+	@echo "... dbus_polling_client.i"
+	@echo "... dbus_polling_client.s"
 	@echo "... gui_lib_autogen/mocs_compilation.o"
 	@echo "... gui_lib_autogen/mocs_compilation.i"
 	@echo "... gui_lib_autogen/mocs_compilation.s"
 	@echo "... main_window.o"
 	@echo "... main_window.i"
 	@echo "... main_window.s"
+	@echo "... monitor_proxy.o"
+	@echo "... monitor_proxy.i"
+	@echo "... monitor_proxy.s"
 	@echo "... process_filter_proxy_model.o"
 	@echo "... process_filter_proxy_model.i"
 	@echo "... process_filter_proxy_model.s"
@@ -528,12 +534,6 @@ help:
 	@echo "... settings_dialog.o"
 	@echo "... settings_dialog.i"
 	@echo "... settings_dialog.s"
-	@echo "... socket_client.o"
-	@echo "... socket_client.i"
-	@echo "... socket_client.s"
-	@echo "... socket_worker.o"
-	@echo "... socket_worker.i"
-	@echo "... socket_worker.s"
 	@echo "... top_toolbar.o"
 	@echo "... top_toolbar.i"
 	@echo "... top_toolbar.s"

@@ -335,7 +335,7 @@ src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsizepolicy.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h \
- /home/anhtran99hn/system-monitor/src/ipc/../monitor/monitor_data.h \
+ /home/anhtran99hn/system-monitor/src/monitor/monitor_data.h \
  /usr/include/c++/13/mutex /usr/include/c++/13/bits/std_mutex.h \
  /usr/include/c++/13/bits/unique_lock.h \
  /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.h \

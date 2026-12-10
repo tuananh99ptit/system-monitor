@@ -5,6 +5,8 @@ gui_lib_autogen/timestamp: \
 	/home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.h \
 	/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.h \
+	/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp \
+	/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h \
 	/home/anhtran99hn/system-monitor/src/gui/main_window.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/main_window.h \
 	/home/anhtran99hn/system-monitor/src/gui/process_filter_proxy_model.cpp \
@@ -15,15 +17,8 @@ gui_lib_autogen/timestamp: \
 	/home/anhtran99hn/system-monitor/src/gui/process_table_widget.h \
 	/home/anhtran99hn/system-monitor/src/gui/settings_dialog.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/settings_dialog.h \
-	/home/anhtran99hn/system-monitor/src/gui/socket_client.cpp \
-	/home/anhtran99hn/system-monitor/src/gui/socket_client.h \
-	/home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp \
-	/home/anhtran99hn/system-monitor/src/gui/socket_worker.h \
 	/home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/top_toolbar.h \
-	/home/anhtran99hn/system-monitor/src/ipc/client_data.h \
-	/home/anhtran99hn/system-monitor/src/ipc/protocol.h \
-	/home/anhtran99hn/system-monitor/src/ipc/unix_socket_client.h \
 	/home/anhtran99hn/system-monitor/src/monitor/monitor_data.h \
 	/usr/include/alloca.h \
 	/usr/include/asm-generic/errno-base.h \
@@ -183,7 +178,6 @@ gui_lib_autogen/timestamp: \
 	/usr/include/c++/13/streambuf \
 	/usr/include/c++/13/string \
 	/usr/include/c++/13/string_view \
-	/usr/include/c++/13/thread \
 	/usr/include/c++/13/tr1/bessel_function.tcc \
 	/usr/include/c++/13/tr1/beta_function.tcc \
 	/usr/include/c++/13/tr1/ell_integral.tcc \
@@ -315,12 +309,16 @@ gui_lib_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/gnu/stubs.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QAbstractTableModel \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QModelIndex \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QSortFilterProxyModel \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/Qt \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractitemmodel.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractproxymodel.h \
@@ -332,6 +330,7 @@ gui_lib_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic_cxx11.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbasicatomic.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbasictimer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbindingstorage.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearray.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h \
@@ -407,11 +406,13 @@ gui_lib_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtcore-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreexports.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtextstream.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmetamacros.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qaction.h \

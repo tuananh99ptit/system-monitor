@@ -360,14 +360,30 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextoption.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dashboard_widget.h \
- /home/anhtran99hn/system-monitor/src/ipc/../monitor/monitor_data.h \
+ /home/anhtran99hn/system-monitor/src/monitor/monitor_data.h \
  /usr/include/c++/13/mutex /usr/include/c++/13/bits/std_mutex.h \
  /usr/include/c++/13/bits/unique_lock.h \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_main_window.cpp \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/main_window.h \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_polling_client.cpp \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dbus_polling_client.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/process_table_widget.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qbasictimer.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_main_window.cpp \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/main_window.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmainwindow.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabwidget.h \
@@ -384,7 +400,6 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractitemmodel.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QModelIndex \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
- /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/Qt \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_table_widget.cpp \
@@ -394,17 +409,5 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qdialog.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_socket_client.cpp \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/socket_client.h \
- /home/anhtran99hn/system-monitor/src/ipc/client_data.h \
- /home/anhtran99hn/system-monitor/src/ipc/protocol.h \
- /home/anhtran99hn/system-monitor/src/ipc/unix_socket_client.h \
- /home/anhtran99hn/system-monitor/src/ipc/client_data.h \
- /usr/include/c++/13/thread /usr/include/c++/13/bits/std_thread.h \
- /usr/include/c++/13/bits/this_thread_sleep.h \
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
- /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_socket_worker.cpp \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/socket_worker.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_top_toolbar.cpp \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/top_toolbar.h

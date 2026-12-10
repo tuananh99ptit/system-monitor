@@ -76,6 +76,12 @@
 			null
 		],
 		[
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h",
+			"MU",
+			"EWIEGA46WW/moc_dbus_polling_client.cpp",
+			null
+		],
+		[
 			"/home/anhtran99hn/system-monitor/src/gui/main_window.h",
 			"MU",
 			"EWIEGA46WW/moc_main_window.cpp",
@@ -106,18 +112,6 @@
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/socket_client.h",
-			"MU",
-			"EWIEGA46WW/moc_socket_client.cpp",
-			null
-		],
-		[
-			"/home/anhtran99hn/system-monitor/src/gui/socket_worker.h",
-			"MU",
-			"EWIEGA46WW/moc_socket_worker.cpp",
-			null
-		],
-		[
 			"/home/anhtran99hn/system-monitor/src/gui/top_toolbar.h",
 			"MU",
 			"EWIEGA46WW/moc_top_toolbar.cpp",
@@ -131,6 +125,7 @@
 	[
 		"QT_CHARTS_LIB",
 		"QT_CORE_LIB",
+		"QT_DBUS_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
 		"QT_OPENGLWIDGETS_LIB",
@@ -147,8 +142,16 @@
 	"MOC_INCLUDES" : 
 	[
 		"/home/anhtran99hn/system-monitor/src/gui",
-		"/home/anhtran99hn/system-monitor/src/ipc",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui",
 		"/home/anhtran99hn/system-monitor/src/monitor",
+		"/home/anhtran99hn/system-monitor/src/cpu",
+		"/home/anhtran99hn/system-monitor/src/common/logger",
+		"/home/anhtran99hn/system-monitor/src/common/file_reader",
+		"/home/anhtran99hn/system-monitor/src/common/utils",
+		"/home/anhtran99hn/system-monitor/src/common/config",
+		"/home/anhtran99hn/system-monitor/src/memory",
+		"/home/anhtran99hn/system-monitor/src/disk",
+		"/home/anhtran99hn/system-monitor/src/process",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
 		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
@@ -157,6 +160,7 @@
 		"/usr/include/x86_64-linux-gnu/qt6/QtCharts",
 		"/usr/include/x86_64-linux-gnu/qt6/QtOpenGL",
 		"/usr/include/x86_64-linux-gnu/qt6/QtOpenGLWidgets",
+		"/usr/include/x86_64-linux-gnu/qt6/QtDBus",
 		"/usr/include",
 		"/usr/include/c++/13",
 		"/usr/include/x86_64-linux-gnu/c++/13",
@@ -186,7 +190,11 @@
 	],
 	"MOC_PREDEFS_FILE" : "/home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
-	"MOC_SKIP" : [],
+	"MOC_SKIP" : 
+	[
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.h"
+	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 1,
 	"PARSE_CACHE_FILE" : "/home/anhtran99hn/system-monitor/build-dbus/src/gui/CMakeFiles/gui_lib_autogen.dir/ParseCache.txt",
@@ -204,6 +212,11 @@
 		],
 		[
 			"/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp",
 			"MU",
 			null
 		],
@@ -233,16 +246,6 @@
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/socket_client.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/anhtran99hn/system-monitor/src/gui/socket_worker.cpp",
-			"MU",
-			null
-		],
-		[
 			"/home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp",
 			"MU",
 			null
@@ -250,7 +253,11 @@
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
-	"UIC_SKIP" : [],
+	"UIC_SKIP" : 
+	[
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.h"
+	],
 	"UIC_UI_FILES" : [],
 	"VERBOSITY" : 0
 }

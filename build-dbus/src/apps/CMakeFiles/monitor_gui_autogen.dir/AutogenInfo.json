@@ -16,6 +16,7 @@
 	[
 		"QT_CHARTS_LIB",
 		"QT_CORE_LIB",
+		"QT_DBUS_LIB",
 		"QT_GUI_LIB",
 		"QT_NO_DEBUG",
 		"QT_OPENGLWIDGETS_LIB",
@@ -32,9 +33,7 @@
 	"MOC_INCLUDES" : 
 	[
 		"/home/anhtran99hn/system-monitor/src/gui",
-		"/home/anhtran99hn/system-monitor/src/ipc",
-		"/home/anhtran99hn/system-monitor/src/monitor",
-		"/home/anhtran99hn/system-monitor/src/ui",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/gui",
 		"/home/anhtran99hn/system-monitor/src/monitor",
 		"/home/anhtran99hn/system-monitor/src/cpu",
 		"/home/anhtran99hn/system-monitor/src/common/logger",
@@ -44,6 +43,9 @@
 		"/home/anhtran99hn/system-monitor/src/memory",
 		"/home/anhtran99hn/system-monitor/src/disk",
 		"/home/anhtran99hn/system-monitor/src/process",
+		"/home/anhtran99hn/system-monitor/src/ipc",
+		"/home/anhtran99hn/system-monitor/src/monitor",
+		"/home/anhtran99hn/system-monitor/src/ui",
 		"/home/anhtran99hn/system-monitor/src/signal",
 		"/home/anhtran99hn/system-monitor/src/app",
 		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
@@ -54,6 +56,7 @@
 		"/usr/include/x86_64-linux-gnu/qt6/QtCharts",
 		"/usr/include/x86_64-linux-gnu/qt6/QtOpenGL",
 		"/usr/include/x86_64-linux-gnu/qt6/QtOpenGLWidgets",
+		"/usr/include/x86_64-linux-gnu/qt6/QtDBus",
 		"/usr/include",
 		"/usr/include/c++/13",
 		"/usr/include/x86_64-linux-gnu/c++/13",

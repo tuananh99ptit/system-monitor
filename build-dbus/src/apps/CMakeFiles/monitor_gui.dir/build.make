@@ -125,9 +125,10 @@ monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.4.2
 monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.4.2
 monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
-monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 monitor_gui: /usr/lib/x86_64-linux-gnu/libGLX.so
 monitor_gui: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6.4.2
+monitor_gui: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 monitor_gui: src/monitor/libmonitor_lib.a
 monitor_gui: src/cpu/libcpu_lib.a
 monitor_gui: src/memory/libmemory_lib.a

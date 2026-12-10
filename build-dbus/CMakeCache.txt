@@ -383,7 +383,7 @@ cpu_lib_LIB_DEPENDS:STATIC=general;common;
 disk_lib_LIB_DEPENDS:STATIC=general;common;
 
 //Dependencies for the target
-gui_lib_LIB_DEPENDS:STATIC=general;Qt6::Core;general;Qt6::Widgets;general;Qt6::Charts;general;ipc_lib;
+gui_lib_LIB_DEPENDS:STATIC=general;Qt6::Core;general;Qt6::Widgets;general;Qt6::Charts;general;Qt6::DBus;general;monitor_lib;
 
 //Dependencies for the target
 memory_lib_LIB_DEPENDS:STATIC=general;common;
