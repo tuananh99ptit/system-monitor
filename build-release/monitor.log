@@ -12,3 +12,10 @@
 21:23:20 ERROR Fail to open file: /proc/20348/stat
 21:23:20 ERROR Fail to open file: /proc/20349/stat
 21:23:20 ERROR Fail to open file: /proc/20350/stat
+21:38:15 ERROR Fail to open file: /proc/21467/stat
+21:38:15 ERROR Fail to open file: /proc/21468/stat
+21:38:20 ERROR Fail to open file: /proc/21516/stat
+21:38:20 ERROR Fail to open file: /proc/21517/stat
+21:38:20 ERROR Fail to open file: /proc/21527/stat
+21:39:09 ERROR Fail to open file: /proc/21613/stat
+21:39:10 ERROR Fail to open file: /proc/21624/stat

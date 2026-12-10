@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgui_lib.a CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o CMakeFiles/gui_lib.dir/main_window.cpp.o CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o CMakeFiles/gui_lib.dir/top_toolbar.cpp.o CMakeFiles/gui_lib.dir/socket_client.cpp.o CMakeFiles/gui_lib.dir/socket_worker.cpp.o CMakeFiles/gui_lib.dir/process_table_widget.cpp.o CMakeFiles/gui_lib.dir/process_model.cpp.o CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o CMakeFiles/gui_lib.dir/settings_dialog.cpp.o
+/usr/bin/ranlib libgui_lib.a

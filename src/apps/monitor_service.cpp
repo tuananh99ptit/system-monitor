@@ -1,47 +1,59 @@
-#include "monitor_data.h"
-#include "monitor_worker.h"
-#include "signal_handler.h"
-#include "unix_socket_server.h"
-#include <chrono>
+#include "dbus_service.h"           // D-Bus Service management class for Task 1
+#include "monitor_data.h"           // Thread-safe central data store
+#include "monitor_worker.h"         // Background thread reading metrics from /proc
+#include "signal_handler.h"         // Project's SIGINT / SIGTERM signal handler
+
+#include <QCoreApplication>         // Event Loop required for QtDBus to work
+#include <QTimer>                   // Periodic timer to check the process shutdown signal
 #include <iostream>
 #include <unistd.h>
 
-int main() {
-    // 1. Install system signal handlers (SIGINT, SIGTERM) to stop the service gracefully
-    if (!ShutdownSignal::Install()) {
+int main(int argc, char* argv[]) {
+    // 1. Install the OS signal handlers (Ctrl+C / SIGTERM)
+    if(!ShutdownSignal::Install()) {
         std::cerr << "[Service Error] Failed to install signal handlers\n";
-        return 1;
+        return 1; 
     }
 
-    // Print the PID and PPID of the service process for easy tracking/management
+    // 2. Initialize QCoreApplication as the Event Loop listening for messages from dbus-daemon
+    QCoreApplication app(argc, argv);
+    QCoreApplication::setApplicationName("monitor_service");
+    QCoreApplication::setApplicationVersion("2.0.0");
+
     std::cout << "Monitor Service Started (pid=" << getpid() << ", ppid=" << getppid() << ")\n";
 
-    // 2. Initialize the thread-safe central data area
+    // 3. Initialize the shared data area and run MonitorWorker reading /proc
     MonitorData monitorData;
-
-    // 3. Start the worker thread that periodically collects system metrics
     MonitorWorker worker(monitorData);
     worker.Start();
 
-    // 4. Start UnixSocketServer listening at /tmp/system_monitor.sock
-    // The handling of "get_status" and "get_processes" requests is inside UnixSocketServer
-    UnixSocketServer server(monitorData, "/tmp/system_monitor.sock");
-    if (!server.start()) {
-        std::cerr << "[Service Error] Failed to start UnixSocketServer\n";
-        worker.Stop(); // Stop the worker if the socket server fails to start
+    // 4. Register the D-Bus Service (completely replaces the old UnixSocketServer)
+    MonitorDBusService dbusService(monitorData);
+    if(!dbusService.registerOnBus()) {
+        std::cerr << "[Service Error] Failed to register D-Bus Service\n";
+        worker.Stop();
         return 1;
     }
 
-    // 5. The main thread sleeps waiting for a stop signal, checking every 1 second to save CPU
-    while (!ShutdownSignal::IsRequested()) {
-        ShutdownSignal::SleepUnlessRequested(std::chrono::seconds(1));
-    }
+    // 5. Use a QTimer (200ms) to check the shutdown flag inside the Event Loop (no blocking while-sleep)
+    QTimer shutdownTimer;
+    QObject::connect(&shutdownTimer, &QTimer::timeout, &app, [&]() {
+        if(ShutdownSignal::IsRequested()) {
+            std::cout << "\n[Service] Stopping process...\n";
+            shutdownTimer.stop();
+            // Unregister from D-Bus first
+            dbusService.unregisterFromBus();
+            // Exit the app.exec() loop
+            QCoreApplication::quit();
+        }
+    });
+    shutdownTimer.start(200);
 
-    // 6. Shut down in reverse order: stop the socket server first, then stop the worker
-    std::cout << "\n[Service] Stopping process...\n";
-    server.stop();
+    // Run the service's main Event Loop
+    const int exitCode = app.exec();
+
+    // 6. Stop the data collection thread after D-Bus and the Event Loop have shut down
     worker.Stop();
-
     std::cout << "Monitor Service stopped.\n";
-    return 0;
+    return exitCode;
 }

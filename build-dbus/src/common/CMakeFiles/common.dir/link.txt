@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcommon.a CMakeFiles/common.dir/common_autogen/mocs_compilation.cpp.o CMakeFiles/common.dir/logger/logger.cpp.o CMakeFiles/common.dir/file_reader/file_reader.cpp.o CMakeFiles/common.dir/utils/utils.cpp.o
+/usr/bin/ranlib libcommon.a

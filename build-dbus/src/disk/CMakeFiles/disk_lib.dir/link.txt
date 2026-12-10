@@ -1,0 +1,2 @@
+/usr/bin/ar qc libdisk_lib.a CMakeFiles/disk_lib.dir/disk_lib_autogen/mocs_compilation.cpp.o CMakeFiles/disk_lib.dir/disk_monitor.cpp.o
+/usr/bin/ranlib libdisk_lib.a

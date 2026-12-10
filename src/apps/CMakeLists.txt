@@ -14,6 +14,7 @@ target_link_libraries(monitor_service PRIVATE
     signal_lib
     ipc_lib
     app_lib
+    service_lib
 )
 
 # ------------------------------------------------------------------------------

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmonitor_lib.a CMakeFiles/monitor_lib.dir/monitor_lib_autogen/mocs_compilation.cpp.o CMakeFiles/monitor_lib.dir/monitor_data.cpp.o CMakeFiles/monitor_lib.dir/monitor_worker.cpp.o
+/usr/bin/ranlib libmonitor_lib.a

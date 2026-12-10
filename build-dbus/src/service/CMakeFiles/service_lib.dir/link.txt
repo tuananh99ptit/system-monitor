@@ -1,0 +1,2 @@
+/usr/bin/ar qc libservice_lib.a CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o CMakeFiles/service_lib.dir/dbus_service.cpp.o
+/usr/bin/ranlib libservice_lib.a

@@ -14,7 +14,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets DBus)
 
 # ==============================================================================
 # 1. ADD SUBDIRECTORIES (MODULES)
@@ -28,6 +28,7 @@ add_subdirectory(src/app)
 add_subdirectory(src/monitor)
 add_subdirectory(src/ui)
 add_subdirectory(src/signal)
+add_subdirectory(src/service)
 add_subdirectory(src/apps)
 add_subdirectory(src/ipc)
 add_subdirectory(src/gui)

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libprocess_lib.a CMakeFiles/process_lib.dir/process_lib_autogen/mocs_compilation.cpp.o CMakeFiles/process_lib.dir/process_monitor.cpp.o
+/usr/bin/ranlib libprocess_lib.a
