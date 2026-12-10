@@ -4,6 +4,10 @@
 src/disk/disk_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/disk/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/disk/disk_monitor.cpp \
   /home/anhtran99hn/system-monitor/src/disk/disk_monitor.h \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/disk/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/disk/disk_monitor.cpp \
+  /home/anhtran99hn/system-monitor/src/disk/disk_monitor.h \
   /usr/bin/cmake
 
 

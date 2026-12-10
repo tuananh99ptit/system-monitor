@@ -6,4 +6,8 @@
  /home/anhtran99hn/system-monitor/src/cpu/cpu_monitor.cpp
  /home/anhtran99hn/system-monitor/src/cpu/cpu_monitor.h
  /usr/bin/cmake
+ /home/anhtran99hn/system-monitor/src/cpu/CMakeLists.txt
+ /home/anhtran99hn/system-monitor/src/cpu/cpu_monitor.cpp
+ /home/anhtran99hn/system-monitor/src/cpu/cpu_monitor.h
+ /usr/bin/cmake
 

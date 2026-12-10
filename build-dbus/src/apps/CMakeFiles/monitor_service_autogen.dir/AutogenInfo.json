@@ -36,6 +36,7 @@
 		"/home/anhtran99hn/system-monitor/src/monitor",
 		"/home/anhtran99hn/system-monitor/src/app",
 		"/home/anhtran99hn/system-monitor/src/service",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
 		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",

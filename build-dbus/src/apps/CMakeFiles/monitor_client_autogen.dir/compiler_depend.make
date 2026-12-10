@@ -3,6 +3,12 @@
 
 src/apps/monitor_client_autogen/timestamp: /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/apps/monitor_client.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_client.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_client.cpp \
   /usr/bin/cmake
 
 

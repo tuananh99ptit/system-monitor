@@ -69,17 +69,29 @@ include src/service/CMakeFiles/service_lib.dir/progress.make
 # Include the compile flags for this target's objects.
 include src/service/CMakeFiles/service_lib.dir/flags.make
 
+src/service/monitor_adaptor.moc: src/service/monitor_adaptor.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating monitor_adaptor.moc"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/lib/qt6/libexec/moc @/home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.moc_parameters
+
+src/service/monitor_adaptor.cpp: /home/anhtran99hn/system-monitor/dbus/com.systemmonitor.Monitor.xml
+src/service/monitor_adaptor.cpp: /usr/lib/qt6/bin/qdbuscpp2xml
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating monitor_adaptor.cpp, monitor_adaptor.h"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/lib/qt6/bin/qdbusxml2cpp -m -a monitor_adaptor -c MonitorAdaptor -i dbus_service.h -l MonitorDBusService /home/anhtran99hn/system-monitor/dbus/com.systemmonitor.Monitor.xml
+
+src/service/monitor_adaptor.h: src/service/monitor_adaptor.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate src/service/monitor_adaptor.h
+
 src/service/service_lib_autogen/timestamp: /usr/lib/qt6/libexec/moc
 src/service/service_lib_autogen/timestamp: /usr/lib/qt6/libexec/uic
 src/service/service_lib_autogen/timestamp: src/service/CMakeFiles/service_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target service_lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Automatic MOC and UIC for target service_lib"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/cmake -E cmake_autogen /home/anhtran99hn/system-monitor/build-dbus/src/service/CMakeFiles/service_lib_autogen.dir/AutogenInfo.json ""
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/cmake -E touch /home/anhtran99hn/system-monitor/build-dbus/src/service/service_lib_autogen/timestamp
 
 src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o: src/service/CMakeFiles/service_lib.dir/flags.make
 src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o: src/service/service_lib_autogen/mocs_compilation.cpp
 src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o: src/service/CMakeFiles/service_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o -MF CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o -c /home/anhtran99hn/system-monitor/build-dbus/src/service/service_lib_autogen/mocs_compilation.cpp
 
 src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.i: cmake_force
@@ -93,7 +105,7 @@ src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.
 src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o: src/service/CMakeFiles/service_lib.dir/flags.make
 src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o: /home/anhtran99hn/system-monitor/src/service/dbus_service.cpp
 src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o: src/service/CMakeFiles/service_lib.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o -MF CMakeFiles/service_lib.dir/dbus_service.cpp.o.d -o CMakeFiles/service_lib.dir/dbus_service.cpp.o -c /home/anhtran99hn/system-monitor/src/service/dbus_service.cpp
 
 src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.i: cmake_force
@@ -104,19 +116,36 @@ src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/service_lib.dir/dbus_service.cpp.s"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/service/dbus_service.cpp -o CMakeFiles/service_lib.dir/dbus_service.cpp.s
 
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o: src/service/CMakeFiles/service_lib.dir/flags.make
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o: src/service/monitor_adaptor.cpp
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o: src/service/monitor_adaptor.moc
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o: src/service/CMakeFiles/service_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o -MF CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o.d -o CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o -c /home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.cpp
+
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/service_lib.dir/monitor_adaptor.cpp.i"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.cpp > CMakeFiles/service_lib.dir/monitor_adaptor.cpp.i
+
+src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/service_lib.dir/monitor_adaptor.cpp.s"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.cpp -o CMakeFiles/service_lib.dir/monitor_adaptor.cpp.s
+
 # Object files for target service_lib
 service_lib_OBJECTS = \
 "CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o" \
-"CMakeFiles/service_lib.dir/dbus_service.cpp.o"
+"CMakeFiles/service_lib.dir/dbus_service.cpp.o" \
+"CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o"
 
 # External object files for target service_lib
 service_lib_EXTERNAL_OBJECTS =
 
 src/service/libservice_lib.a: src/service/CMakeFiles/service_lib.dir/service_lib_autogen/mocs_compilation.cpp.o
 src/service/libservice_lib.a: src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o
+src/service/libservice_lib.a: src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o
 src/service/libservice_lib.a: src/service/CMakeFiles/service_lib.dir/build.make
 src/service/libservice_lib.a: src/service/CMakeFiles/service_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libservice_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libservice_lib.a"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && $(CMAKE_COMMAND) -P CMakeFiles/service_lib.dir/cmake_clean_target.cmake
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/service_lib.dir/link.txt --verbose=$(VERBOSE)
 
@@ -128,6 +157,9 @@ src/service/CMakeFiles/service_lib.dir/clean:
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/service && $(CMAKE_COMMAND) -P CMakeFiles/service_lib.dir/cmake_clean.cmake
 .PHONY : src/service/CMakeFiles/service_lib.dir/clean
 
+src/service/CMakeFiles/service_lib.dir/depend: src/service/monitor_adaptor.cpp
+src/service/CMakeFiles/service_lib.dir/depend: src/service/monitor_adaptor.h
+src/service/CMakeFiles/service_lib.dir/depend: src/service/monitor_adaptor.moc
 src/service/CMakeFiles/service_lib.dir/depend: src/service/service_lib_autogen/timestamp
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/anhtran99hn/system-monitor /home/anhtran99hn/system-monitor/src/service /home/anhtran99hn/system-monitor/build-dbus /home/anhtran99hn/system-monitor/build-dbus/src/service /home/anhtran99hn/system-monitor/build-dbus/src/service/CMakeFiles/service_lib.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : src/service/CMakeFiles/service_lib.dir/depend

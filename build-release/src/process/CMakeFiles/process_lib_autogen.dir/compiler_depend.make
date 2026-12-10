@@ -4,6 +4,10 @@
 src/process/process_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/process/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/process/process_monitor.cpp \
   /home/anhtran99hn/system-monitor/src/process/process_monitor.h \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/process/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/process/process_monitor.cpp \
+  /home/anhtran99hn/system-monitor/src/process/process_monitor.h \
   /usr/bin/cmake
 
 

@@ -1,37 +1,38 @@
-#pragma once 
+#pragma once
+#include "monitor_data.h"    // Provides the SystemInfo struct and the thread-safe MonitorData class
+#include "process_monitor.h" // Provides the ProcessInfo struct and the ProcessMonitor /proc scanner class
+#include <QList>             // Required include in the header so monitor_adaptor.h recognizes QList<QVariantMap>
+#include <QObject>
+#include <QString>
+#include <QVariantMap>       // Required include in the header so monitor_adaptor.h recognizes QVariantMap
 
-#include "monitor_data.h" // Thread-safe central data store from monitor_lib
-#include <QObject>        // Required base class for QtDBus's Meta-Object mechanism
-#include <QString>        // Qt string type (automatically maps to type 's' on D-Bus)
-
-class MonitorDBusService : public QObject {
-    // Enable MOC so QtDBus recognizes the class's slots/signals
-    Q_OBJECT;
-
-    // Declare the standard D-Bus Interface name for this object
+class MonitorDBusService : public QObject
+{
+    Q_OBJECT
+    // Declare the D-Bus Interface name matching the dbus/com.systemmonitor.Monitor.xml file
     Q_CLASSINFO("D-Bus Interface", "com.systemmonitor.Monitor")
 
-public: 
-    // Service identifier (Bus Name) and object path (Object Path) on D-Bus
+public:
     static constexpr const char* kServiceName = "com.systemmonitor.Service";
     static constexpr const char* kObjectPath  = "/com/systemmonitor/Monitor";
 
-    // Receive a MonitorData reference so it's ready to read system data in Task 2
     explicit MonitorDBusService(MonitorData& monitorData, QObject* parent = nullptr);
     ~MonitorDBusService() override;
 
-    // Connect to the Session Bus and register the Object + Service Name
-    bool registerOnBus(); 
-    // Unregister from D-Bus when stopping the service
+    bool registerOnBus();
     void unregisterFromBus();
 
 public slots:
-    // Task 1: Keep only one Ping() function to verify seamless D-Bus communication via busctl
-    QString Ping();
-private:
-    // Reference to the data shared with MonitorWorker
-    MonitorData& monitorData_;
+    // Two methods matching the names and return types in the XML (replacing Ping() from Task 1)
+    QVariantMap GetSystemInfo();
+    QList<QVariantMap> GetProcessList();
 
-    // Status flag indicating whether it has been registered on D-Bus yet
+private:
+    // Internal helper functions packing C++ data into the D-Bus standard
+    QVariantMap buildSystemInfoMap() const;
+    QList<QVariantMap> buildProcessList() const;
+
+    MonitorData& monitorData_;              // Reference to the data shared with MonitorWorker
+    mutable ProcessMonitor processMonitor_; // Declared mutable because GetProcesses() is not a const function
     bool isRegistered_{false};
 };

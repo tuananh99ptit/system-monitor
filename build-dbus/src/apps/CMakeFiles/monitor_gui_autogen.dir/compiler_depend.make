@@ -3,6 +3,12 @@
 
 src/apps/monitor_gui_autogen/timestamp: /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/apps/monitor_gui.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_gui.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_gui.cpp \
   /usr/bin/cmake
 
 

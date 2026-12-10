@@ -119,11 +119,15 @@ monitor_service: src/monitor/libmonitor_lib.a
 monitor_service: src/signal/libsignal_lib.a
 monitor_service: src/ipc/libipc_lib.a
 monitor_service: src/app/libapp_lib.a
+monitor_service: src/service/libservice_lib.a
+monitor_service: src/monitor/libmonitor_lib.a
 monitor_service: src/cpu/libcpu_lib.a
 monitor_service: src/memory/libmemory_lib.a
 monitor_service: src/disk/libdisk_lib.a
 monitor_service: src/process/libprocess_lib.a
 monitor_service: src/common/libcommon.a
+monitor_service: /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6.4.2
+monitor_service: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
 monitor_service: src/apps/CMakeFiles/monitor_service.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable ../../monitor_service"
 	cd /home/anhtran99hn/system-monitor/build-release/src/apps && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/monitor_service.dir/link.txt --verbose=$(VERBOSE)

@@ -4,6 +4,10 @@
 src/app/app_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/app/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/app/app.cpp \
   /home/anhtran99hn/system-monitor/src/app/app.h \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/app/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/app/app.cpp \
+  /home/anhtran99hn/system-monitor/src/app/app.h \
   /usr/bin/cmake
 
 

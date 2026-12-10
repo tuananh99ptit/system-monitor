@@ -15,6 +15,12 @@ src/apps/monitor_service_autogen/timestamp: /home/anhtran99hn/system-monitor/src
   /usr/bin/cmake \
   /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/apps/monitor_service.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_service.cpp \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/apps/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/apps/monitor_service.cpp \
   /usr/bin/cmake
 
 

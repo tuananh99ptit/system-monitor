@@ -10,6 +10,16 @@ src/signal/signal_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/si
   /usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake \
   /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake \
   /usr/share/cmake-3.28/Modules/FindPackageMessage.cmake \
+  /usr/share/cmake-3.28/Modules/FindThreads.cmake \
+  /home/anhtran99hn/system-monitor/src/signal/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/signal/signal_handler.cpp \
+  /home/anhtran99hn/system-monitor/src/signal/signal_handler.h \
+  /usr/bin/cmake \
+  /usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake \
+  /usr/share/cmake-3.28/Modules/CheckIncludeFileCXX.cmake \
+  /usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake \
+  /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake \
+  /usr/share/cmake-3.28/Modules/FindPackageMessage.cmake \
   /usr/share/cmake-3.28/Modules/FindThreads.cmake
 
 

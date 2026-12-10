@@ -66,8 +66,8 @@ include src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps.dir/compiler_dep
 # Include the progress variables for this target.
 include src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps.dir/progress.make
 
-src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps: src/common/libcommon.a
+src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 
 memory_lib_autogen_timestamp_deps: src/memory/CMakeFiles/memory_lib_autogen_timestamp_deps

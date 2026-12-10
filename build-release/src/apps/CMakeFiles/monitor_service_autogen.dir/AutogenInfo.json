@@ -12,7 +12,7 @@
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "/home/anhtran99hn/system-monitor/build-release/src/apps/monitor_service_autogen/include",
 	"MOC_COMPILATION_FILE" : "/home/anhtran99hn/system-monitor/build-release/src/apps/monitor_service_autogen/mocs_compilation.cpp",
-	"MOC_DEFINITIONS" : [],
+	"MOC_DEFINITIONS" : [ "QT_CORE_LIB", "QT_DBUS_LIB", "QT_NO_DEBUG" ],
 	"MOC_DEPEND_FILTERS" : 
 	[
 		[
@@ -35,6 +35,12 @@
 		"/home/anhtran99hn/system-monitor/src/ipc",
 		"/home/anhtran99hn/system-monitor/src/monitor",
 		"/home/anhtran99hn/system-monitor/src/app",
+		"/home/anhtran99hn/system-monitor/src/service",
+		"/home/anhtran99hn/system-monitor/build-release/src/service",
+		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
+		"/usr/include/x86_64-linux-gnu/qt6",
+		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
+		"/usr/include/x86_64-linux-gnu/qt6/QtDBus",
 		"/usr/include/c++/13",
 		"/usr/include/x86_64-linux-gnu/c++/13",
 		"/usr/include/c++/13/backward",

@@ -394,6 +394,9 @@ monitor_lib_LIB_DEPENDS:STATIC=general;cpu_lib;general;memory_lib;general;disk_l
 //Dependencies for the target
 process_lib_LIB_DEPENDS:STATIC=general;common;
 
+//Dependencies for the target
+service_lib_LIB_DEPENDS:STATIC=general;Qt6::Core;general;Qt6::DBus;general;monitor_lib;
+
 //Value Computed by CMake
 system_monitor_BINARY_DIR:STATIC=/home/anhtran99hn/system-monitor/build-release
 
@@ -529,7 +532,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=13
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=14
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

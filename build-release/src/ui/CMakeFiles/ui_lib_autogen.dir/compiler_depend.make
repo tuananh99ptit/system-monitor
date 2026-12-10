@@ -4,6 +4,10 @@
 src/ui/ui_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/ui/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/ui/console_renderer.cpp \
   /home/anhtran99hn/system-monitor/src/ui/console_renderer.h \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/ui/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/ui/console_renderer.cpp \
+  /home/anhtran99hn/system-monitor/src/ui/console_renderer.h \
   /usr/bin/cmake
 
 

@@ -129,6 +129,17 @@
 /home/anhtran99hn/system-monitor/build-release/src/signal/CMakeFiles/install/strip.dir
 /home/anhtran99hn/system-monitor/build-release/src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps.dir
 /home/anhtran99hn/system-monitor/build-release/src/signal/CMakeFiles/signal_lib_autogen.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/service_lib.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/package.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/package_source.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/edit_cache.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/rebuild_cache.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/list_install_components.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/install.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/install/local.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/install/strip.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/service_lib_autogen_timestamp_deps.dir
+/home/anhtran99hn/system-monitor/build-release/src/service/CMakeFiles/service_lib_autogen.dir
 /home/anhtran99hn/system-monitor/build-release/src/apps/CMakeFiles/monitor_service.dir
 /home/anhtran99hn/system-monitor/build-release/src/apps/CMakeFiles/monitor_client.dir
 /home/anhtran99hn/system-monitor/build-release/src/apps/CMakeFiles/monitor_gui.dir

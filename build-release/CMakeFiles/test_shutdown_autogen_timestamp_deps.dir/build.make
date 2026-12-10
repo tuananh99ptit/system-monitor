@@ -67,8 +67,8 @@ include CMakeFiles/test_shutdown_autogen_timestamp_deps.dir/compiler_depend.make
 include CMakeFiles/test_shutdown_autogen_timestamp_deps.dir/progress.make
 
 CMakeFiles/test_shutdown_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
-CMakeFiles/test_shutdown_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_shutdown_autogen_timestamp_deps: src/signal/libsignal_lib.a
+CMakeFiles/test_shutdown_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 
 test_shutdown_autogen_timestamp_deps: CMakeFiles/test_shutdown_autogen_timestamp_deps
 test_shutdown_autogen_timestamp_deps: CMakeFiles/test_shutdown_autogen_timestamp_deps.dir/build.make

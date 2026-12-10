@@ -31,6 +31,7 @@
 	"MOC_INCLUDES" : 
 	[
 		"/home/anhtran99hn/system-monitor/src/service",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service",
 		"/home/anhtran99hn/system-monitor/src/monitor",
 		"/home/anhtran99hn/system-monitor/src/cpu",
 		"/home/anhtran99hn/system-monitor/src/common/logger",
@@ -73,7 +74,11 @@
 	],
 	"MOC_PREDEFS_FILE" : "/home/anhtran99hn/system-monitor/build-dbus/src/service/service_lib_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
-	"MOC_SKIP" : [],
+	"MOC_SKIP" : 
+	[
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.cpp",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.h"
+	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 1,
 	"PARSE_CACHE_FILE" : "/home/anhtran99hn/system-monitor/build-dbus/src/service/CMakeFiles/service_lib_autogen.dir/ParseCache.txt",
@@ -92,7 +97,11 @@
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
-	"UIC_SKIP" : [],
+	"UIC_SKIP" : 
+	[
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.cpp",
+		"/home/anhtran99hn/system-monitor/build-dbus/src/service/monitor_adaptor.h"
+	],
 	"UIC_UI_FILES" : [],
 	"VERBOSITY" : 0
 }

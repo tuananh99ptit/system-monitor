@@ -66,8 +66,8 @@ include src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps.dir/compiler_depend.ma
 # Include the progress variables for this target.
 include src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps.dir/progress.make
 
-src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps: src/common/libcommon.a
+src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 
 cpu_lib_autogen_timestamp_deps: src/cpu/CMakeFiles/cpu_lib_autogen_timestamp_deps

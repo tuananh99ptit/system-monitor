@@ -247,6 +247,30 @@ dbus_service.cpp.s:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib.dir/build.make src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.s
 .PHONY : dbus_service.cpp.s
 
+monitor_adaptor.o: monitor_adaptor.cpp.o
+.PHONY : monitor_adaptor.o
+
+# target to build an object file
+monitor_adaptor.cpp.o:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib.dir/build.make src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o
+.PHONY : monitor_adaptor.cpp.o
+
+monitor_adaptor.i: monitor_adaptor.cpp.i
+.PHONY : monitor_adaptor.i
+
+# target to preprocess a source file
+monitor_adaptor.cpp.i:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib.dir/build.make src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.i
+.PHONY : monitor_adaptor.cpp.i
+
+monitor_adaptor.s: monitor_adaptor.cpp.s
+.PHONY : monitor_adaptor.s
+
+# target to generate assembly for a file
+monitor_adaptor.cpp.s:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib.dir/build.make src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.s
+.PHONY : monitor_adaptor.cpp.s
+
 service_lib_autogen/mocs_compilation.o: service_lib_autogen/mocs_compilation.cpp.o
 .PHONY : service_lib_autogen/mocs_compilation.o
 
@@ -291,6 +315,9 @@ help:
 	@echo "... dbus_service.o"
 	@echo "... dbus_service.i"
 	@echo "... dbus_service.s"
+	@echo "... monitor_adaptor.o"
+	@echo "... monitor_adaptor.i"
+	@echo "... monitor_adaptor.s"
 	@echo "... service_lib_autogen/mocs_compilation.o"
 	@echo "... service_lib_autogen/mocs_compilation.i"
 	@echo "... service_lib_autogen/mocs_compilation.s"

@@ -313,9 +313,13 @@ src/apps/CMakeFiles/monitor_service.dir/monitor_service.cpp.o
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  /usr/include/x86_64-linux-gnu/gnu/stubs.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QCoreApplication
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QList
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydata.h
@@ -398,6 +402,8 @@ src/apps/CMakeFiles/monitor_service.dir/monitor_service.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtmetamacros.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h
  /usr/include/x86_64-linux-gnu/sys/cdefs.h

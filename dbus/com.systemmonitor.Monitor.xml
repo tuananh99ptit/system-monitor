@@ -1,0 +1,23 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+  <!-- Khai báo tên D-Bus Interface chuẩn của hệ thống -->
+  <interface name="com.systemmonitor.Monitor">
+
+    <!-- Method 1: Gộp CPU, Memory chi tiết, Disk và ProcessCount vào 1 gói a{sv} -->
+    <method name="GetSystemInfo">
+      <!-- direction="out" nghĩa là tham số trả về từ Service A cho Client -->
+      <arg name="info" type="a{sv}" direction="out"/>
+      <!-- Chỉ dẫn cho qdbusxml2cpp ánh xạ tham số trả về số 0 (Out0) sang kiểu QVariantMap -->
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+    </method>
+
+    <!-- Method 2: Trả về danh sách các tiến trình đang chạy dưới dạng mảng aa{sv} -->
+    <method name="GetProcessList">
+      <arg name="processes" type="aa{sv}" direction="out"/>
+      <!-- Chỉ dẫn cho qdbusxml2cpp ánh xạ Out0 sang QList<QVariantMap> (dấu < > viết là &lt; &gt; trong XML) -->
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
+    </method>
+
+  </interface>
+</node>

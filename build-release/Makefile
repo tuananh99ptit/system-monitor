@@ -845,6 +845,45 @@ signal_lib_autogen/fast:
 .PHONY : signal_lib_autogen/fast
 
 #=============================================================================
+# Target rules for targets named service_lib
+
+# Build rule for target.
+service_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 service_lib
+.PHONY : service_lib
+
+# fast build rule for target.
+service_lib/fast:
+	$(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib.dir/build.make src/service/CMakeFiles/service_lib.dir/build
+.PHONY : service_lib/fast
+
+#=============================================================================
+# Target rules for targets named service_lib_autogen_timestamp_deps
+
+# Build rule for target.
+service_lib_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 service_lib_autogen_timestamp_deps
+.PHONY : service_lib_autogen_timestamp_deps
+
+# fast build rule for target.
+service_lib_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib_autogen_timestamp_deps.dir/build.make src/service/CMakeFiles/service_lib_autogen_timestamp_deps.dir/build
+.PHONY : service_lib_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named service_lib_autogen
+
+# Build rule for target.
+service_lib_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 service_lib_autogen
+.PHONY : service_lib_autogen
+
+# fast build rule for target.
+service_lib_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f src/service/CMakeFiles/service_lib_autogen.dir/build.make src/service/CMakeFiles/service_lib_autogen.dir/build
+.PHONY : service_lib_autogen/fast
+
+#=============================================================================
 # Target rules for targets named monitor_service
 
 # Build rule for target.
@@ -1461,6 +1500,8 @@ help:
 	@echo "... monitor_service_autogen_timestamp_deps"
 	@echo "... process_lib_autogen"
 	@echo "... process_lib_autogen_timestamp_deps"
+	@echo "... service_lib_autogen"
+	@echo "... service_lib_autogen_timestamp_deps"
 	@echo "... signal_lib_autogen"
 	@echo "... signal_lib_autogen_timestamp_deps"
 	@echo "... system_monitor_autogen"
@@ -1493,6 +1534,7 @@ help:
 	@echo "... monitor_lib"
 	@echo "... monitor_service"
 	@echo "... process_lib"
+	@echo "... service_lib"
 	@echo "... signal_lib"
 	@echo "... system_monitor"
 	@echo "... test_common"

@@ -4,6 +4,10 @@
 src/memory/memory_lib_autogen/timestamp: /home/anhtran99hn/system-monitor/src/memory/CMakeLists.txt \
   /home/anhtran99hn/system-monitor/src/memory/memory_monitor.cpp \
   /home/anhtran99hn/system-monitor/src/memory/memory_monitor.h \
+  /usr/bin/cmake \
+  /home/anhtran99hn/system-monitor/src/memory/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/memory/memory_monitor.cpp \
+  /home/anhtran99hn/system-monitor/src/memory/memory_monitor.h \
   /usr/bin/cmake
 
 
