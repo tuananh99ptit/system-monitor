@@ -738,6 +738,7 @@ src/service/CMakeFiles/service_lib.dir/monitor_adaptor.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaObject \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QByteArray \

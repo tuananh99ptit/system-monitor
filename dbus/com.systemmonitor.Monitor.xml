@@ -1,23 +1,36 @@
 <!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
 <node>
-  <!-- Declare the standard system D-Bus Interface name -->
   <interface name="com.systemmonitor.Monitor">
 
-    <!-- Method 1: Bundle CPU, detailed Memory, Disk, and ProcessCount into a single a{sv} package -->
+    <!-- ==================== APPROACH 1: METHODS (Client actively calls) ==================== -->
     <method name="GetSystemInfo">
-      <!-- direction="out" means the parameter is returned from Service A to the Client -->
       <arg name="info" type="a{sv}" direction="out"/>
-      <!-- Directive for qdbusxml2cpp to map the 0th return parameter (Out0) to the QVariantMap type -->
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
     </method>
 
-    <!-- Method 2: Return the list of running processes as an aa{sv} array -->
     <method name="GetProcessList">
       <arg name="processes" type="aa{sv}" direction="out"/>
-      <!-- Directive for qdbusxml2cpp to map Out0 to QList<QVariantMap> (the < > characters are written as &lt; &gt; in XML) -->
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
     </method>
+
+    <!-- ==================== APPROACH 2: SIGNALS (Service actively emits) ==================== -->
+
+    <!-- Signal 1: Periodically emits the 4 overall metrics (cpuUsage, memoryUsage, diskUsage, processCount) -->
+    <signal name="SystemStatsUpdated">
+      <!-- The signal's only parameter has the a{sv} signature (equivalent to QVariantMap) -->
+      <arg name="stats" type="a{sv}"/>
+      <!-- Directive for qdbusxml2cpp to map the 0th output parameter (Out0) to the QVariantMap type -->
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+    </signal>
+
+    <!-- Signal 2: Periodically emits the process list as an aa{sv} array -->
+    <signal name="ProcessListUpdated">
+      <!-- The signal's only parameter has the aa{sv} signature (equivalent to QList<QVariantMap>) -->
+      <arg name="processes" type="aa{sv}"/>
+      <!-- Directive for qdbusxml2cpp to map Out0 to QList<QVariantMap> -->
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
+    </signal>
 
   </interface>
 </node>
