@@ -48,6 +48,13 @@ public Q_SLOTS: // METHODS
         return asyncCallWithArgumentList(QStringLiteral("GetSystemInfo"), argumentList);
     }
 
+    inline QDBusPendingReply<> SetRefreshInterval(int intervalMs)
+    {
+        QList<QVariant> argumentList;
+        argumentList << QVariant::fromValue(intervalMs);
+        return asyncCallWithArgumentList(QStringLiteral("SetRefreshInterval"), argumentList);
+    }
+
 Q_SIGNALS: // SIGNALS
     void ProcessListUpdated(const QList<QVariantMap> &processes);
     void SystemStatsUpdated(const QVariantMap &stats);

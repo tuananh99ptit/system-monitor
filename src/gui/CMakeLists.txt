@@ -23,6 +23,8 @@ add_library(gui_lib STATIC
     top_toolbar.h
     dbus_polling_client.cpp       # Implementation file of the new D-Bus Client (replaces socket_client.cpp & socket_worker.cpp)
     dbus_polling_client.h         # Header file of the new D-Bus Client (replaces socket_client.h & socket_worker.h)
+    dbus_signal_client.cpp        # [Mới ở Task 5] Client nhận D-Bus Signals theo cơ chế Event-Driven
+    dbus_signal_client.h          # [Mới ở Task 5] Khai báo lớp DBusSignalClient
     ${DBUS_PROXY_SOURCES}         # Add the auto-generated monitor_proxy.h/.cpp to gui_lib's compilation list
     process_table_widget.h
     process_table_widget.cpp

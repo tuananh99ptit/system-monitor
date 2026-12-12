@@ -18,6 +18,8 @@
 // Provides Qt's leveled logging macros (qInfo, qWarning, qCritical) to the terminal.
 #include <QDebug>
 
+#include <QtGlobal> // Cung cấp hàm qMax() để giới hạn giá trị tối thiểu an toàn
+
 // Constructor definition:
 // - Initialize the QObject base class with the parent pointer.
 // - Bind the monitorData_ reference to the data area shared with the background MonitorWorker thread.
@@ -200,4 +202,21 @@ QList<QVariantMap> MonitorDBusService::buildProcessList() const
     }
 
     return list;
+}
+
+// Nhận yêu cầu đổi chu kỳ phát tín hiệu từ Client B qua D-Bus
+void MonitorDBusService::SetRefreshInterval(int intervalMs) {
+    // Giới hạn tối thiểu 100ms để tránh quét /proc quá dày gây nặng CPU
+    const int clampedMs = qMax(100, intervalMs);
+    // Lưu lại giá trị chu kỳ mới vào biến thành viên
+    broadcastIntervalMs_ = clampedMs; 
+
+    // Nếu bộ đếm phát signal đang chạy 
+    if(broadcastTimer_ && broadcastTimer_->isActive()) {
+        // Cập nhật ngay tốc độ đếm mới không cần dừng timer
+        broadcastTimer_->setInterval(broadcastIntervalMs_);
+    }
+
+    // In thông báo xác nhận lên terminal của Service A (monitor_service)
+    qInfo() << "[DBus] Signal broadcast interval updated to" << broadcastIntervalMs_ << "ms";
 }

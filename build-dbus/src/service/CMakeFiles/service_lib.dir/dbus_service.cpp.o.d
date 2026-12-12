@@ -746,4 +746,5 @@ src/service/CMakeFiles/service_lib.dir/dbus_service.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusConnection \
  /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusError \
  /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusMetaType \
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QtGlobal

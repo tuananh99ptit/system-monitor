@@ -295,6 +295,30 @@ dbus_polling_client.cpp.s:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.s
 .PHONY : dbus_polling_client.cpp.s
 
+dbus_signal_client.o: dbus_signal_client.cpp.o
+.PHONY : dbus_signal_client.o
+
+# target to build an object file
+dbus_signal_client.cpp.o:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.o
+.PHONY : dbus_signal_client.cpp.o
+
+dbus_signal_client.i: dbus_signal_client.cpp.i
+.PHONY : dbus_signal_client.i
+
+# target to preprocess a source file
+dbus_signal_client.cpp.i:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.i
+.PHONY : dbus_signal_client.cpp.i
+
+dbus_signal_client.s: dbus_signal_client.cpp.s
+.PHONY : dbus_signal_client.s
+
+# target to generate assembly for a file
+dbus_signal_client.cpp.s:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.s
+.PHONY : dbus_signal_client.cpp.s
+
 gui_lib_autogen/mocs_compilation.o: gui_lib_autogen/mocs_compilation.cpp.o
 .PHONY : gui_lib_autogen/mocs_compilation.o
 
@@ -513,6 +537,9 @@ help:
 	@echo "... dbus_polling_client.o"
 	@echo "... dbus_polling_client.i"
 	@echo "... dbus_polling_client.s"
+	@echo "... dbus_signal_client.o"
+	@echo "... dbus_signal_client.i"
+	@echo "... dbus_signal_client.s"
 	@echo "... gui_lib_autogen/mocs_compilation.o"
 	@echo "... gui_lib_autogen/mocs_compilation.i"
 	@echo "... gui_lib_autogen/mocs_compilation.s"

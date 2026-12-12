@@ -27,7 +27,7 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_MonitorDBusService_t {
-    uint offsetsAndSizes[24];
+    uint offsetsAndSizes[28];
     char stringdata0[19];
     char stringdata1[16];
     char stringdata2[26];
@@ -40,6 +40,8 @@ struct qt_meta_stringdata_MonitorDBusService_t {
     char stringdata9[14];
     char stringdata10[15];
     char stringdata11[19];
+    char stringdata12[11];
+    char stringdata13[19];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_MonitorDBusService_t::offsetsAndSizes) + ofs), len 
@@ -56,7 +58,9 @@ Q_CONSTINIT static const qt_meta_stringdata_MonitorDBusService_t qt_meta_stringd
         QT_MOC_LITERAL(125, 9),  // "processes"
         QT_MOC_LITERAL(135, 13),  // "GetSystemInfo"
         QT_MOC_LITERAL(149, 14),  // "GetProcessList"
-        QT_MOC_LITERAL(164, 18)   // "onBroadcastTimeout"
+        QT_MOC_LITERAL(164, 18),  // "SetRefreshInterval"
+        QT_MOC_LITERAL(183, 10),  // "intervalMs"
+        QT_MOC_LITERAL(194, 18)   // "onBroadcastTimeout"
     },
     "MonitorDBusService",
     "D-Bus Interface",
@@ -69,6 +73,8 @@ Q_CONSTINIT static const qt_meta_stringdata_MonitorDBusService_t qt_meta_stringd
     "processes",
     "GetSystemInfo",
     "GetProcessList",
+    "SetRefreshInterval",
+    "intervalMs",
     "onBroadcastTimeout"
 };
 #undef QT_MOC_LITERAL
@@ -80,7 +86,7 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorDBusService[] = {
       10,       // revision
        0,       // classname
        1,   14, // classinfo
-       5,   16, // methods
+       6,   16, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -91,13 +97,14 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorDBusService[] = {
        1,    2,
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       3,    1,   46,    4, 0x06,    1 /* Public */,
-       6,    1,   49,    4, 0x06,    3 /* Public */,
+       3,    1,   52,    4, 0x06,    1 /* Public */,
+       6,    1,   55,    4, 0x06,    3 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       9,    0,   52,    4, 0x0a,    5 /* Public */,
-      10,    0,   53,    4, 0x0a,    6 /* Public */,
-      11,    0,   54,    4, 0x08,    7 /* Private */,
+       9,    0,   58,    4, 0x0a,    5 /* Public */,
+      10,    0,   59,    4, 0x0a,    6 /* Public */,
+      11,    1,   60,    4, 0x0a,    7 /* Public */,
+      13,    0,   63,    4, 0x08,    9 /* Private */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::QVariantMap,    5,
@@ -106,6 +113,7 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorDBusService[] = {
  // slots: parameters
     QMetaType::QVariantMap,
     0x80000000 | 7,
+    QMetaType::Void, QMetaType::Int,   12,
     QMetaType::Void,
 
        0        // eod
@@ -130,6 +138,9 @@ Q_CONSTINIT const QMetaObject MonitorDBusService::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<QVariantMap, std::false_type>,
         // method 'GetProcessList'
         QtPrivate::TypeAndForceComplete<QList<QVariantMap>, std::false_type>,
+        // method 'SetRefreshInterval'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'onBroadcastTimeout'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
@@ -148,7 +159,8 @@ void MonitorDBusService::qt_static_metacall(QObject *_o, QMetaObject::Call _c, i
             if (_a[0]) *reinterpret_cast< QVariantMap*>(_a[0]) = std::move(_r); }  break;
         case 3: { QList<QVariantMap> _r = _t->GetProcessList();
             if (_a[0]) *reinterpret_cast< QList<QVariantMap>*>(_a[0]) = std::move(_r); }  break;
-        case 4: _t->onBroadcastTimeout(); break;
+        case 4: _t->SetRefreshInterval((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 5: _t->onBroadcastTimeout(); break;
         default: ;
         }
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
@@ -200,13 +212,13 @@ int MonitorDBusService::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 5)
+        if (_id < 6)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 6;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 5)
+        if (_id < 6)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 6;
     }
     return _id;
 }

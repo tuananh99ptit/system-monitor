@@ -34,6 +34,9 @@ class MonitorAdaptor: public QDBusAbstractAdaptor
 "      <arg direction=\"out\" type=\"aa{sv}\" name=\"processes\"/>\n"
 "      <annotation value=\"QList&lt;QVariantMap&gt;\" name=\"org.qtproject.QtDBus.QtTypeName.Out0\"/>\n"
 "    </method>\n"
+"    <method name=\"SetRefreshInterval\">\n"
+"      <arg direction=\"in\" type=\"i\" name=\"intervalMs\"/>\n"
+"    </method>\n"
 "    <signal name=\"SystemStatsUpdated\">\n"
 "      <arg type=\"a{sv}\" name=\"stats\"/>\n"
 "      <annotation value=\"QVariantMap\" name=\"org.qtproject.QtDBus.QtTypeName.Out0\"/>\n"
@@ -55,6 +58,7 @@ public: // PROPERTIES
 public Q_SLOTS: // METHODS
     QList<QVariantMap> GetProcessList();
     QVariantMap GetSystemInfo();
+    void SetRefreshInterval(int intervalMs);
 Q_SIGNALS: // SIGNALS
     void ProcessListUpdated(const QList<QVariantMap> &processes);
     void SystemStatsUpdated(const QVariantMap &stats);

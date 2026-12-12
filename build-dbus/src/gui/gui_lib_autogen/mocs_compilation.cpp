@@ -2,6 +2,7 @@
 #include "EWIEGA46WW/moc_cpu_chart_widget.cpp"
 #include "EWIEGA46WW/moc_dashboard_widget.cpp"
 #include "EWIEGA46WW/moc_dbus_polling_client.cpp"
+#include "EWIEGA46WW/moc_dbus_signal_client.cpp"
 #include "EWIEGA46WW/moc_main_window.cpp"
 #include "EWIEGA46WW/moc_process_filter_proxy_model.cpp"
 #include "EWIEGA46WW/moc_process_model.cpp"

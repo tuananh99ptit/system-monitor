@@ -71,9 +71,9 @@ src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/signal/libsignal_lib.a
 src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/ui/libui_lib.a
-src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/gui/libgui_lib.a
 src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/app/libapp_lib.a
 src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/ipc/libipc_lib.a
+src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps: src/gui/libgui_lib.a
 
 monitor_gui_autogen_timestamp_deps: src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps
 monitor_gui_autogen_timestamp_deps: src/apps/CMakeFiles/monitor_gui_autogen_timestamp_deps.dir/build.make

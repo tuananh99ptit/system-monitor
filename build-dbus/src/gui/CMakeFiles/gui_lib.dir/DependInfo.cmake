@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp" "src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp" "src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp" "src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o.d"
+  "/home/anhtran99hn/system-monitor/src/gui/dbus_signal_client.cpp" "src/gui/CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.o.d"
   "/home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/mocs_compilation.cpp" "src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/main_window.cpp" "src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/main_window.cpp.o.d"
   "/home/anhtran99hn/system-monitor/build-dbus/src/gui/monitor_proxy.cpp" "src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/monitor_proxy.cpp.o.d"

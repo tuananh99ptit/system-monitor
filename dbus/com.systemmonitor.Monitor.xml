@@ -14,6 +14,12 @@
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
     </method>
 
+    <!-- Phương thức cho phép Client gửi chu kỳ làm mới (ms) xuống Service A -->
+    <method name="SetRefreshInterval">
+      <!-- Tham số đầu vào kiểu int32 ('i'), tương ứng kiểu int trong C++ -->
+      <arg name="intervalMs" type="i" direction="in"/>
+    </method>
+
     <!-- ==================== APPROACH 2: SIGNALS (Service actively emits) ==================== -->
 
     <!-- Signal 1: Periodically emits the 4 overall metrics (cpuUsage, memoryUsage, diskUsage, processCount) -->

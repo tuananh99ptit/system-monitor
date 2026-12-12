@@ -1,32 +1,31 @@
-#include "main_window.h"          // Declares the MainWindow class
-#include "dashboard_widget.h"     // Declares DashboardWidget (displays CPU, RAM, Disk, Process)
-#include "dbus_polling_client.h"  // Declares DBusPollingClient (replaces socket_worker.h)
-#include "process_table_widget.h" // Declares ProcessTableWidget (displays the process table)
-#include "settings_dialog.h"      // Declares SettingsDialog and the AppSettings struct
-#include "top_toolbar.h"          // Declares TopToolbar (Refresh, Settings buttons)
+#include "main_window.h"          // Khai báo lớp MainWindow
+#include "dashboard_widget.h"     // Khai báo DashboardWidget (hiển thị CPU, RAM, Disk, Process)
+#include "dbus_signal_client.h"   // [Mới ở Task 5] Khai báo DBusSignalClient (Event-Driven D-Bus Signals)
+#include "process_table_widget.h" // Khai báo ProcessTableWidget (bảng tiến trình)
+#include "settings_dialog.h"      // Khai báo SettingsDialog và struct AppSettings
+#include "top_toolbar.h"          // Khai báo TopToolbar (Refresh, Settings)
 
-#include <QDebug>                 // Use qDebug() / qWarning() to print logs for tracing execution flow
-#include <QMetaType>              // Use qRegisterMetaType() to register custom data types with Qt
-#include <QVBoxLayout>            // Arrange widgets vertically (Toolbar -> Dashboard -> ProcessTable)
-#include <QWidget>                // Central widget (centralContainer) of QMainWindow
-#include <vector>                 // Provides std::vector<ProcessInfo>
+#include <QDebug>
+#include <QMetaType>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <vector>
 
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent) {
 
-    // Register custom data types with Qt's Meta-Object system
+    // Đăng ký kiểu dữ liệu tùy chỉnh với hệ thống Meta-Object của Qt
     qRegisterMetaType<SystemInfo>("SystemInfo");
     qRegisterMetaType<std::vector<ProcessInfo>>("std::vector<ProcessInfo>");
     qRegisterMetaType<AppSettings>("AppSettings");
 
-    // Read the saved configuration from QSettings (or use defaults on the first run)
+    // Đọc cấu hình người dùng đã lưu từ QSettings
     const AppSettings initialSettings = SettingsDialog::loadFromStorage();
 
-    resize(800, 600);                  // Set the initial window size to 800x600 px
-    setWindowTitle("System Monitor");  // Set the window title
-    applyTheme(initialSettings.theme); // Apply the Dark or Light theme according to the configuration
+    resize(800, 600);
+    setWindowTitle("System Monitor");
+    applyTheme(initialSettings.theme);
 
-    // Build the main UI layout in three vertically stacked parts: Toolbar -> Dashboard -> ProcessTable
     auto* centralContainer = new QWidget(this);
     auto* mainLayout = new QVBoxLayout(centralContainer);
 
@@ -34,52 +33,51 @@ MainWindow::MainWindow(QWidget* parent)
     dashboard_ = new DashboardWidget(centralContainer);
     processTable_ = new ProcessTableWidget(centralContainer);
 
-    mainLayout->addWidget(toolbar_, 0);      // stretch = 0: keep the toolbar's compact height
-    mainLayout->addWidget(dashboard_, 0);    // stretch = 0: keep the overall metrics area's height
-    mainLayout->addWidget(processTable_, 1); // stretch = 1: the process table takes all remaining space
+    mainLayout->addWidget(toolbar_, 0);
+    mainLayout->addWidget(dashboard_, 0);
+    mainLayout->addWidget(processTable_, 1);
     centralContainer->setLayout(mainLayout);
     setCentralWidget(centralContainer);
 
-    // Create DBusPollingClient right on the GUI thread (parent = this so Qt frees it when the window closes)
-    dbusClient_ = new DBusPollingClient(this);
-    // Set the refresh interval (ms) read from QSettings
-    dbusClient_->setPollingInterval(initialSettings.refreshIntervalMs);
+    // Khởi tạo DBusSignalClient ngay trên GUI thread (parent = this tự giải phóng bộ nhớ)
+    dbusClient_ = new DBusSignalClient(this);
 
-    // Connection 1: When SystemInfo is received from D-Bus -> immediately update the 4 metric cards & CPU chart
-    connect(dbusClient_, &DBusPollingClient::systemInfoReceived,
+    // Tự đồng bộ mức đã lưu (500ms) ngay lúc mở app
+    dbusClient_->SetRefreshInterval(initialSettings.refreshIntervalMs); 
+    // Đấu nối 1: Khi Service A phát SystemStatsUpdated -> cập nhật 4 thẻ thông số & biểu đồ CPU
+    connect(dbusClient_, &DBusSignalClient::systemInfoReceived,
             dashboard_, &DashboardWidget::updateStatus);
 
-    // Connection 2: When the process list is received from D-Bus -> immediately update the ProcessTableWidget table
-    connect(dbusClient_, &DBusPollingClient::processListReceived,
+    // Đấu nối 2: Khi Service A phát ProcessListUpdated -> cập nhật bảng tiến trình
+    connect(dbusClient_, &DBusSignalClient::processListReceived,
             this, &MainWindow::updateProcesses);
 
-    // Connection 3: Print a warning to the terminal if Service A isn't running or the D-Bus call fails
-    connect(dbusClient_, &DBusPollingClient::errorOccurred, this, [](const QString& err) {
-        qWarning() << "[DBusClient]" << err;
+    // Đấu nối 3: In cảnh báo ra terminal nếu Service A chưa bật hoặc gặp lỗi D-Bus
+    connect(dbusClient_, &DBusSignalClient::errorOccurred, this, [](const QString& err) {
+        qWarning() << "[DBusSignalClient]" << err;
     });
 
-    // Connect the buttons on the TopToolbar
+    // Đấu nối các nút bấm trên thanh công cụ
     connect(toolbar_, &TopToolbar::refreshClicked, this, &MainWindow::onRefreshClicked);
     connect(toolbar_, &TopToolbar::settingsClicked, this, &MainWindow::onOpenSettings);
 
-    // If autoConnect is enabled in the configuration -> start the D-Bus polling loop immediately
+    // Đăng ký nhận D-Bus Signals ngay lập tức nếu autoConnect được bật
     if (initialSettings.autoConnect) {
-        dbusClient_->startPolling();
+        dbusClient_->subscribe();
     } else {
-        qDebug() << "Auto-connect disabled in settings; press Refresh to start D-Bus polling";
+        qDebug() << "Auto-connect disabled in settings; press Refresh to subscribe to D-Bus signals";
     }
 }
 
 MainWindow::~MainWindow() {
-    // Stop the polling timer when the window closes (dbusClient_'s memory is freed automatically by its QObject parent)
     if (dbusClient_) {
-        dbusClient_->stopPolling();
+        dbusClient_->unsubscribe();
     }
 }
 
 void MainWindow::updateProcesses(const std::vector<ProcessInfo>& processes) {
     if (processTable_) {
-        processTable_->updateProcesses(processes); // Push the new process list into the table's model
+        processTable_->updateProcesses(processes);
     }
 }
 
@@ -90,35 +88,36 @@ void MainWindow::onRefreshClicked() {
         return;
     }
 
-    // If autoConnect was previously disabled and polling isn't running -> start the polling cycle immediately
-    if (!dbusClient_->isPolling()) {
-        dbusClient_->startPolling();
+    // Nếu trước đó autoConnect tắt và chưa subscribe -> đăng ký nhận signal ngay bây giờ
+    if (!dbusClient_->isSubscribed()) {
+        dbusClient_->subscribe();
         return;
     }
 
-    // If polling is already running -> send one asynchronous D-Bus call immediately without waiting for the next cycle
-    dbusClient_->pollNow();
+    // Nếu đã subscribe -> kéo dữ liệu tức thì 1 lần không cần đợi nhịp broadcast kế tiếp
+    dbusClient_->refreshNow();
 }
 
 void MainWindow::onOpenSettings() {
-    SettingsDialog dialog(this); // Create the settings dialog
+    SettingsDialog dialog(this);
 
-    // Connect the settingsApplied signal to apply the configuration as soon as the user clicks Save
     connect(&dialog, &SettingsDialog::settingsApplied,
             this, &MainWindow::onSettingsApplied);
 
-    dialog.exec(); // Show the dialog modally (blocks interaction with the main window until it is closed)
+    dialog.exec();
 }
 
+// 2. Trong MainWindow::onSettingsApplied():
 void MainWindow::onSettingsApplied(const AppSettings& newSettings) {
-    applyTheme(newSettings.theme); // Update the Dark / Light UI immediately
+    applyTheme(newSettings.theme); // Cập nhật giao diện Dark / Light
+
+    // In thông báo thay đổi cấu hình ra terminal của Client
+    qInfo() << "[MainWindow] Settings saved -> Refresh interval:" << newSettings.refreshIntervalMs << "ms";
 
     if (dbusClient_) {
-        // Update the new timer interval (ms)
-        dbusClient_->setPollingInterval(newSettings.refreshIntervalMs);
-        // If polling is active, fetch new data immediately according to the newly changed interval
-        if (dbusClient_->isPolling()) {
-            dbusClient_->pollNow();
+        dbusClient_->SetRefreshInterval(newSettings.refreshIntervalMs); // Đẩy số ms mới xuống Service A
+        if (dbusClient_->isSubscribed()) {
+            dbusClient_->refreshNow(); // Làm mới dữ liệu ngay lập tức 1 nhịp
         }
     }
 }

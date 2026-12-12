@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o.d"
   "CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o"
   "CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o.d"
+  "CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.o"
+  "CMakeFiles/gui_lib.dir/dbus_signal_client.cpp.o.d"
   "CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o"
   "CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o.d"
   "CMakeFiles/gui_lib.dir/main_window.cpp.o"

@@ -76,6 +76,9 @@ public slots:
     // Return the list of running processes as a QList<QVariantMap> (D-Bus signature: aa{sv}).
     QList<QVariantMap> GetProcessList();
 
+    // [Mới] Nhận chu kỳ phát signal mới (ms) từ Client B
+    void SetRefreshInterval(int intervalMs);
+
 signals:
     // ==================== APPROACH 2: D-BUS SIGNALS (Service actively emits) ====================
     // [New in Task 4] Functions declared in the "signals:" section only need a prototype (no body written in .cpp).

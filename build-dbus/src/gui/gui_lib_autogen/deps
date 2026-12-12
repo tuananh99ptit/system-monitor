@@ -7,6 +7,8 @@ gui_lib_autogen/timestamp: \
 	/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.h \
 	/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h \
+	/home/anhtran99hn/system-monitor/src/gui/dbus_signal_client.cpp \
+	/home/anhtran99hn/system-monitor/src/gui/dbus_signal_client.h \
 	/home/anhtran99hn/system-monitor/src/gui/main_window.cpp \
 	/home/anhtran99hn/system-monitor/src/gui/main_window.h \
 	/home/anhtran99hn/system-monitor/src/gui/process_filter_proxy_model.cpp \

@@ -27,12 +27,12 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_MonitorAdaptor_t {
-    uint offsetsAndSizes[26];
+    uint offsetsAndSizes[30];
     char stringdata0[15];
     char stringdata1[16];
     char stringdata2[26];
     char stringdata3[20];
-    char stringdata4[825];
+    char stringdata4[933];
     char stringdata5[19];
     char stringdata6[1];
     char stringdata7[19];
@@ -41,6 +41,8 @@ struct qt_meta_stringdata_MonitorAdaptor_t {
     char stringdata10[6];
     char stringdata11[15];
     char stringdata12[14];
+    char stringdata13[19];
+    char stringdata14[11];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_MonitorAdaptor_t::offsetsAndSizes) + ofs), len 
@@ -50,15 +52,17 @@ Q_CONSTINIT static const qt_meta_stringdata_MonitorAdaptor_t qt_meta_stringdata_
         QT_MOC_LITERAL(15, 15),  // "D-Bus Interface"
         QT_MOC_LITERAL(31, 25),  // "com.systemmonitor.Monitor"
         QT_MOC_LITERAL(57, 19),  // "D-Bus Introspection"
-        QT_MOC_LITERAL(77, 824),  // "  <interface name=\"com.syste..."
-        QT_MOC_LITERAL(902, 18),  // "ProcessListUpdated"
-        QT_MOC_LITERAL(921, 0),  // ""
-        QT_MOC_LITERAL(922, 18),  // "QList<QVariantMap>"
-        QT_MOC_LITERAL(941, 9),  // "processes"
-        QT_MOC_LITERAL(951, 18),  // "SystemStatsUpdated"
-        QT_MOC_LITERAL(970, 5),  // "stats"
-        QT_MOC_LITERAL(976, 14),  // "GetProcessList"
-        QT_MOC_LITERAL(991, 13)   // "GetSystemInfo"
+        QT_MOC_LITERAL(77, 932),  // "  <interface name=\"com.syste..."
+        QT_MOC_LITERAL(1010, 18),  // "ProcessListUpdated"
+        QT_MOC_LITERAL(1029, 0),  // ""
+        QT_MOC_LITERAL(1030, 18),  // "QList<QVariantMap>"
+        QT_MOC_LITERAL(1049, 9),  // "processes"
+        QT_MOC_LITERAL(1059, 18),  // "SystemStatsUpdated"
+        QT_MOC_LITERAL(1078, 5),  // "stats"
+        QT_MOC_LITERAL(1084, 14),  // "GetProcessList"
+        QT_MOC_LITERAL(1099, 13),  // "GetSystemInfo"
+        QT_MOC_LITERAL(1113, 18),  // "SetRefreshInterval"
+        QT_MOC_LITERAL(1132, 10)   // "intervalMs"
     },
     "MonitorAdaptor",
     "D-Bus Interface",
@@ -70,13 +74,15 @@ Q_CONSTINIT static const qt_meta_stringdata_MonitorAdaptor_t qt_meta_stringdata_
     "tDBus.QtTypeName.Out0\"/>\n    </method>\n    <method name=\"GetProces"
     "sList\">\n      <arg direction=\"out\" type=\"aa{sv}\" name=\"processe"
     "s\"/>\n      <annotation value=\"QList&lt;QVariantMap&gt;\" name=\"org"
-    ".qtproject.QtDBus.QtTypeName.Out0\"/>\n    </method>\n    <signal name"
-    "=\"SystemStatsUpdated\">\n      <arg type=\"a{sv}\" name=\"stats\"/>\n"
-    "      <annotation value=\"QVariantMap\" name=\"org.qtproject.QtDBus.Qt"
-    "TypeName.Out0\"/>\n    </signal>\n    <signal name=\"ProcessListUpdate"
-    "d\">\n      <arg type=\"aa{sv}\" name=\"processes\"/>\n      <annotati"
-    "on value=\"QList&lt;QVariantMap&gt;\" name=\"org.qtproject.QtDBus.QtTy"
-    "peName.Out0\"/>\n    </signal>\n  </interface>\n",
+    ".qtproject.QtDBus.QtTypeName.Out0\"/>\n    </method>\n    <method name"
+    "=\"SetRefreshInterval\">\n      <arg direction=\"in\" type=\"i\" name="
+    "\"intervalMs\"/>\n    </method>\n    <signal name=\"SystemStatsUpdated"
+    "\">\n      <arg type=\"a{sv}\" name=\"stats\"/>\n      <annotation val"
+    "ue=\"QVariantMap\" name=\"org.qtproject.QtDBus.QtTypeName.Out0\"/>\n  "
+    "  </signal>\n    <signal name=\"ProcessListUpdated\">\n      <arg type"
+    "=\"aa{sv}\" name=\"processes\"/>\n      <annotation value=\"QList&lt;Q"
+    "VariantMap&gt;\" name=\"org.qtproject.QtDBus.QtTypeName.Out0\"/>\n    "
+    "</signal>\n  </interface>\n",
     "ProcessListUpdated",
     "",
     "QList<QVariantMap>",
@@ -84,7 +90,9 @@ Q_CONSTINIT static const qt_meta_stringdata_MonitorAdaptor_t qt_meta_stringdata_
     "SystemStatsUpdated",
     "stats",
     "GetProcessList",
-    "GetSystemInfo"
+    "GetSystemInfo",
+    "SetRefreshInterval",
+    "intervalMs"
 };
 #undef QT_MOC_LITERAL
 } // unnamed namespace
@@ -95,7 +103,7 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorAdaptor[] = {
       10,       // revision
        0,       // classname
        2,   14, // classinfo
-       4,   18, // methods
+       5,   18, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -107,12 +115,13 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorAdaptor[] = {
        3,    4,
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       5,    1,   42,    6, 0x06,    1 /* Public */,
-       9,    1,   45,    6, 0x06,    3 /* Public */,
+       5,    1,   48,    6, 0x06,    1 /* Public */,
+       9,    1,   51,    6, 0x06,    3 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      11,    0,   48,    6, 0x0a,    5 /* Public */,
-      12,    0,   49,    6, 0x0a,    6 /* Public */,
+      11,    0,   54,    6, 0x0a,    5 /* Public */,
+      12,    0,   55,    6, 0x0a,    6 /* Public */,
+      13,    1,   56,    6, 0x0a,    7 /* Public */,
 
  // signals: parameters
     QMetaType::Void, 0x80000000 | 7,    8,
@@ -121,6 +130,7 @@ Q_CONSTINIT static const uint qt_meta_data_MonitorAdaptor[] = {
  // slots: parameters
     0x80000000 | 7,
     QMetaType::QVariantMap,
+    QMetaType::Void, QMetaType::Int,   14,
 
        0        // eod
 };
@@ -143,7 +153,10 @@ Q_CONSTINIT const QMetaObject MonitorAdaptor::staticMetaObject = { {
         // method 'GetProcessList'
         QtPrivate::TypeAndForceComplete<QList<QVariantMap>, std::false_type>,
         // method 'GetSystemInfo'
-        QtPrivate::TypeAndForceComplete<QVariantMap, std::false_type>
+        QtPrivate::TypeAndForceComplete<QVariantMap, std::false_type>,
+        // method 'SetRefreshInterval'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>
     >,
     nullptr
 } };
@@ -160,6 +173,7 @@ void MonitorAdaptor::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
             if (_a[0]) *reinterpret_cast< QList<QVariantMap>*>(_a[0]) = std::move(_r); }  break;
         case 3: { QVariantMap _r = _t->GetSystemInfo();
             if (_a[0]) *reinterpret_cast< QVariantMap*>(_a[0]) = std::move(_r); }  break;
+        case 4: _t->SetRefreshInterval((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
@@ -211,13 +225,13 @@ int MonitorAdaptor::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 5)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 5;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 5)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 5;
     }
     return _id;
 }

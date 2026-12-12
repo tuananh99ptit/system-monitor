@@ -45,5 +45,11 @@ QVariantMap MonitorAdaptor::GetSystemInfo()
     return parent()->GetSystemInfo();
 }
 
+void MonitorAdaptor::SetRefreshInterval(int intervalMs)
+{
+    // handle method call com.systemmonitor.Monitor.SetRefreshInterval
+    parent()->SetRefreshInterval(intervalMs);
+}
+
 
 #include "monitor_adaptor.moc"
