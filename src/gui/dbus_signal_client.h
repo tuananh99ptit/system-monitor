@@ -1,7 +1,7 @@
 #pragma once
 
-#include "monitor_data.h"         // Định nghĩa struct SystemInfo
-#include "process_table_widget.h" // Định nghĩa struct ProcessInfo của GUI
+#include "monitor_data.h"         // Defines the SystemInfo struct
+#include "process_table_widget.h" // Defines the GUI's ProcessInfo struct
 #include <QList>
 #include <QObject>
 #include <QString>
@@ -22,14 +22,14 @@ public:
     explicit DBusSignalClient(QObject* parent = nullptr);
     ~DBusSignalClient() override;
 
-    void subscribe();          // Đăng ký lắng nghe D-Bus Signals từ Service A
-    void unsubscribe();        // Ngắt kết nối lắng nghe D-Bus Signals
-    bool isSubscribed() const; // Trả về trạng thái đã subscribe hay chưa
-    void SetRefreshInterval(int intervalMs); // Gửi chu kỳ mới xuống Service A và in thông báo ra terminal Client
+    void subscribe();          // Register to listen for D-Bus Signals from Service A
+    void unsubscribe();        // Disconnect from listening to D-Bus Signals
+    bool isSubscribed() const; // Return whether subscribed or not
+    void SetRefreshInterval(int intervalMs); // Send the new interval down to Service A and print a message to the Client terminal
 
 
 public slots:
-    void refreshNow();         // Kéo dữ liệu bất đồng bộ 1 lần ngay lập tức
+    void refreshNow();         // Fetch data asynchronously once, immediately
 
 signals:
     void systemInfoReceived(const SystemInfo& info);

@@ -13,10 +13,10 @@
 DBusSignalClient::DBusSignalClient(QObject* parent)
     : QObject(parent)
 {
-    // Đăng ký kiểu QList<QVariantMap> (aa{sv}) trước khi tạo Proxy
+    // Register the QList<QVariantMap> type (aa{sv}) before creating the Proxy
     qDBusRegisterMetaType<QList<QVariantMap>>();
 
-    // Tạo đối tượng Proxy kết nối tới Service A trên Session Bus
+    // Create the Proxy object connecting to Service A on the Session Bus
     proxy_ = new ComSystemmonitorMonitorInterface(
         QString::fromLatin1(kServiceName),
         QString::fromLatin1(kObjectPath),
@@ -24,7 +24,7 @@ DBusSignalClient::DBusSignalClient(QObject* parent)
         this
     );
 
-    // Giám sát trạng thái bật/tắt của Service A trên Session Bus
+    // Monitor Service A's on/off status on the Session Bus
     serviceWatcher_ = new QDBusServiceWatcher(
         QString::fromLatin1(kServiceName),
         QDBusConnection::sessionBus(),
@@ -32,17 +32,17 @@ DBusSignalClient::DBusSignalClient(QObject* parent)
         this
     );
 
-    // Tự động kéo dữ liệu ngay khi Service A khởi động hoặc restart
+    // Automatically fetch data as soon as Service A starts or restarts
     connect(serviceWatcher_, &QDBusServiceWatcher::serviceRegistered, this,
             [this](const QString& serviceName) {
                 qInfo() << "[DBusSignalClient] Service registered:" << serviceName;
                 if (isSubscribed_) {
-                    SetRefreshInterval(desiredIntervalMs_); // Đồng bộ lại chu kỳ từ Settings nếu Service A vừa khởi động lại
-                    refreshNow();                           // Kéo dữ liệu mới ngay lập tức
+                    SetRefreshInterval(desiredIntervalMs_); // Re-sync the interval from Settings if Service A just restarted
+                    refreshNow();                           // Fetch new data immediately
                 }
             });
 
-    // Cảnh báo nhẹ khi Service A tắt, giữ cho GUI không bị treo
+    // Emit a mild warning when Service A shuts down, keeping the GUI from freezing
     connect(serviceWatcher_, &QDBusServiceWatcher::serviceUnregistered, this,
             [this](const QString& serviceName) {
                 emit errorOccurred(QStringLiteral("D-Bus service stopped: %1").arg(serviceName));
@@ -60,7 +60,7 @@ void DBusSignalClient::subscribe()
         return;
     }
 
-    // Đăng ký nhận 2 D-Bus Signals từ Service A
+    // Register to receive the 2 D-Bus Signals from Service A
     connect(proxy_, &ComSystemmonitorMonitorInterface::SystemStatsUpdated,
             this, &DBusSignalClient::onSystemStatsUpdated);
 
@@ -70,7 +70,7 @@ void DBusSignalClient::subscribe()
     isSubscribed_ = true;
     qInfo() << "[DBusSignalClient] Subscribed to D-Bus signals on" << kObjectPath;
 
-    // Kéo dữ liệu 1 lần ngay lúc mở để UI có số liệu tức thì
+    // Fetch data once right at startup so the UI has data immediately
     refreshNow();
 }
 
@@ -101,7 +101,7 @@ void DBusSignalClient::refreshNow()
         return;
     }
 
-    // Gửi yêu cầu bất đồng bộ lấy SystemInfo
+    // Send an asynchronous request to get SystemInfo
     auto* sysWatcher = new QDBusPendingCallWatcher(proxy_->GetSystemInfo(), this);
     connect(sysWatcher, &QDBusPendingCallWatcher::finished, this,
             [this](QDBusPendingCallWatcher* call) {
@@ -114,7 +114,7 @@ void DBusSignalClient::refreshNow()
                 call->deleteLater();
             });
 
-    // Gửi yêu cầu bất đồng bộ lấy ProcessList
+    // Send an asynchronous request to get the ProcessList
     auto* procWatcher = new QDBusPendingCallWatcher(proxy_->GetProcessList(), this);
     connect(procWatcher, &QDBusPendingCallWatcher::finished, this,
             [this](QDBusPendingCallWatcher* call) {
@@ -163,31 +163,31 @@ std::vector<ProcessInfo> DBusSignalClient::parseProcessList(const QList<QVariant
     return processes;
 }
 
-// [Mới] Gửi chu kỳ mới sang Service A và in thông báo cập nhật ra terminal của Client
+// [New] Send the new interval to Service A and print an update message to the Client terminal
 void DBusSignalClient::SetRefreshInterval(int intervalMs)
 {
-    desiredIntervalMs_ = intervalMs;                      // Lưu lại mức chu kỳ mới người dùng vừa chọn
+    desiredIntervalMs_ = intervalMs;                      // Store the new interval level the user just selected
 
-    // In thông báo ngay lập tức trên terminal của Client (monitor_gui)
+    // Print a message immediately on the Client's terminal (monitor_gui)
     qInfo() << "[DBusSignalClient] Updating refresh interval to" << desiredIntervalMs_ << "ms...";
 
-    if (!proxy_ || !proxy_->isValid()) {                  // Nếu Service A chưa bật, chỉ lưu biến và báo cảnh báo nhẹ
+    if (!proxy_ || !proxy_->isValid()) {                  // If Service A isn't running, just store the value and emit a mild warning
         emit errorOccurred(QStringLiteral("Cannot update interval: D-Bus Service is unavailable"));
         return;
     }
 
-    const int appliedMs = desiredIntervalMs_;             // Sao chép giá trị để bắt vào lambda bên dưới
-    QDBusPendingCall pendingCall = proxy_->SetRefreshInterval(appliedMs); // Gửi lệnh bất đồng bộ xuống Service A
-    auto* watcher = new QDBusPendingCallWatcher(pendingCall, this);       // Theo dõi phản hồi xác nhận từ Service A
+    const int appliedMs = desiredIntervalMs_;             // Copy the value to capture in the lambda below
+    QDBusPendingCall pendingCall = proxy_->SetRefreshInterval(appliedMs); // Send the command asynchronously down to Service A
+    auto* watcher = new QDBusPendingCallWatcher(pendingCall, this);       // Monitor the confirmation reply from Service A
 
     connect(watcher, &QDBusPendingCallWatcher::finished, this,
             [this, appliedMs](QDBusPendingCallWatcher* call) {
-                QDBusPendingReply<> reply = *call;        // Giải nén gói tin phản hồi (kiểu void)
-                if (reply.isValid()) {                    // Nếu Service A đã nhận và đổi timer thành công
+                QDBusPendingReply<> reply = *call;        // Unpack the response message (void type)
+                if (reply.isValid()) {                    // If Service A received and changed the timer successfully
                     qInfo() << "[DBusSignalClient] Confirmed: refresh interval updated to" << appliedMs << "ms";
-                } else {                                  // Nếu lời gọi D-Bus gặp lỗi
+                } else {                                  // If the D-Bus call encountered an error
                     emit errorOccurred(reply.error().message());
                 }
-                call->deleteLater();                      // Giải phóng bộ nhớ của Watcher
+                call->deleteLater();                      // Free the Watcher's memory
             });
 }

@@ -234,3 +234,13 @@
 00:13:39 ERROR Fail to open file: /proc/5842/stat
 00:13:49 ERROR Fail to open file: /proc/5897/stat
 00:13:49 ERROR Fail to open file: /proc/5898/stat
+01:18:56 ERROR Fail to open file: /proc/11211/stat
+01:18:56 ERROR Fail to open file: /proc/11211/stat
+01:19:04 ERROR Fail to open file: /proc/11267/stat
+01:19:04 ERROR Fail to open file: /proc/11268/stat
+01:19:04 ERROR Fail to open file: /proc/11273/stat
+01:19:05 ERROR Fail to open file: /proc/11282/stat
+01:19:06 ERROR Fail to open file: /proc/11285/stat
+01:19:06 ERROR Fail to open file: /proc/11284/stat
+01:19:09 ERROR Fail to open file: /proc/11322/stat
+01:19:23 ERROR Fail to open file: /proc/11404/stat
