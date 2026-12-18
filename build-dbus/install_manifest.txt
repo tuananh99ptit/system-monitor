@@ -1,0 +1,8 @@
+/usr/local/bin/monitor_gui
+/usr/local/bin/monitor_service
+/usr/local/share/applications/system-monitor.desktop
+/usr/local/bin/monitor_service
+/usr/local/bin/monitor_gui
+/usr/local/share/dbus-1/services/com.systemmonitor.Service.service
+/usr/local/lib/systemd/user/monitor.service
+/etc/dbus-1/system.d/com.systemmonitor.Service.conf

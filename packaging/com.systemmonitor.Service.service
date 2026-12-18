@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=com.systemmonitor.Service
+Exec=/usr/local/bin/monitor_service
+SystemdService=monitor.service

@@ -1,0 +1,13 @@
+[Unit]
+Description=Linux System Monitor D-Bus Service
+After=dbus.service
+
+[Service]
+Type=dbus
+BusName=com.systemmonitor.Service
+ExecStart=/usr/local/bin/monitor_service
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

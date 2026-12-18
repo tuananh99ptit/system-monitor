@@ -96,7 +96,7 @@ bool DBusSignalClient::isSubscribed() const
 
 void DBusSignalClient::refreshNow()
 {
-    if (!proxy_ || !proxy_->isValid()) {
+    if (!proxy_ || !QDBusConnection::sessionBus().isConnected()) {
         emit errorOccurred(QStringLiteral("D-Bus Service com.systemmonitor.Service is unavailable"));
         return;
     }
@@ -171,7 +171,7 @@ void DBusSignalClient::SetRefreshInterval(int intervalMs)
     // Print a message immediately on the Client's terminal (monitor_gui)
     qInfo() << "[DBusSignalClient] Updating refresh interval to" << desiredIntervalMs_ << "ms...";
 
-    if (!proxy_ || !proxy_->isValid()) {                  // If Service A isn't running, just store the value and emit a mild warning
+    if (!proxy_ || !QDBusConnection::sessionBus().isConnected()) {                  // If Service A isn't running, just store the value and emit a mild warning
         emit errorOccurred(QStringLiteral("Cannot update interval: D-Bus Service is unavailable"));
         return;
     }

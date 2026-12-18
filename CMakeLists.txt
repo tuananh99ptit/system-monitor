@@ -84,3 +84,21 @@ set(CPACK_PACKAGE_VENDOR "system-monitor")
 set(CPACK_PACKAGE_VERSION "1.0.0")
 set(CPACK_GENERATOR "TGZ")
 include(CPack)
+
+# Cài đặt 2 file thực thi vào /usr/local/bin
+install(TARGETS monitor_service monitor_gui
+    RUNTIME DESTINATION bin
+)
+
+# Cài đặt cấu hình D-Bus Activation & systemd user unit (Session Bus)
+install(FILES packaging/com.systemmonitor.Service.service
+    DESTINATION share/dbus-1/services
+)
+install(FILES packaging/monitor.service
+    DESTINATION lib/systemd/user
+)
+
+# Cài đặt chính sách phân quyền System Bus vào /etc/dbus-1/system.d/
+install(FILES packaging/com.systemmonitor.Service.conf
+    DESTINATION /etc/dbus-1/system.d
+)

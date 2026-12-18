@@ -66,8 +66,8 @@ include src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps.dir/compiler_dep
 # Include the progress variables for this target.
 include src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps.dir/progress.make
 
-src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
+src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 
 signal_lib_autogen_timestamp_deps: src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps
 signal_lib_autogen_timestamp_deps: src/signal/CMakeFiles/signal_lib_autogen_timestamp_deps.dir/build.make

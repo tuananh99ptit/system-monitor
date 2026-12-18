@@ -66,8 +66,8 @@ include src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps.dir/compiler_depend.ma
 # Include the progress variables for this target.
 include src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps.dir/progress.make
 
-src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
+src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
 
 ipc_lib_autogen_timestamp_deps: src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps
 ipc_lib_autogen_timestamp_deps: src/ipc/CMakeFiles/ipc_lib_autogen_timestamp_deps.dir/build.make
