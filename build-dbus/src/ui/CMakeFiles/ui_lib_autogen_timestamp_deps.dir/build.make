@@ -66,8 +66,8 @@ include src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps.dir/compiler_depend.make
 # Include the progress variables for this target.
 include src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps.dir/progress.make
 
-src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 
 ui_lib_autogen_timestamp_deps: src/ui/CMakeFiles/ui_lib_autogen_timestamp_deps

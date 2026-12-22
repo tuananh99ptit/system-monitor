@@ -1,4 +1,5 @@
 #include "main_window.h"          // MainWindow class declaration
+#include "browser_widget.h"       // [NEW - Phase 7 Task 2] BrowserWidget declaration (Qt WebEngine)
 #include "dashboard_widget.h"     // DashboardWidget declaration (displays CPU, RAM, Disk, Process)
 #include "dbus_monitor_client.h"  // [CHANGE - Task 7 Hybrid] Include DBusMonitorClient instead of dbus_signal_client.h
 #include "process_table_widget.h" // ProcessTableWidget declaration (process table)
@@ -7,6 +8,7 @@
 
 #include <QDebug>
 #include <QMetaType>
+#include <QTabWidget>             // [NEW - Phase 7 Task 2] Provides the QTabWidget tab bar
 #include <QVBoxLayout>
 #include <QWidget>
 #include <vector>
@@ -22,22 +24,36 @@ MainWindow::MainWindow(QWidget* parent)
     // Read user settings saved in QSettings
     const AppSettings initialSettings = SettingsDialog::loadFromStorage();
 
-    resize(800, 600);
+    resize(1000, 700); // [CHANGE - Phase 7 Task 2] Widened from 800x600 so the Browser tab displays more comfortably
     setWindowTitle("System Monitor");
     applyTheme(initialSettings.theme);
 
-    auto* centralContainer = new QWidget(this);
-    auto* mainLayout = new QVBoxLayout(centralContainer);
+    // [NEW - Phase 7 Task 2] Create QTabWidget as the central widget holding 2 tabs
+    tabWidget_ = new QTabWidget(this);
 
-    toolbar_ = new TopToolbar(centralContainer);
-    dashboard_ = new DashboardWidget(centralContainer);
-    processTable_ = new ProcessTableWidget(centralContainer);
+    // [CHANGE - Phase 7 Task 2] Renamed centralContainer/mainLayout -> monitorTab/monitorLayout
+    // to group the entire old System Monitor UI into the 1st tab
+    auto* monitorTab = new QWidget(tabWidget_);
+    auto* monitorLayout = new QVBoxLayout(monitorTab);
 
-    mainLayout->addWidget(toolbar_, 0);
-    mainLayout->addWidget(dashboard_, 0);
-    mainLayout->addWidget(processTable_, 1);
-    centralContainer->setLayout(mainLayout);
-    setCentralWidget(centralContainer);
+    toolbar_ = new TopToolbar(monitorTab);
+    dashboard_ = new DashboardWidget(monitorTab);
+    processTable_ = new ProcessTableWidget(monitorTab);
+
+    monitorLayout->addWidget(toolbar_, 0);
+    monitorLayout->addWidget(dashboard_, 0);
+    monitorLayout->addWidget(processTable_, 1);
+    monitorTab->setLayout(monitorLayout);
+
+    // [NEW - Phase 7 Task 2] Add Tab 1: System Monitor (keeps all Phase 5–6 features intact)
+    tabWidget_->addTab(monitorTab, QStringLiteral("System Monitor"));
+
+    // [NEW - Phase 7 Task 2] Add Tab 2: Browser (embeds BrowserWidget from Task 1)
+    browserWidget_ = new BrowserWidget(tabWidget_);
+    tabWidget_->addTab(browserWidget_, QStringLiteral("Browser"));
+
+    // [CHANGE - Phase 7 Task 2] Set tabWidget_ as the central widget instead of centralContainer
+    setCentralWidget(tabWidget_);
 
     // [CHANGE - Task 7 Hybrid] Initialize DBusMonitorClient directly on the GUI thread
     // (parent = this automatically frees memory)
@@ -137,6 +153,11 @@ void MainWindow::applyTheme(const QString& theme) {
             "QListWidget::item, QListView::item { background-color: #ffffff; color: #1f242d; padding: 4px 8px; }"
             "QListWidget::item:hover, QListView::item:hover { background-color: #eef2f6; color: #1f242d; }"
             "QListWidget::item:selected, QListView::item:selected { background-color: #2563eb; color: #ffffff; }"
+            // [NEW - Phase 7 Task 2] Style for the tab bar in Light mode
+            "QTabWidget::pane { border: 1px solid #c5cdd8; top: -1px; background-color: #f4f6f9; }"
+            "QTabBar::tab { background-color: #e6ebf2; color: #475569; border: 1px solid #c5cdd8; padding: 6px 16px; margin-right: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
+            "QTabBar::tab:hover { background-color: #eef2f6; color: #1f242d; }"
+            "QTabBar::tab:selected { background-color: #f4f6f9; color: #1f242d; border-bottom-color: #f4f6f9; border-top: 2px solid #2563eb; }"
         ));
     } else {
         setStyleSheet(QStringLiteral(
@@ -147,6 +168,11 @@ void MainWindow::applyTheme(const QString& theme) {
             "QListWidget::item, QListView::item { background-color: #232832; color: #e4e8f0; padding: 4px 8px; }"
             "QListWidget::item:hover, QListView::item:hover { background-color: #2c3340; color: #ffffff; }"
             "QListWidget::item:selected, QListView::item:selected { background-color: #2563eb; color: #ffffff; }"
+            // [NEW - Phase 7 Task 2] Style for the tab bar in Dark mode
+            "QTabWidget::pane { border: 1px solid #383f4d; top: -1px; background-color: #1e222a; }"
+            "QTabBar::tab { background-color: #232832; color: #9aa4b2; border: 1px solid #383f4d; padding: 6px 16px; margin-right: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
+            "QTabBar::tab:hover { background-color: #2c3340; color: #e4e8f0; }"
+            "QTabBar::tab:selected { background-color: #1e222a; color: #ffffff; border-bottom-color: #1e222a; border-top: 2px solid #2563eb; }"
         ));
     }
 }

@@ -66,12 +66,12 @@ include src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps.dir/compiler_
 # Include the progress variables for this target.
 include src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps.dir/progress.make
 
-src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/service/libservice_lib.a
 src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/signal/libsignal_lib.a
-src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/app/libapp_lib.a
+src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps: src/ipc/libipc_lib.a
 
 monitor_service_autogen_timestamp_deps: src/apps/CMakeFiles/monitor_service_autogen_timestamp_deps

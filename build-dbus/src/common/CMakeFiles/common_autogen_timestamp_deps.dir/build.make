@@ -66,8 +66,8 @@ include src/common/CMakeFiles/common_autogen_timestamp_deps.dir/compiler_depend.
 # Include the progress variables for this target.
 include src/common/CMakeFiles/common_autogen_timestamp_deps.dir/progress.make
 
-src/common/CMakeFiles/common_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/common/CMakeFiles/common_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+src/common/CMakeFiles/common_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 
 common_autogen_timestamp_deps: src/common/CMakeFiles/common_autogen_timestamp_deps
 common_autogen_timestamp_deps: src/common/CMakeFiles/common_autogen_timestamp_deps.dir/build.make

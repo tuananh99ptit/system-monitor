@@ -66,11 +66,11 @@ include CMakeFiles/system_monitor_autogen_timestamp_deps.dir/compiler_depend.mak
 # Include the progress variables for this target.
 include CMakeFiles/system_monitor_autogen_timestamp_deps.dir/progress.make
 
-CMakeFiles/system_monitor_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/system_monitor_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+CMakeFiles/system_monitor_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/system_monitor_autogen_timestamp_deps: src/signal/libsignal_lib.a
-CMakeFiles/system_monitor_autogen_timestamp_deps: src/app/libapp_lib.a
 CMakeFiles/system_monitor_autogen_timestamp_deps: src/ui/libui_lib.a
+CMakeFiles/system_monitor_autogen_timestamp_deps: src/app/libapp_lib.a
 
 system_monitor_autogen_timestamp_deps: CMakeFiles/system_monitor_autogen_timestamp_deps
 system_monitor_autogen_timestamp_deps: CMakeFiles/system_monitor_autogen_timestamp_deps.dir/build.make

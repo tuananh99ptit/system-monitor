@@ -66,8 +66,8 @@ include CMakeFiles/test_monitor_worker_autogen_timestamp_deps.dir/compiler_depen
 # Include the progress variables for this target.
 include CMakeFiles/test_monitor_worker_autogen_timestamp_deps.dir/progress.make
 
-CMakeFiles/test_monitor_worker_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_monitor_worker_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+CMakeFiles/test_monitor_worker_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_monitor_worker_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 
 test_monitor_worker_autogen_timestamp_deps: CMakeFiles/test_monitor_worker_autogen_timestamp_deps

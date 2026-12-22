@@ -66,10 +66,10 @@ include CMakeFiles/test_real_data_autogen_timestamp_deps.dir/compiler_depend.mak
 # Include the progress variables for this target.
 include CMakeFiles/test_real_data_autogen_timestamp_deps.dir/progress.make
 
-CMakeFiles/test_real_data_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_real_data_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
-CMakeFiles/test_real_data_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
+CMakeFiles/test_real_data_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 CMakeFiles/test_real_data_autogen_timestamp_deps: src/ui/libui_lib.a
+CMakeFiles/test_real_data_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 
 test_real_data_autogen_timestamp_deps: CMakeFiles/test_real_data_autogen_timestamp_deps
 test_real_data_autogen_timestamp_deps: CMakeFiles/test_real_data_autogen_timestamp_deps.dir/build.make
