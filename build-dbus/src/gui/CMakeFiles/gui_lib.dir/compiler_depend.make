@@ -3,6 +3,8 @@
 
 src/gui/gui_lib_autogen/timestamp: src/gui/gui_lib_autogen/moc_predefs.h \
   /home/anhtran99hn/system-monitor/src/gui/CMakeLists.txt \
+  /home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp \
+  /home/anhtran99hn/system-monitor/src/gui/browser_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp \
   /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp \
@@ -496,6 +498,14 @@ src/gui/gui_lib_autogen/timestamp: src/gui/gui_lib_autogen/moc_predefs.h \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Charts/Qt6ChartsTargets-none.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Charts/Qt6ChartsTargets.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Charts/Qt6ChartsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGL/Qt6OpenGLAdditionalTargetInfo.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGL/Qt6OpenGLConfig.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGL/Qt6OpenGLConfigVersion.cmake \
@@ -512,8 +522,165 @@ src/gui/gui_lib_autogen/timestamp: src/gui/gui_lib_autogen/moc_predefs.h \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsTargets-none.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsTargets.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningPlugins.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigExtras.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlFindQmlscInternal.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlMacros.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlPlugins.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreMacros.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsVersionlessTargets.cmake \
   /usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake \
-  /usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake
+  /usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake \
+  /usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake
 
 src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o: /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp \
   /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.h \
@@ -2832,6 +2999,7 @@ src/gui/CMakeFiles/gui_lib.dir/dbus_polling_client.cpp.o: /home/anhtran99hn/syst
   /usr/lib/gcc/x86_64-linux-gnu/13/include/xtestintrin.h
 
 src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: src/gui/gui_lib_autogen/mocs_compilation.cpp \
+  /home/anhtran99hn/system-monitor/src/gui/browser_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/dashboard_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/dbus_monitor_client.h \
@@ -2842,6 +3010,7 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: src/gui/g
   /home/anhtran99hn/system-monitor/src/gui/process_table_widget.h \
   /home/anhtran99hn/system-monitor/src/gui/settings_dialog.h \
   /home/anhtran99hn/system-monitor/src/gui/top_toolbar.h \
+  src/gui/gui_lib_autogen/EWIEGA46WW/moc_browser_widget.cpp \
   src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp \
   src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp \
   src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_monitor_client.cpp \
@@ -6449,19 +6618,11 @@ src/gui/CMakeFiles/gui_lib.dir/top_toolbar.cpp.o: /home/anhtran99hn/system-monit
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLayout:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractspinbox.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractslider.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemdelegate.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTableView:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QListView:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QAbstractItemModel:
-
-src/gui/monitor_proxy.moc:
 
 src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_model.cpp:
 
@@ -6474,8 +6635,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 /usr/lib/gcc/x86_64-linux-gnu/13/include/xsavesintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/xsaveoptintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/wmmintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/wbnoinvdintrin.h:
 
@@ -6491,11 +6650,7 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/shaintrin.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/sgxintrin.h:
-
 /usr/lib/gcc/x86_64-linux-gnu/13/include/serializeintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/raointintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/prfchwintrin.h:
 
@@ -6512,8 +6667,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 /usr/lib/gcc/x86_64-linux-gnu/13/include/keylockerintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/hresetintrin.h:
 
@@ -6545,13 +6698,9 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vlbwintrin.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vbmivlintrin.h:
-
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vbmiintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vbmi2intrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512ifmaintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512fp16vlintrin.h:
 
@@ -6589,21 +6738,15 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbuspendingcall.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusmetatype.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusconnectioninterface.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusconnection.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusabstractinterface.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusServiceWatcher:
-
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusPendingCallWatcher:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusConnection:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qxpfunctional.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qwaitcondition.h:
 
@@ -6636,8 +6779,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 /usr/lib/gcc/x86_64-linux-gnu/13/include/lwpintrin.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsemaphore.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedvaluerollback.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsavefile.h:
 
@@ -6685,10 +6826,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qlibraryinfo.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonvalue.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsondocument.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonarray.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyle.h:
@@ -6710,10 +6847,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qitemselectionmodel.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qidentityproxymodel.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtDBus/qtdbusexports.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qfuturesynchronizer.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qfuture_impl.h:
 
@@ -6755,8 +6888,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication_platform.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qconcatenatetablesproxymodel.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/xsaveintrin.h:
@@ -6774,8 +6905,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qfactoryinterface.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborvalue.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstreamreader.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstream.h:
 
@@ -6801,19 +6930,13 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20iterator.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QtGlobal:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectcleanuphandler.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QtCore:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QScopedPointer:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QByteArray:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/time_members.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/opt_random.h:
 
 /usr/include/c++/13/sstream:
 
@@ -6821,17 +6944,9 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_dashboard_widget.cpp:
 
 /usr/include/c++/13/filesystem:
 
-/usr/include/c++/13/condition_variable:
-
 /usr/include/c++/13/codecvt:
 
-/usr/include/c++/13/bits/std_thread.h:
-
 /usr/include/c++/13/bits/quoted_string.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512cdintrin.h:
-
-/usr/include/c++/13/bits/locale_facets_nonio.tcc:
 
 /usr/include/c++/13/bits/locale_facets_nonio.h:
 
@@ -6855,12 +6970,6 @@ src/gui/monitor_proxy.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h:
-
-/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlayoutitem.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsocketnotifier.h:
@@ -6870,8 +6979,6 @@ src/gui/monitor_proxy.h:
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusMetaType:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgridlayout.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicsview.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20functional.h:
 
@@ -6905,8 +7012,6 @@ src/gui/monitor_proxy.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qscreen.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtGui/qpainter.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputdevice.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/quuid.h:
@@ -6915,25 +7020,15 @@ src/gui/monitor_proxy.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qevent.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QPen:
-
 /usr/include/x86_64-linux-gnu/qt6/QtGui/QImage:
-
-/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusinterface.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusextratypes.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QStringLiteral:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QSize:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QRect:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QMargins:
 
@@ -6947,8 +7042,6 @@ src/gui/monitor_proxy.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/qlegend.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/qchartview.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/qchartglobal.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/qchart.h:
@@ -6956,6 +7049,292 @@ src/gui/monitor_proxy.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/qabstractaxis.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/QXYSeries:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QAbstractSeries:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/waitpkgintrin.h:
+
+/usr/include/x86_64-linux-gnu/bits/math-vector.h:
+
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
+
+/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
+
+src/gui/gui_lib_autogen/EWIEGA46WW/moc_top_toolbar.cpp:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/amxbf16intrin.h:
+
+/usr/include/c++/13/stdlib.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistview.h:
+
+/usr/include/c++/13/ratio:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/QTransform:
+
+/usr/include/c++/13/pstl/pstl_config.h:
+
+/usr/include/c++/13/ctime:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h:
+
+/usr/include/c++/13/bits/unordered_map.h:
+
+/usr/include/c++/13/bits/hashtable_policy.h:
+
+/usr/include/c++/13/bits/hashtable.h:
+
+/usr/include/c++/13/bits/chrono.h:
+
+/usr/share/cmake-3.28/Modules/GNUInstallDirs.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringbuilder.h:
+
+/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QtGlobal:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsDependencies.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/QPen:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfigVersionImpl.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusinterface.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfigVersion.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstreamreader.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtDBus/qtdbusexports.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qfuturesynchronizer.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtDBus/QDBusServiceWatcher:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreMacros.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreDependencies.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfig.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/ia32intrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelVersionlessTargets.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512ifmaintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelDependencies.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qxpfunctional.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickDependencies.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/wmmintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfigVersion.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractscrollarea.h:
+
+/usr/include/x86_64-linux-gnu/bits/iscanonical.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfig.cmake:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/opt_random.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsVersionlessTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QListView:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsTargets-none.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vbmivlintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfigVersionImpl.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QByteArray:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsAdditionalTargetInfo.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsondocument.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationVersionlessTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractslider.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChartGlobal:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlVersionlessTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlMacros.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlFindQmlscInternal.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlDependencies.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QRect:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedvaluerollback.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginTargets-none.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512cdintrin.h:
+
+/usr/include/c++/13/bits/locale_facets_nonio.tcc:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginTargets.cmake:
+
+/usr/include/c++/13/bits/std_thread.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginConfig.cmake:
+
+/usr/include/c++/13/condition_variable:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicsview.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/qchartview.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebuggerServiceFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractspinbox.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonvalue.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportVersionlessTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportDependencies.cmake:
+
+src/gui/monitor_proxy.moc:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginTargets.cmake:
 
 /usr/include/c++/13/bits/locale_conv.h:
 
@@ -6966,6 +7345,12 @@ src/gui/monitor_proxy.cpp:
 /usr/include/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/time.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusabstractadaptor.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChart:
+
+/usr/include/x86_64-linux-gnu/bits/sched.h:
 
 src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
@@ -6985,15 +7370,21 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/asm/unistd.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginTargets.cmake:
+
 /usr/include/c++/13/tr1/riemann_zeta.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlPlugins.cmake:
+
 /usr/include/x86_64-linux-gnu/bits/select.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfigVersion.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h:
 
@@ -7011,11 +7402,11 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QSettings:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsVersionlessTargets.cmake:
+
 /usr/include/wctype.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h:
-
-/usr/include/pthread.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
@@ -7023,17 +7414,23 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/endian.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistview.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChartView:
 
-/usr/include/c++/13/ratio:
+/usr/include/linux/limits.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginAdditionalTargetInfo.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/ctype.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginTargets-none.cmake:
+
 /usr/include/c++/13/vector:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/uintrintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsConfig.cmake:
 
 /usr/include/c++/13/utility:
 
@@ -7057,23 +7454,9 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/bits/range_access.h:
 
-/usr/include/c++/13/initializer_list:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vnniintrin.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h:
-
-/usr/include/c++/13/tr1/exp_integral.tcc:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake:
-
 /usr/include/c++/13/string_view:
 
 /usr/include/c++/13/map:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractscrollarea.h:
-
-/usr/include/x86_64-linux-gnu/bits/iscanonical.h:
 
 /usr/include/strings.h:
 
@@ -7085,6 +7468,14 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopeguard.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlistmodel.h:
+
+/usr/include/c++/13/bits/random.h:
+
+/usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/usr/include/c++/13/ext/alloc_traits.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QComboBox:
 
 /usr/include/c++/13/limits:
@@ -7092,6 +7483,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/include/c++/13/tr1/hypergeometric.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsVersionlessTargets.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
@@ -7103,9 +7496,17 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h:
 
+/usr/include/c++/13/initializer_list:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vnniintrin.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h:
+
 /usr/include/c++/13/functional:
 
 /usr/include/c++/13/ext/string_conversions.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigExtras.cmake:
 
 /usr/include/c++/13/ext/numeric_traits.h:
 
@@ -7123,9 +7524,9 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/ext/concurrence.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QCheckBox:
+/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h:
+/usr/include/c++/13/new:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Charts/Qt6ChartsTargets.cmake:
 
@@ -7147,6 +7548,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginAdditionalTargetInfo.cmake:
+
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyleoption.h:
@@ -7157,9 +7560,13 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/concepts:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelAdditionalTargetInfo.cmake:
+
 /usr/include/c++/13/compare:
 
 /usr/include/c++/13/cmath:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsDependencies.cmake:
 
 /usr/include/c++/13/chrono:
 
@@ -7168,10 +7575,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/include/c++/13/tr1/gamma.tcc:
 
 /usr/include/c++/13/ext/atomicity.h:
-
-/usr/include/c++/13/deque:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qwineventnotifier.h:
 
@@ -7182,6 +7585,10 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vnnivlintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlDebugServerFactoryPluginTargets.cmake:
 
 /usr/include/c++/13/bits/vector.tcc:
 
@@ -7195,6 +7602,22 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/bits/iterator_concepts.h:
 
+/usr/include/c++/13/bits/string_view.tcc:
+
+/usr/include/libintl.h:
+
+/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
+
+src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_filter_proxy_model.cpp:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qgenericatomic.h:
+
+/usr/include/x86_64-linux-gnu/bits/confname.h:
+
+/usr/include/c++/13/ostream:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsystemdetection.h:
+
 /usr/include/c++/13/typeinfo:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/xsavecintrin.h:
@@ -7204,8 +7627,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/include/c++/13/pstl/glue_memory_defs.h:
 
 /usr/include/c++/13/bits/memory_resource.h:
-
-/usr/include/c++/13/bits/exception.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h:
 
@@ -7217,47 +7638,17 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/bits/cpp_type_traits.h:
 
-/usr/include/x86_64-linux-gnu/bits/confname.h:
-
-/usr/include/c++/13/ostream:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsystemdetection.h:
-
-/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
-
 /usr/include/c++/13/bits/std_function.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
-/usr/include/alloca.h:
-
-/usr/include/c++/13/bits/chrono.h:
-
-/usr/include/c++/13/atomic:
-
-/usr/include/c++/13/bits/streambuf.tcc:
-
 /usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringbuilder.h:
-
-/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
-/usr/include/wchar.h:
 
 /usr/include/c++/13/bits/unique_ptr.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QLocalClientConnectionFactoryPluginTargets.cmake:
+
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
-
-/usr/include/c++/13/bits/stl_multimap.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow:
-
-/usr/include/c++/13/backward/binders.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFindPackageHelpers.cmake:
 
@@ -7267,11 +7658,29 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsTargets-none.cmake:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QLegend:
+
+/usr/include/assert.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningVersionlessTargets.cmake:
+
 /usr/include/x86_64-linux-gnu/asm/errno.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgraphicswidget.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h:
+
+/usr/include/c++/13/atomic:
+
+/usr/include/c++/13/bits/streambuf.tcc:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/QFont:
+
+/usr/include/c++/13/algorithm:
+
+/usr/include/c++/13/bits/stl_raw_storage_iter.h:
 
 /usr/include/c++/13/pstl/execution_defs.h:
 
@@ -7279,19 +7688,23 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedpointer.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfigVersionImpl.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QSizeF:
 
 /usr/include/c++/13/bits/basic_ios.tcc:
 
 /usr/include/c++/13/tr1/ell_integral.tcc:
 
+/usr/lib/gcc/x86_64-linux-gnu/13/include/sgxintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningPlugins.cmake:
+
 /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h:
-
-/usr/include/c++/13/bits/unordered_map.h:
-
 /usr/include/c++/13/bits/locale_facets.h:
+
+/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qoperatingsystemversion.h:
 
@@ -7301,13 +7714,35 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeatureCommon.cmake:
 
-/home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemview.h:
+
+/usr/include/c++/13/bits/stream_iterator.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avxifmaintrin.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonobject.h:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsConfigVersion.cmake:
+
+/usr/include/c++/13/tr1/special_function_util.h:
+
+/usr/include/c++/13/tr1/poly_laguerre.tcc:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h:
 
 /usr/include/c++/13/array:
 
 /usr/include/c++/13/bits/hash_bytes.h:
 
-/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.h:
+/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
 
 /usr/include/c++/13/bits/deque.tcc:
 
@@ -7316,6 +7751,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/QLineSeries:
 
 /usr/include/c++/13/bits/alloc_traits.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfig.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
@@ -7333,6 +7770,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 
 /usr/include/c++/13/bits/mofunc_impl.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickConfigVersionImpl.cmake:
+
 /home/anhtran99hn/system-monitor/src/gui/process_table_widget.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigExtras.cmake:
@@ -7340,16 +7779,6 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_cpu_chart_widget.cpp:
 /usr/include/c++/13/bits/stl_deque.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QAbstractTableModel:
-
-/usr/include/c++/13/bits/string_view.tcc:
-
-/usr/include/libintl.h:
-
-/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
-
-src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_filter_proxy_model.cpp:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qgenericatomic.h:
 
 /usr/include/c++/13/bits/c++0x_warning.h:
 
@@ -7367,6 +7796,18 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_filter_proxy_model.cpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
 
+/usr/include/alloca.h:
+
+/usr/include/c++/13/tr1/exp_integral.tcc:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineWidgets/Qt6WebEngineWidgetsVersionlessTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake:
+
+/home/anhtran99hn/system-monitor/src/gui/top_toolbar.cpp:
+
+/home/anhtran99hn/system-monitor/src/gui/browser_widget.h:
+
 src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_table_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
@@ -7374,6 +7815,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_table_widget.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtransposeproxymodel.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginAdditionalTargetInfo.cmake:
 
 /usr/include/x86_64-linux-gnu/asm/unistd_64.h:
 
@@ -7395,13 +7838,15 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_table_widget.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusabstractadaptor.h:
-
-/usr/include/x86_64-linux-gnu/bits/sched.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChart:
-
 /home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsTargets-none.cmake:
+
+/usr/include/c++/13/backward/binders.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportAdditionalTargetInfo.cmake:
 
 /usr/include/c++/13/string:
 
@@ -7409,7 +7854,15 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_process_table_widget.cpp:
 
 /usr/include/c++/13/bits/atomic_wait.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QCheckBox:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginTargets.cmake:
+
 /home/anhtran99hn/system-monitor/src/gui/process_table_widget.cpp:
+
+/usr/include/c++/13/bits/max_size_type.h:
 
 /usr/include/c++/13/debug/assertions.h:
 
@@ -7459,31 +7912,13 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_main_window.cpp:
 
 /usr/include/c++/13/bits/allocated_ptr.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemview.h:
+/usr/include/pthread.h:
 
-/usr/include/c++/13/bits/stream_iterator.h:
+/home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avxifmaintrin.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsVersionlessTargets.cmake:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonobject.h:
-
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h:
-
-/usr/include/c++/13/tr1/special_function_util.h:
-
-/usr/include/c++/13/tr1/poly_laguerre.tcc:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h:
-
-/usr/include/c++/13/bits/exception_ptr.h:
-
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsequentialanimationgroup.h:
-
-/home/anhtran99hn/system-monitor/src/gui/main_window.h:
+/usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
 /home/anhtran99hn/system-monitor/src/gui/process_filter_proxy_model.h:
 
@@ -7499,19 +7934,23 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_main_window.cpp:
 
 /home/anhtran99hn/system-monitor/src/gui/main_window.cpp:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChartGlobal:
-
 src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTestHelpers.cmake:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsequentialanimationgroup.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QFont:
+/home/anhtran99hn/system-monitor/src/gui/main_window.h:
 
-/usr/include/c++/13/algorithm:
+/usr/include/c++/13/bits/stl_multimap.h:
 
-/usr/include/c++/13/bits/stl_raw_storage_iter.h:
+/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow:
+
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+
+/usr/include/c++/13/bits/exception_ptr.h:
 
 /usr/include/c++/13/bits/node_handle.h:
 
@@ -7521,15 +7960,11 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qexception.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportTargets-none.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h:
 
 /home/anhtran99hn/system-monitor/src/gui/top_toolbar.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qxmlstream.h:
-
-/usr/include/c++/13/bits/cxxabi_forced.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtemporaryfile.h:
 
@@ -7609,6 +8044,10 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtimezone.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfigVersion.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborarray.h:
@@ -7623,6 +8062,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/c++/13/bits/ranges_uninitialized.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsDependencies.cmake:
+
 /usr/include/c++/13/bits/ptr_traits.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h:
@@ -7633,6 +8074,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicWalkLibsHelpers.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginTargets.cmake:
+
 /usr/include/c++/13/bits/ranges_algobase.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qcombobox.h:
@@ -7640,12 +8083,6 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qframe.h:
 
 /usr/include/c++/13/bits/refwrap.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QBrush:
-
-/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qscrollbar.h:
 
@@ -7656,6 +8093,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 /usr/include/c++/13/cstdlib:
 
 /usr/include/c++/13/cstdint:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginConfig.cmake:
 
 /usr/include/c++/13/cstddef:
 
@@ -7687,25 +8126,11 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/syscall.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/tbmintrin.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/pkuintrin.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qscrollarea.h:
-
-/usr/include/c++/13/numeric:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h:
 
 /usr/include/c++/13/bits/stl_numeric.h:
 
 /usr/include/c++/13/bits/stl_relops.h:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h:
 
@@ -7717,13 +8142,25 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/c++/13/locale:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickVersionlessTargets.cmake:
+
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
 /usr/include/c++/13/bits/stl_map.h:
 
-/usr/include/c++/13/bits/max_size_type.h:
+/usr/include/wchar.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/QBrush:
+
+/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcache.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlProfilerServiceFactoryPluginConfig.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
@@ -7733,21 +8170,35 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusserver.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsAdditionalTargetInfo.cmake:
+
 /usr/include/c++/13/ext/type_traits.h:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfigVersion.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/types.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qpluginloader.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginConfig.cmake:
+
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsDependencies.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
 /usr/include/c++/13/bits/basic_string.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
+
+/usr/include/math.h:
+
+/usr/include/c++/13/cstdio:
+
+/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
@@ -7763,8 +8214,6 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/error_t.h:
 
-/usr/include/c++/13/bits/hashtable.h:
-
 /usr/include/c++/13/bits/list.tcc:
 
 /usr/include/c++/13/type_traits:
@@ -7773,25 +8222,27 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QmlConfigVersion.cmake:
+
 /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
 /usr/include/c++/13/tuple:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlistmodel.h:
-
-/usr/include/c++/13/bits/random.h:
-
-/usr/include/c++/13/ext/alloc_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCharts/qtchartsexports.h:
 
 /usr/include/c++/13/ios:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qxmlstream.h:
+
+/usr/include/c++/13/bits/cxxabi_forced.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningTargets-none.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicPluginHelpers.cmake:
 
@@ -7803,15 +8254,13 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsVersionlessTargets.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/typesizes.h:
-
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelConfigVersion.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h:
 
@@ -7820,6 +8269,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h:
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QTcpServerConnectionFactoryPluginConfig.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h:
 
@@ -7843,6 +8294,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginAdditionalTargetInfo.cmake:
+
 /usr/include/c++/13/bits/stl_tree.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget:
@@ -7853,9 +8306,25 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake:
+
+/usr/include/c++/13/deque:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginTargets-none.cmake:
+
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCharts/QAbstractAxis:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlIntegration/Qt6QmlIntegrationConfigVersionImpl.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
@@ -7899,7 +8368,7 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningDependencies.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h:
 
@@ -7908,6 +8377,8 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydata.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6PrintSupport/Qt6PrintSupportConfigVersionImpl.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
@@ -7923,9 +8394,13 @@ src/gui/gui_lib_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlInspectorServiceFactoryPluginTargets-none.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic_cxx11.h:
 
 /usr/include/c++/13/bits/sstream.tcc:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQuickProfilerAdapterFactoryPluginConfig.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qbasicatomic.h:
 
@@ -7957,11 +8432,23 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_settings_dialog.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtDBus/QtDBusDepends:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlTools/Qt6QmlToolsConfigVersionImpl.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerfwd.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qslider.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QDebugMessageServiceFactoryPluginTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginAdditionalTargetInfo.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugConnectorFactoryPluginTargets-none.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake:
 
 /usr/include/c++/13/bits/basic_string.h:
 
@@ -8020,6 +8507,8 @@ src/gui/gui_lib_autogen/EWIEGA46WW/moc_settings_dialog.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtableview.h:
 
 /usr/include/c++/13/bits/specfun.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginConfig.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcore-config.h:
 
@@ -8119,6 +8608,8 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h:
 
+src/gui/gui_lib_autogen/EWIEGA46WW/moc_browser_widget.cpp:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qprocess.h:
@@ -8128,6 +8619,8 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20algorithm.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginTargets-none.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h:
 
@@ -8146,6 +8639,14 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qmessageauthenticationcode.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h:
+
+/usr/include/c++/13/version:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryNmeaPluginAdditionalTargetInfo.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/Qt:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6VersionlessTargets.cmake:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/x86gprintrin.h:
 
@@ -8171,7 +8672,11 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlPreviewServiceFactoryPluginTargets.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryPollPluginTargets-none.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtransform.h:
 
@@ -8179,7 +8684,11 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/13/tr1/modified_bessel_func.tcc:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebChannel/Qt6WebChannelTargets-none.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlabel.h:
 
@@ -8189,17 +8698,17 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGL/Qt6OpenGLConfigVersionImpl.cmake:
 
-/usr/include/math.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
-
-/usr/include/c++/13/cstdio:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCoreTools/Qt6WebEngineCoreToolsDependencies.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmainwindow.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsizepolicy.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Qml/Qt6QQmlNativeDebugServiceFactoryPluginConfig.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabwidget.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QmlModels/Qt6QmlModelsVersionlessTargets.cmake:
 
 /usr/include/c++/13/bits/exception_defines.h:
 
@@ -8213,17 +8722,27 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Dependencies.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6QuickWidgets/Qt6QuickWidgetsConfigVersionImpl.cmake:
+
 /usr/include/c++/13/ext/aligned_buffer.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Targets.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningConfig.cmake:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeature.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicAppleHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeHelpers.cmake:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/error_constants.h:
+
+/usr/include/c++/13/bits/predefined_ops.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFinalizerHelpers.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qpointingdevice.h:
 
@@ -8239,7 +8758,31 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Charts/Qt6ChartsTargets-none.cmake:
 
-/usr/include/c++/13/bits/hashtable_policy.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/tbmintrin.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/pkuintrin.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qscrollarea.h:
+
+/usr/include/c++/13/numeric:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/raointintrin.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpainter.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake:
+
+/usr/include/c++/13/bits/exception.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h:
 
@@ -8253,60 +8796,22 @@ src/gui/gui_lib_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsConfigVersion.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Quick/Qt6QuickTargets-none.cmake:
+
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsConfigVersionImpl.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6OpenGLWidgets/Qt6OpenGLWidgetsTargets.cmake:
 
-/usr/include/c++/13/new:
+/usr/include/x86_64-linux-gnu/qt6/QtDBus/qdbusmetatype.h:
 
-/usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningAdditionalTargetInfo.cmake:
 
-/usr/include/c++/13/ctime:
+/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QTransform:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6PositioningTargets.cmake:
 
-/usr/include/c++/13/pstl/pstl_config.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WebEngineCore/Qt6WebEngineCoreVersionlessTargets.cmake:
 
-src/gui/gui_lib_autogen/EWIEGA46WW/moc_top_toolbar.cpp:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/amxbf16intrin.h:
-
-/usr/include/c++/13/stdlib.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/Qt:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6VersionlessTargets.cmake:
-
-/usr/include/c++/13/version:
-
-/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/waitpkgintrin.h:
-
-/usr/include/x86_64-linux-gnu/bits/math-vector.h:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
-
-/usr/include/c++/13/bits/predefined_ops.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFinalizerHelpers.cmake:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/error_constants.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QAbstractAxis:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QAbstractSeries:
-
-/usr/include/linux/limits.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QChartView:
-
-/usr/include/assert.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCharts/QLegend:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Positioning/Qt6QGeoPositionInfoSourceFactoryGeoclue2PluginConfig.cmake:

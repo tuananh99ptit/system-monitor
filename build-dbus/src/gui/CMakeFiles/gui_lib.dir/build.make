@@ -257,6 +257,20 @@ src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/settings_dialog.cpp.s"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/settings_dialog.cpp -o CMakeFiles/gui_lib.dir/settings_dialog.cpp.s
 
+src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/flags.make
+src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o: /home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp
+src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o: src/gui/CMakeFiles/gui_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o -MF CMakeFiles/gui_lib.dir/browser_widget.cpp.o.d -o CMakeFiles/gui_lib.dir/browser_widget.cpp.o -c /home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp
+
+src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_lib.dir/browser_widget.cpp.i"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp > CMakeFiles/gui_lib.dir/browser_widget.cpp.i
+
+src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_lib.dir/browser_widget.cpp.s"
+	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp -o CMakeFiles/gui_lib.dir/browser_widget.cpp.s
+
 # Object files for target gui_lib
 gui_lib_OBJECTS = \
 "CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o" \
@@ -270,7 +284,8 @@ gui_lib_OBJECTS = \
 "CMakeFiles/gui_lib.dir/process_model.cpp.o" \
 "CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o" \
 "CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o" \
-"CMakeFiles/gui_lib.dir/settings_dialog.cpp.o"
+"CMakeFiles/gui_lib.dir/settings_dialog.cpp.o" \
+"CMakeFiles/gui_lib.dir/browser_widget.cpp.o"
 
 # External object files for target gui_lib
 gui_lib_EXTERNAL_OBJECTS =
@@ -287,9 +302,10 @@ src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/process_model.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/process_filter_proxy_model.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/settings_dialog.cpp.o
+src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/build.make
 src/gui/libgui_lib.a: src/gui/CMakeFiles/gui_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Linking CXX static library libgui_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anhtran99hn/system-monitor/build-dbus/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX static library libgui_lib.a"
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && $(CMAKE_COMMAND) -P CMakeFiles/gui_lib.dir/cmake_clean_target.cmake
 	cd /home/anhtran99hn/system-monitor/build-dbus/src/gui && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/gui_lib.dir/link.txt --verbose=$(VERBOSE)
 

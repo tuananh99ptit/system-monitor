@@ -223,6 +223,30 @@ gui_lib_autogen/fast:
 	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib_autogen.dir/build.make src/gui/CMakeFiles/gui_lib_autogen.dir/build
 .PHONY : gui_lib_autogen/fast
 
+browser_widget.o: browser_widget.cpp.o
+.PHONY : browser_widget.o
+
+# target to build an object file
+browser_widget.cpp.o:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o
+.PHONY : browser_widget.cpp.o
+
+browser_widget.i: browser_widget.cpp.i
+.PHONY : browser_widget.i
+
+# target to preprocess a source file
+browser_widget.cpp.i:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.i
+.PHONY : browser_widget.cpp.i
+
+browser_widget.s: browser_widget.cpp.s
+.PHONY : browser_widget.s
+
+# target to generate assembly for a file
+browser_widget.cpp.s:
+	cd /home/anhtran99hn/system-monitor/build-dbus && $(MAKE) $(MAKESILENT) -f src/gui/CMakeFiles/gui_lib.dir/build.make src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.s
+.PHONY : browser_widget.cpp.s
+
 cpu_chart_widget.o: cpu_chart_widget.cpp.o
 .PHONY : cpu_chart_widget.o
 
@@ -528,6 +552,9 @@ help:
 	@echo "... gui_lib_autogen"
 	@echo "... gui_lib_autogen_timestamp_deps"
 	@echo "... gui_lib"
+	@echo "... browser_widget.o"
+	@echo "... browser_widget.i"
+	@echo "... browser_widget.s"
 	@echo "... cpu_chart_widget.o"
 	@echo "... cpu_chart_widget.i"
 	@echo "... cpu_chart_widget.s"

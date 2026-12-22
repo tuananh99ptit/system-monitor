@@ -1,5 +1,5 @@
 # Find the Qt6 DBus component in addition to the existing Core, Widgets, and Charts
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Charts DBus)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Charts DBus WebEngineWidgets)
 
 # Create an empty list variable to hold the paths of the auto-generated C++ files
 set(DBUS_PROXY_SOURCES)
@@ -39,6 +39,8 @@ add_library(gui_lib STATIC
     cpu_chart_widget.cpp
     settings_dialog.h
     settings_dialog.cpp
+    browser_widget.h              # [New - Phase 7 Task 1] Minimal browser frame
+    browser_widget.cpp            # [New - Phase 7 Task 1] QWebEngineView implementation
 )
 
 # Declare the include directories for gui_lib and targets linking to it
@@ -53,5 +55,6 @@ target_link_libraries(gui_lib PUBLIC
     Qt6::Widgets                  # Provides QMainWindow, QWidget, QTableView...
     Qt6::Charts                   # Provides the CPU history chart
     Qt6::DBus                     # Provides QDBusConnection, QDBusPendingCallWatcher, QDBusAbstractInterface...
+    Qt6::WebEngineWidgets         # [New - Phase 7 Task 1] Provides QWebEngineView (linked only on Client B)
     monitor_lib                   # Provides the SystemInfo struct definition in monitor_data.h (replaces the old ipc_lib)
 )

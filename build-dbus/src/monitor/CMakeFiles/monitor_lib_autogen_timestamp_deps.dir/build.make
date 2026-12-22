@@ -67,9 +67,9 @@ include src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps.dir/compiler_d
 include src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps.dir/progress.make
 
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/common/libcommon.a
+src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/cpu/libcpu_lib.a
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
-src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/cpu/libcpu_lib.a
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/memory/libmemory_lib.a
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/disk/libdisk_lib.a
 src/monitor/CMakeFiles/monitor_lib_autogen_timestamp_deps: src/process/libprocess_lib.a

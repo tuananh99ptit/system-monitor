@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "" "src/gui/gui_lib_autogen/timestamp" "custom" "src/gui/gui_lib_autogen/deps"
+  "/home/anhtran99hn/system-monitor/src/gui/browser_widget.cpp" "src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/browser_widget.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/cpu_chart_widget.cpp" "src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/dashboard_widget.cpp" "src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o.d"
   "/home/anhtran99hn/system-monitor/src/gui/dbus_monitor_client.cpp" "src/gui/CMakeFiles/gui_lib.dir/dbus_monitor_client.cpp.o" "gcc" "src/gui/CMakeFiles/gui_lib.dir/dbus_monitor_client.cpp.o.d"

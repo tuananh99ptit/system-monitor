@@ -67,9 +67,9 @@ include src/app/CMakeFiles/app_lib_autogen_timestamp_deps.dir/compiler_depend.ma
 include src/app/CMakeFiles/app_lib_autogen_timestamp_deps.dir/progress.make
 
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/common/libcommon.a
+src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/cpu/libcpu_lib.a
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
-src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/cpu/libcpu_lib.a
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/memory/libmemory_lib.a
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/disk/libdisk_lib.a
 src/app/CMakeFiles/app_lib_autogen_timestamp_deps: src/process/libprocess_lib.a

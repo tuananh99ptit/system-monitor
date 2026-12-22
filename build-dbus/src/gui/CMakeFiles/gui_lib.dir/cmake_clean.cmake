@@ -2,6 +2,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/gui_lib_autogen.dir/AutogenUsed.txt"
   "CMakeFiles/gui_lib_autogen.dir/ParseCache.txt"
   "gui_lib_autogen"
+  "CMakeFiles/gui_lib.dir/browser_widget.cpp.o"
+  "CMakeFiles/gui_lib.dir/browser_widget.cpp.o.d"
   "CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o"
   "CMakeFiles/gui_lib.dir/cpu_chart_widget.cpp.o.d"
   "CMakeFiles/gui_lib.dir/dashboard_widget.cpp.o"

@@ -67,12 +67,13 @@ include src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps.dir/compiler_depend.ma
 include src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps.dir/progress.make
 
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
-src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6.4.2
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/moc
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/qt6/libexec/uic
+src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6.4.2
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: src/monitor/libmonitor_lib.a
 src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.4.2
+src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt6WebEngineWidgets.so.6.4.2
 
 gui_lib_autogen_timestamp_deps: src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps
 gui_lib_autogen_timestamp_deps: src/gui/CMakeFiles/gui_lib_autogen_timestamp_deps.dir/build.make
