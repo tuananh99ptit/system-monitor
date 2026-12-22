@@ -3,7 +3,7 @@
 <node>
   <interface name="com.systemmonitor.Monitor">
 
-    <!-- ==================== APPROACH 1: METHODS (Client actively calls) ==================== -->
+    <!-- ==================== APPROACH 1: RPC - METHODS (Client actively calls) ==================== -->
     <method name="GetSystemInfo">
       <arg name="info" type="a{sv}" direction="out"/>
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
@@ -20,22 +20,12 @@
       <arg name="intervalMs" type="i" direction="in"/>
     </method>
 
-    <!-- ==================== APPROACH 2: SIGNALS (Service actively emits) ==================== -->
+    <!-- ==================== APPROACH 2: SIGNAL (Service actively emits) ==================== -->
 
-    <!-- Signal 1: Periodically emits the 4 overall metrics (cpuUsage, memoryUsage, diskUsage, processCount) -->
-    <signal name="SystemStatsUpdated">
-      <!-- The signal's only parameter has the a{sv} signature (equivalent to QVariantMap) -->
-      <arg name="stats" type="a{sv}"/>
-      <!-- Directive for qdbusxml2cpp to map the 0th output parameter (Out0) to the QVariantMap type -->
+    <!-- Periodically emits lightweight system snapshot (cpuUsage, memTotalKb, memUsedKb, memFreeKb, memUsage, diskUsage, processCount) -->
+    <signal name="SystemInfoUpdated">
+      <arg name="info" type="a{sv}"/>
       <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
-    </signal>
-
-    <!-- Signal 2: Periodically emits the process list as an aa{sv} array -->
-    <signal name="ProcessListUpdated">
-      <!-- The signal's only parameter has the aa{sv} signature (equivalent to QList<QVariantMap>) -->
-      <arg name="processes" type="aa{sv}"/>
-      <!-- Directive for qdbusxml2cpp to map Out0 to QList<QVariantMap> -->
-      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
     </signal>
 
   </interface>

@@ -1,121 +1,126 @@
 #pragma once
 
-// Include the SystemInfo struct definition (cpuUsage, memoryUsage, diskUsage, processCount)
-// and the MonitorData class managing data thread-safely with std::mutex.
+// Defines the SystemInfo struct (cpuUsage, memoryUsage, diskUsage, processCount)
+// and the MonitorData class that manages thread-safe data using std::mutex.
 #include "monitor_data.h"
 
-// Include the ProcessInfo struct definition and the ProcessMonitor class dedicated to scanning processes from /proc.
+// Defines the ProcessInfo struct and the ProcessMonitor class that scans the /proc directory for the process list.
 #include "process_monitor.h"
 
-// MANDATORY to #include <QList> right in the .h file (not just in the .cpp) because the auto-generated file
-// monitor_adaptor.h will #include "dbus_service.h" and needs to know the QList<QVariantMap> type.
+// REQUIRED to #include <QList> directly in the .h file (not only in the .cpp) because the auto-generated
+// monitor_adaptor.h will #include "dbus_service.h" and needs to know the QList<QVariantMap> type for GetProcessList().
 #include <QList>
 
-// Base class of all Qt objects, must be inherited to use the Signal/Slot mechanism.
+// Base class of all Qt objects; inheritance is required to use the Signal/Slot mechanism.
 #include <QObject>
 
-// Qt's standard Unicode string type used for the Service name, Object Path, and keys in QVariantMap.
+// Qt's standard Unicode string type, used for the Service name, Object Path, and keys in QVariantMap.
 #include <QString>
 
-// Qt's timer used to trigger periodic D-Bus Signal emission (every 1000ms).
+// Qt's timer used to trigger periodic D-Bus Signal emission (default 1000ms).
 #include <QTimer>
 
-// Key-value mapping type (QMap<QString, QVariant>), corresponding to the D-Bus signature "a{sv}".
-// Also mandatory to #include right in the .h so monitor_adaptor.h can compile.
+// Key-value map type (QMap<QString, QVariant>), corresponding to the D-Bus signature "a{sv}".
+// Required to #include directly in the .h so monitor_adaptor.h can compile.
 #include <QVariantMap>
 
-// Declare the D-Bus service class publicly inheriting from QObject.
+// Declaration of the D-Bus service class, publicly inheriting from QObject.
 class MonitorDBusService : public QObject
 {
-    // Mandatory macro for Qt's MOC (Meta-Object Compiler) to generate code supporting
-    // signals, slots, and introspection for this class.
+    // Mandatory macro so Qt's MOC (Meta-Object Compiler) generates support code
+    // for signals, slots, and introspection for this class.
     Q_OBJECT
 
-    // Attach metadata identifying the standard D-Bus Interface name for this class.
-    // The string "com.systemmonitor.Monitor" must match exactly the <interface> tag in the XML file.
+    // Attach metadata specifying the standard D-Bus Interface name for the class.
+    // The string "com.systemmonitor.Monitor" must exactly match the <interface> tag in the XML file.
     Q_CLASSINFO("D-Bus Interface", "com.systemmonitor.Monitor")
 
 public:
     // Constant for the service name (Well-known Bus Name) registered on the D-Bus Session Bus.
-    // Using constexpr const char* to store it directly in constant memory at compile time, with no dynamic allocation.
+    // Use constexpr const char* to place it in constant memory at compile time, with no dynamic allocation.
     static constexpr const char* kServiceName = "com.systemmonitor.Service";
 
     // Constant for the Object Path locating the Monitor object inside the service.
     static constexpr const char* kObjectPath  = "/com/systemmonitor/Monitor";
 
     // Constructor:
-    // - monitorData: receives a reference to the data shared with the background MonitorWorker thread.
-    // - parent: the parent QObject pointer managing the memory lifetime (default nullptr).
+    // - monitorData: receives a reference to the shared data region with the background MonitorWorker thread.
+    // - parent: pointer to the parent QObject that manages the memory lifetime (default nullptr).
     // - explicit: prevents the compiler from implicitly converting MonitorData to MonitorDBusService.
     explicit MonitorDBusService(MonitorData& monitorData, QObject* parent = nullptr);
 
-    // Destructor: marked override to ensure it correctly overrides QObject's virtual destructor,
-    // internally calls unregisterFromBus() to cleanly remove the bus registration before the object is destroyed.
+    // Destructor: marked override to ensure it correctly overrides QObject's virtual destructor;
+    // internally calls unregisterFromBus() to clean up the bus registration before destroying the object.
     ~MonitorDBusService() override;
 
-    // Create the MonitorAdaptor, register the Object Path and Service Name on the Session Bus.
-    // Returns true if registration succeeds, false if the service name is taken or the bus connection fails.
+    // Create the MonitorAdaptor and register the Object Path and Service Name on the Session Bus.
+    // Returns true if registration succeeds, false if there is a name conflict or bus connection error.
     bool registerOnBus();
 
-    // Stop signal emission and remove the Object Path and Service Name from the Session Bus.
+    // Stop broadcasting the signal, remove the Object Path, and return the Service Name on the Session Bus.
     void unregisterFromBus();
 
-    // [New in Task 4] Start the QTimer to automatically emit D-Bus Signals at the intervalMs interval (default 1000ms).
+    // Start the QTimer to automatically broadcast the lightweight SystemInfoUpdated signal at intervalMs (default 1000ms).
     void startBroadcasting(int intervalMs = 1000);
 
-    // [New in Task 4] Stop the D-Bus Signal emission timer.
+    // Stop the periodic signal broadcast QTimer.
     void stopBroadcasting();
 
 public slots:
     // ==================== APPROACH 1: D-BUS METHODS (Client actively calls) ====================
-    // Functions placed in the "public slots:" section are mapped by MonitorAdaptor into D-Bus Methods.
+    // Functions under "public slots:" are mapped by MonitorAdaptor to D-Bus Methods.
 
-    // Return the 4 overall metrics as a QVariantMap (D-Bus signature: a{sv}).
+    // Returns the overview metrics as a QVariantMap (D-Bus signature: a{sv}).
+    // Called by the Client when the app first opens (triggering D-Bus Activation) or when Refresh is pressed.
     QVariantMap GetSystemInfo();
 
-    // Return the list of running processes as a QList<QVariantMap> (D-Bus signature: aa{sv}).
+    // [IMPORTANT ROLE IN HYBRID] Returns the list of 300+ processes as QList<QVariantMap> (D-Bus signature: aa{sv}).
+    // In Task 7, this heavy data is ONLY sent when the Client actively calls asyncCall("GetProcessList").
     QList<QVariantMap> GetProcessList();
 
-    // [New] Receive the new signal emission interval (ms) from Client B
+    // Handle the request to change the signal broadcast interval (ms) sent down from Client B.
     void SetRefreshInterval(int intervalMs);
 
 signals:
-    // ==================== APPROACH 2: D-BUS SIGNALS (Service actively emits) ====================
-    // [New in Task 4] Functions declared in the "signals:" section only need a prototype (no body written in .cpp).
-    // MOC generates the implementation automatically; when calling "emit SystemStatsUpdated(...)", MonitorAdaptor catches it and emits it to D-Bus.
+    // ==================== APPROACH 2: D-BUS SIGNAL (Service actively broadcasts) ====================
+    // Functions declared under "signals:" only need a prototype (no function body in the .cpp).
+    // MOC auto-generates the implementation; when "emit SystemInfoUpdated(...)" is called, MonitorAdaptor catches it and pushes it to D-Bus.
 
-    // Signal periodically emitting the 4 system metrics (name and parameters must match 100% the <signal name="SystemStatsUpdated"> tag in the XML).
-    void SystemStatsUpdated(const QVariantMap& stats);
+    // [CHANGE - Task 7 Hybrid]
+    // Renamed from SystemStatsUpdated(const QVariantMap& stats) -> SystemInfoUpdated(const QVariantMap& info)
+    // to match 100% the <signal name="SystemInfoUpdated"><arg name="info" type="a{sv}"/></signal> tag in the XML.
+    void SystemInfoUpdated(const QVariantMap& info);
 
-    // Signal periodically emitting the process list (matches 100% the <signal name="ProcessListUpdated"> tag in the XML).
-    void ProcessListUpdated(const QList<QVariantMap>& processes);
+    // [REMOVED - Task 7 Hybrid]
+    // Delete: void ProcessListUpdated(const QList<QVariantMap>& processes);
+    // Reason: The large process array is no longer broadcast periodically via Signal to avoid wasting D-Bus daemon bandwidth.
 
 private slots:
-    // [New in Task 4] Internal function connected to the QTimer::timeout() signal,
-    // running at each interval to read the latest data and emit the 2 D-Bus Signals above.
+    // [COMMENT CHANGE - Task 7 Hybrid]
+    // Internal function connected to QTimer::timeout(): each period only reads the lightweight snapshot and emits the single SystemInfoUpdated signal.
     void onBroadcastTimeout();
 
 private:
-    // Internal utility function: read MonitorData and pack it into a QVariantMap (shared by both GetSystemInfo and SystemStatsUpdated).
+    // Internal utility function: reads MonitorData and packages it into a QVariantMap (shared by GetSystemInfo and SystemInfoUpdated).
     QVariantMap buildSystemInfoMap() const;
 
-    // Internal utility function: call ProcessMonitor and pack it into a QList<QVariantMap> (shared by both GetProcessList and ProcessListUpdated).
+    // Internal utility function: calls ProcessMonitor and packages it into a QList<QVariantMap> (now only used for the GetProcessList RPC).
     QList<QVariantMap> buildProcessList() const;
 
     // Reference to the MonitorData object owned by main() (continuously updated by MonitorWorker on the background thread).
     MonitorData& monitorData_;
 
-    // Object scanning the /proc directory to get the process list.
-    // The "mutable" keyword allows calling processMonitor_.GetProcesses() inside the const function buildProcessList() const.
+    // Object that scans the /proc directory to get the process list.
+    // The "mutable" keyword allows calling processMonitor_.GetProcesses() inside the const buildProcessList() const function.
     mutable ProcessMonitor processMonitor_;
 
-    // [New in Task 4] Pointer to the periodic signal emission timer, initialized to nullptr by default to avoid a garbage pointer.
+    // Pointer to the periodic signal broadcast timer, initialized to nullptr to avoid a garbage pointer.
     QTimer* broadcastTimer_{nullptr};
 
-    // [New in Task 4] Stores the signal emission interval value in milliseconds (default 1000ms = 1 second).
+    // Stores the signal broadcast interval in milliseconds (default 1000ms = 1 second).
     int broadcastIntervalMs_{1000};
 
-    // Status flag recording whether the service has been successfully registered on the Session Bus,
-    // helping avoid calling unregister twice (double unregister) and preventing signal emission before it's on the bus.
+    // Flag indicating whether the service has been successfully registered on the Session Bus,
+    // helping to avoid double unregister and to block signal emission before it is on the bus.
     bool isRegistered_{false};
 };

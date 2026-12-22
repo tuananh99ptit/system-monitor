@@ -76,15 +76,15 @@
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h",
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_monitor_client.h",
 			"MU",
-			"EWIEGA46WW/moc_dbus_polling_client.cpp",
+			"EWIEGA46WW/moc_dbus_monitor_client.cpp",
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/dbus_signal_client.h",
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.h",
 			"MU",
-			"EWIEGA46WW/moc_dbus_signal_client.cpp",
+			"EWIEGA46WW/moc_dbus_polling_client.cpp",
 			null
 		],
 		[
@@ -222,12 +222,12 @@
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp",
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_monitor_client.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/anhtran99hn/system-monitor/src/gui/dbus_signal_client.cpp",
+			"/home/anhtran99hn/system-monitor/src/gui/dbus_polling_client.cpp",
 			"MU",
 			null
 		],

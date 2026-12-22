@@ -363,8 +363,8 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: \
  /home/anhtran99hn/system-monitor/src/monitor/monitor_data.h \
  /usr/include/c++/13/mutex /usr/include/c++/13/bits/std_mutex.h \
  /usr/include/c++/13/bits/unique_lock.h \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_polling_client.cpp \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dbus_polling_client.h \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_monitor_client.cpp \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dbus_monitor_client.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/process_table_widget.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h \
@@ -382,9 +382,8 @@ src/gui/CMakeFiles/gui_lib.dir/gui_lib_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_signal_client.cpp \
- /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dbus_signal_client.h \
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_dbus_polling_client.cpp \
+ /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/dbus_polling_client.h \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/moc_main_window.cpp \
  /home/anhtran99hn/system-monitor/build-dbus/src/gui/gui_lib_autogen/EWIEGA46WW/../../../../../src/gui/main_window.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow \

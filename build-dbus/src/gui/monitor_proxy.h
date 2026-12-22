@@ -56,8 +56,7 @@ public Q_SLOTS: // METHODS
     }
 
 Q_SIGNALS: // SIGNALS
-    void ProcessListUpdated(const QList<QVariantMap> &processes);
-    void SystemStatsUpdated(const QVariantMap &stats);
+    void SystemInfoUpdated(const QVariantMap &info);
 };
 
 namespace com {

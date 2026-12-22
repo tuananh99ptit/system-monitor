@@ -1,9 +1,9 @@
-#include "main_window.h"          // Declares the MainWindow class
-#include "dashboard_widget.h"     // Declares DashboardWidget (displays CPU, RAM, Disk, Process)
-#include "dbus_signal_client.h"   // [New in Task 5] Declares DBusSignalClient (Event-Driven D-Bus Signals)
-#include "process_table_widget.h" // Declares ProcessTableWidget (process table)
-#include "settings_dialog.h"      // Declares SettingsDialog and the AppSettings struct
-#include "top_toolbar.h"          // Declares TopToolbar (Refresh, Settings)
+#include "main_window.h"          // MainWindow class declaration
+#include "dashboard_widget.h"     // DashboardWidget declaration (displays CPU, RAM, Disk, Process)
+#include "dbus_monitor_client.h"  // [CHANGE - Task 7 Hybrid] Include DBusMonitorClient instead of dbus_signal_client.h
+#include "process_table_widget.h" // ProcessTableWidget declaration (process table)
+#include "settings_dialog.h"      // SettingsDialog and AppSettings struct declaration
+#include "top_toolbar.h"          // TopToolbar declaration (Refresh, Settings buttons)
 
 #include <QDebug>
 #include <QMetaType>
@@ -19,7 +19,7 @@ MainWindow::MainWindow(QWidget* parent)
     qRegisterMetaType<std::vector<ProcessInfo>>("std::vector<ProcessInfo>");
     qRegisterMetaType<AppSettings>("AppSettings");
 
-    // Read the user configuration saved in QSettings
+    // Read user settings saved in QSettings
     const AppSettings initialSettings = SettingsDialog::loadFromStorage();
 
     resize(800, 600);
@@ -39,33 +39,39 @@ MainWindow::MainWindow(QWidget* parent)
     centralContainer->setLayout(mainLayout);
     setCentralWidget(centralContainer);
 
-    // Create DBusSignalClient right on the GUI thread (parent = this frees memory automatically)
-    dbusClient_ = new DBusSignalClient(this);
+    // [CHANGE - Task 7 Hybrid] Initialize DBusMonitorClient directly on the GUI thread
+    // (parent = this automatically frees memory)
+    dbusClient_ = new DBusMonitorClient(this);
 
-    // Automatically sync the saved level (500ms) as soon as the app starts
-    dbusClient_->SetRefreshInterval(initialSettings.refreshIntervalMs); 
-    // Connection 1: When Service A emits SystemStatsUpdated -> update the 4 metric cards & CPU chart
-    connect(dbusClient_, &DBusSignalClient::systemInfoReceived,
+    // [CHANGE - Task 7 Hybrid] Store the initial interval FIRST
+    // (don't send D-Bus yet to avoid auto-starting the service when autoConnect=false)
+    dbusClient_->setInitialInterval(initialSettings.refreshIntervalMs);
+
+    // Connection 1: Receive overview data from SystemInfoUpdated signal
+    // (or GetSystemInfo on open/Refresh)
+    connect(dbusClient_, &DBusMonitorClient::systemInfoReceived,
             dashboard_, &DashboardWidget::updateStatus);
 
-    // Connection 2: When Service A emits ProcessListUpdated -> update the process table
-    connect(dbusClient_, &DBusSignalClient::processListReceived,
+    // Connection 2: Receive process list from async RPC GetProcessList()
+    // (Periodic pull >= 2000ms or Refresh)
+    connect(dbusClient_, &DBusMonitorClient::processListReceived,
             this, &MainWindow::updateProcesses);
 
-    // Connection 3: Print a warning to the terminal if Service A isn't running or a D-Bus error occurs
-    connect(dbusClient_, &DBusSignalClient::errorOccurred, this, [](const QString& err) {
-        qWarning() << "[DBusSignalClient]" << err;
+    // Connection 3: Connect warning BEFORE subscribe() to not miss startup errors
+    connect(dbusClient_, &DBusMonitorClient::errorOccurred, this, [](const QString& err) {
+        qWarning() << "[DBusMonitorClient]" << err;
     });
 
-    // Connect the buttons on the toolbar
+    // Connect the 2 buttons on the toolbar
     connect(toolbar_, &TopToolbar::refreshClicked, this, &MainWindow::onRefreshClicked);
     connect(toolbar_, &TopToolbar::settingsClicked, this, &MainWindow::onOpenSettings);
 
-    // Register to receive D-Bus Signals immediately if autoConnect is enabled
+    // If autoConnect is enabled: subscribe() will listen to SystemInfoUpdated, start the table pull timer,
+    // send the interval from QSettings to Service A (triggers D-Bus Activation) and call refreshNow().
     if (initialSettings.autoConnect) {
         dbusClient_->subscribe();
     } else {
-        qDebug() << "Auto-connect disabled in settings; press Refresh to subscribe to D-Bus signals";
+        qDebug() << "Auto-connect disabled in settings; press Refresh to start Hybrid D-Bus client";
     }
 }
 
@@ -88,13 +94,13 @@ void MainWindow::onRefreshClicked() {
         return;
     }
 
-    // If autoConnect was previously disabled and not yet subscribed -> register to receive signals now
+    // If autoConnect was previously disabled so not subscribed -> activate Hybrid mode right now
     if (!dbusClient_->isSubscribed()) {
         dbusClient_->subscribe();
         return;
     }
 
-    // If already subscribed -> fetch data immediately once without waiting for the next broadcast cycle
+    // If already subscribed -> immediately pull one round of both SystemInfo and ProcessList without waiting for the timer
     dbusClient_->refreshNow();
 }
 
@@ -107,17 +113,16 @@ void MainWindow::onOpenSettings() {
     dialog.exec();
 }
 
-// 2. In MainWindow::onSettingsApplied():
 void MainWindow::onSettingsApplied(const AppSettings& newSettings) {
-    applyTheme(newSettings.theme); // Update the Dark / Light UI
+    applyTheme(newSettings.theme); // Update Light/Dark theme
 
-    // Print the configuration change message to the Client's terminal
     qInfo() << "[MainWindow] Settings saved -> Refresh interval:" << newSettings.refreshIntervalMs << "ms";
 
     if (dbusClient_) {
-        dbusClient_->SetRefreshInterval(newSettings.refreshIntervalMs); // Push the new ms value down to Service A
+        // Update the new interval (if not subscribed it will only be stored pending; if subscribed it will be pushed down to Service A)
+        dbusClient_->SetRefreshInterval(newSettings.refreshIntervalMs);
         if (dbusClient_->isSubscribed()) {
-            dbusClient_->refreshNow(); // Refresh data immediately for one cycle
+            dbusClient_->refreshNow(); // Refresh the UI immediately for one round
         }
     }
 }

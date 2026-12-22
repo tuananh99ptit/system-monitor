@@ -1,15 +1,15 @@
 #pragma once
 
-#include "process_table_widget.h" // Giữ nguyên struct ProcessInfo cho slot updateProcesses()
+#include "process_table_widget.h" // Keep the ProcessInfo struct for the updateProcesses() slot
 #include <QMainWindow>
 #include <QString>
 
-// Khai báo trước các lớp thành phần để giảm phụ thuộc chéo giữa các header
+// Forward declarations of component classes to reduce cross-dependencies between headers
 struct AppSettings;
 class DashboardWidget;
 class ProcessTableWidget;
 class TopToolbar;
-class DBusSignalClient; // [Mới ở Task 5] Lớp nhận D-Bus Signals (Event-Driven) thay cho DBusPollingClient
+class DBusMonitorClient; // [CHANGE - Task 7 Hybrid] Replace DBusSignalClient with DBusMonitorClient (Push + Async Pull)
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -19,7 +19,7 @@ public:
     ~MainWindow() override;
 
 public slots:
-    // Slot nhận danh sách tiến trình từ DBusSignalClient và đẩy xuống ProcessTableWidget
+    // Slot that receives the process list from DBusMonitorClient and pushes it down to ProcessTableWidget
     void updateProcesses(const std::vector<ProcessInfo>& processes);
 
 private slots:
@@ -33,5 +33,5 @@ private:
     TopToolbar* toolbar_ = nullptr;
     DashboardWidget* dashboard_ = nullptr;
     ProcessTableWidget* processTable_ = nullptr;
-    DBusSignalClient* dbusClient_ = nullptr; // Điều phối nhận D-Bus Signals trên GUI Event Loop
+    DBusMonitorClient* dbusClient_ = nullptr; // [CHANGE - Task 7 Hybrid] Coordinates the Hybrid D-Bus on the GUI Event Loop
 };
