@@ -28,6 +28,9 @@ private slots:
     void onRefreshClicked();
     void onOpenSettings();
     void onSettingsApplied(const AppSettings& newSettings);
+    // [NEW - Phase 7 Task 3] Slot that receives the pageTitleChanged signal from BrowserWidget
+    // whenever the web page's <title> changes, to update the "Browser" tab label.
+    void onBrowserTitleChanged(const QString& title);
 
 private:
     void applyTheme(const QString& theme);

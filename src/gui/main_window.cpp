@@ -31,8 +31,8 @@ MainWindow::MainWindow(QWidget* parent)
     // [NEW - Phase 7 Task 2] Create QTabWidget as the central widget holding 2 tabs
     tabWidget_ = new QTabWidget(this);
 
-    // [CHANGE - Phase 7 Task 2] Renamed centralContainer/mainLayout -> monitorTab/monitorLayout
-    // to group the entire old System Monitor UI into the 1st tab
+    // [CHANGE - Phase 7 Task 2] Group the entire System Monitor UI into the 1st tab
+    // Passing monitorTab to QVBoxLayout automatically installs the layout on monitorTab
     auto* monitorTab = new QWidget(tabWidget_);
     auto* monitorLayout = new QVBoxLayout(monitorTab);
 
@@ -43,33 +43,32 @@ MainWindow::MainWindow(QWidget* parent)
     monitorLayout->addWidget(toolbar_, 0);
     monitorLayout->addWidget(dashboard_, 0);
     monitorLayout->addWidget(processTable_, 1);
-    monitorTab->setLayout(monitorLayout);
 
-    // [NEW - Phase 7 Task 2] Add Tab 1: System Monitor (keeps all Phase 5–6 features intact)
+    // [NEW - Phase 7 Task 2] Add Tab 1: System Monitor (keeps all Phase 5-6 features intact)
     tabWidget_->addTab(monitorTab, QStringLiteral("System Monitor"));
 
-    // [NEW - Phase 7 Task 2] Add Tab 2: Browser (embeds BrowserWidget from Task 1)
+    // [NEW - Phase 7 Task 2] Add Tab 2: Browser (embeds BrowserWidget)
     browserWidget_ = new BrowserWidget(tabWidget_);
     tabWidget_->addTab(browserWidget_, QStringLiteral("Browser"));
 
-    // [CHANGE - Phase 7 Task 2] Set tabWidget_ as the central widget instead of centralContainer
+    // [NEW - Phase 7 Task 3] Sync web page <title> changes to the Browser tab label and tooltip
+    connect(browserWidget_, &BrowserWidget::pageTitleChanged,
+            this, &MainWindow::onBrowserTitleChanged);
+
+    // [CHANGE - Phase 7 Task 2] Set tabWidget_ as the central widget
     setCentralWidget(tabWidget_);
 
     // [CHANGE - Task 7 Hybrid] Initialize DBusMonitorClient directly on the GUI thread
-    // (parent = this automatically frees memory)
     dbusClient_ = new DBusMonitorClient(this);
 
-    // [CHANGE - Task 7 Hybrid] Store the initial interval FIRST
-    // (don't send D-Bus yet to avoid auto-starting the service when autoConnect=false)
+    // Store the initial interval FIRST (avoid auto-starting the service when autoConnect=false)
     dbusClient_->setInitialInterval(initialSettings.refreshIntervalMs);
 
-    // Connection 1: Receive overview data from SystemInfoUpdated signal
-    // (or GetSystemInfo on open/Refresh)
+    // Connection 1: Overview data from SystemInfoUpdated signal (or GetSystemInfo on open/Refresh)
     connect(dbusClient_, &DBusMonitorClient::systemInfoReceived,
             dashboard_, &DashboardWidget::updateStatus);
 
-    // Connection 2: Receive process list from async RPC GetProcessList()
-    // (Periodic pull >= 2000ms or Refresh)
+    // Connection 2: Process list from async RPC GetProcessList() (periodic pull >= 2000ms or Refresh)
     connect(dbusClient_, &DBusMonitorClient::processListReceived,
             this, &MainWindow::updateProcesses);
 
@@ -78,12 +77,11 @@ MainWindow::MainWindow(QWidget* parent)
         qWarning() << "[DBusMonitorClient]" << err;
     });
 
-    // Connect the 2 buttons on the toolbar
+    // Connect the 2 toolbar buttons
     connect(toolbar_, &TopToolbar::refreshClicked, this, &MainWindow::onRefreshClicked);
     connect(toolbar_, &TopToolbar::settingsClicked, this, &MainWindow::onOpenSettings);
 
-    // If autoConnect is enabled: subscribe() will listen to SystemInfoUpdated, start the table pull timer,
-    // send the interval from QSettings to Service A (triggers D-Bus Activation) and call refreshNow().
+    // Start Hybrid D-Bus immediately when autoConnect is enabled
     if (initialSettings.autoConnect) {
         dbusClient_->subscribe();
     } else {
@@ -110,13 +108,11 @@ void MainWindow::onRefreshClicked() {
         return;
     }
 
-    // If autoConnect was previously disabled so not subscribed -> activate Hybrid mode right now
     if (!dbusClient_->isSubscribed()) {
         dbusClient_->subscribe();
         return;
     }
 
-    // If already subscribed -> immediately pull one round of both SystemInfo and ProcessList without waiting for the timer
     dbusClient_->refreshNow();
 }
 
@@ -130,20 +126,49 @@ void MainWindow::onOpenSettings() {
 }
 
 void MainWindow::onSettingsApplied(const AppSettings& newSettings) {
-    applyTheme(newSettings.theme); // Update Light/Dark theme
+    applyTheme(newSettings.theme);
 
     qInfo() << "[MainWindow] Settings saved -> Refresh interval:" << newSettings.refreshIntervalMs << "ms";
 
     if (dbusClient_) {
-        // Update the new interval (if not subscribed it will only be stored pending; if subscribed it will be pushed down to Service A)
         dbusClient_->SetRefreshInterval(newSettings.refreshIntervalMs);
         if (dbusClient_->isSubscribed()) {
-            dbusClient_->refreshNow(); // Refresh the UI immediately for one round
+            dbusClient_->refreshNow();
         }
     }
 }
 
+// [NEW - Phase 7 Task 3] Update the Browser tab label and tooltip from the page title
+void MainWindow::onBrowserTitleChanged(const QString& title) {
+    if (!tabWidget_ || !browserWidget_) {
+        return;
+    }
+
+    const int tabIndex = tabWidget_->indexOf(browserWidget_);
+    if (tabIndex == -1) {
+        return;
+    }
+
+    const QString cleanTitle = title.trimmed();
+    if (cleanTitle.isEmpty()) {
+        tabWidget_->setTabText(tabIndex, QStringLiteral("Browser"));
+        tabWidget_->setTabToolTip(tabIndex, QString());
+        return;
+    }
+
+    // Truncate to 20 chars before escaping '&' so "&&" is never split in half
+    QString tabLabel = (cleanTitle.length() > 20)
+        ? cleanTitle.left(20) + QStringLiteral("...")
+        : cleanTitle;
+    // Escape '&' so QTabBar does not interpret it as a keyboard mnemonic shortcut
+    tabLabel.replace(QLatin1Char('&'), QStringLiteral("&&"));
+
+    tabWidget_->setTabText(tabIndex, tabLabel);
+    tabWidget_->setTabToolTip(tabIndex, cleanTitle);
+}
+
 void MainWindow::applyTheme(const QString& theme) {
+    // Includes Task 2 tab bar styles and Task 3 disabled button, QLineEdit, and QProgressBar styles
     if (theme == QStringLiteral("light")) {
         setStyleSheet(QStringLiteral(
             "QMainWindow, QWidget { background-color: #f4f6f9; color: #1f242d; }"
@@ -153,11 +178,14 @@ void MainWindow::applyTheme(const QString& theme) {
             "QListWidget::item, QListView::item { background-color: #ffffff; color: #1f242d; padding: 4px 8px; }"
             "QListWidget::item:hover, QListView::item:hover { background-color: #eef2f6; color: #1f242d; }"
             "QListWidget::item:selected, QListView::item:selected { background-color: #2563eb; color: #ffffff; }"
-            // [NEW - Phase 7 Task 2] Style for the tab bar in Light mode
             "QTabWidget::pane { border: 1px solid #c5cdd8; top: -1px; background-color: #f4f6f9; }"
             "QTabBar::tab { background-color: #e6ebf2; color: #475569; border: 1px solid #c5cdd8; padding: 6px 16px; margin-right: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
             "QTabBar::tab:hover { background-color: #eef2f6; color: #1f242d; }"
             "QTabBar::tab:selected { background-color: #f4f6f9; color: #1f242d; border-bottom-color: #f4f6f9; border-top: 2px solid #2563eb; }"
+            "QPushButton:disabled { color: #9aa4b2; background-color: #eef2f6; border-color: #dce2ea; }"
+            "QLineEdit { background-color: #ffffff; color: #1f242d; border: 1px solid #c5cdd8; border-radius: 4px; padding: 4px 8px; }"
+            "QProgressBar { border: none; background-color: transparent; }"
+            "QProgressBar::chunk { background-color: #2563eb; }"
         ));
     } else {
         setStyleSheet(QStringLiteral(
@@ -168,11 +196,14 @@ void MainWindow::applyTheme(const QString& theme) {
             "QListWidget::item, QListView::item { background-color: #232832; color: #e4e8f0; padding: 4px 8px; }"
             "QListWidget::item:hover, QListView::item:hover { background-color: #2c3340; color: #ffffff; }"
             "QListWidget::item:selected, QListView::item:selected { background-color: #2563eb; color: #ffffff; }"
-            // [NEW - Phase 7 Task 2] Style for the tab bar in Dark mode
             "QTabWidget::pane { border: 1px solid #383f4d; top: -1px; background-color: #1e222a; }"
             "QTabBar::tab { background-color: #232832; color: #9aa4b2; border: 1px solid #383f4d; padding: 6px 16px; margin-right: 2px; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
             "QTabBar::tab:hover { background-color: #2c3340; color: #e4e8f0; }"
             "QTabBar::tab:selected { background-color: #1e222a; color: #ffffff; border-bottom-color: #1e222a; border-top: 2px solid #2563eb; }"
+            "QPushButton:disabled { color: #5c6574; background-color: #232832; border-color: #303744; }"
+            "QLineEdit { background-color: #161920; color: #e4e8f0; border: 1px solid #3f4756; border-radius: 4px; padding: 4px 8px; }"
+            "QProgressBar { border: none; background-color: transparent; }"
+            "QProgressBar::chunk { background-color: #3b82f6; }"
         ));
     }
 }
