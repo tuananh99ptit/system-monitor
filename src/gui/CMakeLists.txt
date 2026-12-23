@@ -41,6 +41,8 @@ add_library(gui_lib STATIC
     settings_dialog.cpp
     browser_widget.h              # [New - Phase 7 Task 1] Minimal browser frame
     browser_widget.cpp            # [New - Phase 7 Task 1] QWebEngineView implementation
+    browser_storage.h             # [New - Phase 7 Task 4] Declaration of the JSON + QSettings storage class
+    browser_storage.cpp           # [New - Phase 7 Task 4] Atomic QSaveFile write implementation
 )
 
 # Declare the include directories for gui_lib and targets linking to it

@@ -65,6 +65,18 @@ target_link_libraries(test_shutdown PRIVATE signal_lib)
 add_executable(test_protocol tests/test_protocol.cpp)
 target_link_libraries(test_protocol PRIVATE ipc_lib)
 
+# [Mới - Phase 7 Task 4] Unit test cho BrowserStorage (lưu JSON + QSettings)
+add_executable(test_browser_storage
+    tests/test_browser_storage.cpp
+    src/gui/browser_storage.cpp
+)
+# Để test_browser_storage.cpp tìm được #include "browser_storage.h"
+target_include_directories(test_browser_storage PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/gui
+)
+# Chỉ link Qt6::Core cho nhẹ và build nhanh (không kéo theo WebEngine/Chromium/DBus)
+target_link_libraries(test_browser_storage PRIVATE Qt6::Core)
+
 install(TARGETS monitor_gui
 RUNTIME DESTINATION bin
 )
