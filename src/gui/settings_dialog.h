@@ -1,75 +1,43 @@
-#pragma once // Ensures the header file is included only once per translation unit
+#pragma once
 
-#include <QDialog>   // Base class for modal/modeless dialogs in Qt
-#include <QMetaType> // Supports registering custom data types for Qt's meta-object system
-#include <QString>   // Standard Qt string type
+#include <QDialog>
+#include <QString>
 
-// Forward declarations of widgets to reduce header dependencies
+// Forward-declare the Settings dialog controls to reduce compile time.
 class QCheckBox;
 class QComboBox;
 class QLineEdit;
-class QPushButton;
 class QSpinBox;
 
-// Data structure encapsulating all application configuration parameters
+// Structure holding all application settings read/written via QSettings.
 struct AppSettings {
-    // Data refresh interval (default 1000 ms)
-    int refreshIntervalMs = 1000;
-
-    // Color theme ("dark" or "light")
-    QString theme = QStringLiteral("dark");
-
-    // Unix Domain Socket path
-    QString socketPath = QStringLiteral("/tmp/system_monitor.sock");
-
-    // Automatically connect to the service when the app starts
-    bool autoConnect = true;
+    int refreshIntervalMs = 2000;                      // Data refresh interval (ms)
+    QString theme = QStringLiteral("dark");            // "dark" or "light" theme
+    bool autoConnect = true;                           // Auto-connect Hybrid D-Bus when the app starts
+    QString homeUrl = QStringLiteral("https://example.com/"); // [NEW - Task 5] Browser tab home page
 };
 
-// Registers AppSettings with QMetaType so it can be passed through Signal/Slot (including QueuedConnection)
-Q_DECLARE_METATYPE(AppSettings)
-
-// User configuration dialog using QSettings for persistent storage
 class SettingsDialog : public QDialog {
-    Q_OBJECT // Enables Qt's Signal/Slot mechanism (no semicolon after this macro)
+    Q_OBJECT
 
 public:
-    // Initializes the Settings dialog with an optional parent widget
     explicit SettingsDialog(QWidget* parent = nullptr);
+    ~SettingsDialog() override = default;
 
-    // Static utility function to quickly read the current configuration from QSettings anywhere (e.g., MainWindow)
+    // Static read/write config functions shared by MainWindow and SettingsDialog.
     static AppSettings loadFromStorage();
+    static void saveToStorage(const AppSettings& settings);
 
 signals:
-    // Emits a signal with the new configuration set whenever the user successfully clicks Save
+    // Emitted to MainWindow as soon as the user clicks Save.
     void settingsApplied(const AppSettings& newSettings);
 
 private slots:
-    // Handles the event when the user clicks the Save button: saves to QSettings and emits the signal
     void onSaveClicked();
 
 private:
-    // Builds the form UI layout and the Save / Cancel buttons
-    void setupUi();
-
-    // Loads values from QSettings and displays them on the dialog controls
-    void loadSettingsToUi();
-
-    // Numeric input for selecting the refresh interval (ms)
-    QSpinBox* refreshSpinBox_ = nullptr;
-
-    // Selection box for the theme (Dark / Light)
-    QComboBox* themeComboBox_ = nullptr;
-
-    // Input field for the Unix Socket file path
-    QLineEdit* socketPathEdit_ = nullptr;
-
-    // Checkbox to enable/disable automatic connection
-    QCheckBox* autoConnectCheckBox_ = nullptr;
-
-    // Button to save the configuration
-    QPushButton* saveButton_ = nullptr;
-
-    // Button to cancel the changes
-    QPushButton* cancelButton_ = nullptr;
+    QSpinBox* refreshIntervalSpin_ = nullptr; // Refresh interval selector (500–10000 ms)
+    QComboBox* themeCombo_ = nullptr;         // Dark / Light theme dropdown
+    QCheckBox* autoConnectCheck_ = nullptr;   // Toggle for auto-connecting D-Bus on startup
+    QLineEdit* homeUrlEdit_ = nullptr;        // [NEW - Task 5] Home URL input for the Browser tab
 };

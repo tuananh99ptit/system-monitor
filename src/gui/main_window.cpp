@@ -24,15 +24,14 @@ MainWindow::MainWindow(QWidget* parent)
     // Read user settings saved in QSettings
     const AppSettings initialSettings = SettingsDialog::loadFromStorage();
 
-    resize(1000, 700); // [CHANGE - Phase 7 Task 2] Widened from 800x600 so the Browser tab displays more comfortably
+    resize(1000, 700); // Widened from 800x600 so the Browser tab displays comfortably
     setWindowTitle("System Monitor");
     applyTheme(initialSettings.theme);
 
-    // [NEW - Phase 7 Task 2] Create QTabWidget as the central widget holding 2 tabs
+    // Create QTabWidget as the central widget holding 2 tabs
     tabWidget_ = new QTabWidget(this);
 
-    // [CHANGE - Phase 7 Task 2] Group the entire System Monitor UI into the 1st tab
-    // Passing monitorTab to QVBoxLayout automatically installs the layout on monitorTab
+    // Group the entire System Monitor UI into the 1st tab
     auto* monitorTab = new QWidget(tabWidget_);
     auto* monitorLayout = new QVBoxLayout(monitorTab);
 
@@ -44,44 +43,37 @@ MainWindow::MainWindow(QWidget* parent)
     monitorLayout->addWidget(dashboard_, 0);
     monitorLayout->addWidget(processTable_, 1);
 
-    // [NEW - Phase 7 Task 2] Add Tab 1: System Monitor (keeps all Phase 5-6 features intact)
     tabWidget_->addTab(monitorTab, QStringLiteral("System Monitor"));
 
-    // [NEW - Phase 7 Task 2] Add Tab 2: Browser (embeds BrowserWidget)
+    // Embed BrowserWidget as Tab 2 (automatically loads homeUrl from QSettings)
     browserWidget_ = new BrowserWidget(tabWidget_);
     tabWidget_->addTab(browserWidget_, QStringLiteral("Browser"));
 
-    // [NEW - Phase 7 Task 3] Sync web page <title> changes to the Browser tab label and tooltip
+    // Sync web page <title> changes to the Browser tab label and tooltip
     connect(browserWidget_, &BrowserWidget::pageTitleChanged,
             this, &MainWindow::onBrowserTitleChanged);
 
-    // [CHANGE - Phase 7 Task 2] Set tabWidget_ as the central widget
     setCentralWidget(tabWidget_);
 
-    // [CHANGE - Task 7 Hybrid] Initialize DBusMonitorClient directly on the GUI thread
+    // Initialize DBusMonitorClient directly on the GUI thread
     dbusClient_ = new DBusMonitorClient(this);
 
-    // Store the initial interval FIRST (avoid auto-starting the service when autoConnect=false)
+    // Store initial interval BEFORE subscribe() to avoid auto-starting service when autoConnect=false
     dbusClient_->setInitialInterval(initialSettings.refreshIntervalMs);
 
-    // Connection 1: Overview data from SystemInfoUpdated signal (or GetSystemInfo on open/Refresh)
     connect(dbusClient_, &DBusMonitorClient::systemInfoReceived,
             dashboard_, &DashboardWidget::updateStatus);
 
-    // Connection 2: Process list from async RPC GetProcessList() (periodic pull >= 2000ms or Refresh)
     connect(dbusClient_, &DBusMonitorClient::processListReceived,
             this, &MainWindow::updateProcesses);
 
-    // Connection 3: Connect warning BEFORE subscribe() to not miss startup errors
     connect(dbusClient_, &DBusMonitorClient::errorOccurred, this, [](const QString& err) {
         qWarning() << "[DBusMonitorClient]" << err;
     });
 
-    // Connect the 2 toolbar buttons
     connect(toolbar_, &TopToolbar::refreshClicked, this, &MainWindow::onRefreshClicked);
     connect(toolbar_, &TopToolbar::settingsClicked, this, &MainWindow::onOpenSettings);
 
-    // Start Hybrid D-Bus immediately when autoConnect is enabled
     if (initialSettings.autoConnect) {
         dbusClient_->subscribe();
     } else {
@@ -128,6 +120,12 @@ void MainWindow::onOpenSettings() {
 void MainWindow::onSettingsApplied(const AppSettings& newSettings) {
     applyTheme(newSettings.theme);
 
+    // [NEW - Phase 7 Task 5] Hot-update the Home URL for the Browser tab right after saving Settings
+    // so pressing Home navigates to the new page without restarting the application.
+    if (browserWidget_) {
+        browserWidget_->setHomeUrl(newSettings.homeUrl);
+    }
+
     qInfo() << "[MainWindow] Settings saved -> Refresh interval:" << newSettings.refreshIntervalMs << "ms";
 
     if (dbusClient_) {
@@ -138,7 +136,6 @@ void MainWindow::onSettingsApplied(const AppSettings& newSettings) {
     }
 }
 
-// [NEW - Phase 7 Task 3] Update the Browser tab label and tooltip from the page title
 void MainWindow::onBrowserTitleChanged(const QString& title) {
     if (!tabWidget_ || !browserWidget_) {
         return;
@@ -156,11 +153,10 @@ void MainWindow::onBrowserTitleChanged(const QString& title) {
         return;
     }
 
-    // Truncate to 20 chars before escaping '&' so "&&" is never split in half
+    // Trim first before escaping '&' -> '&&' to avoid splitting the "&&" sequence
     QString tabLabel = (cleanTitle.length() > 20)
         ? cleanTitle.left(20) + QStringLiteral("...")
         : cleanTitle;
-    // Escape '&' so QTabBar does not interpret it as a keyboard mnemonic shortcut
     tabLabel.replace(QLatin1Char('&'), QStringLiteral("&&"));
 
     tabWidget_->setTabText(tabIndex, tabLabel);
@@ -168,7 +164,6 @@ void MainWindow::onBrowserTitleChanged(const QString& title) {
 }
 
 void MainWindow::applyTheme(const QString& theme) {
-    // Includes Task 2 tab bar styles and Task 3 disabled button, QLineEdit, and QProgressBar styles
     if (theme == QStringLiteral("light")) {
         setStyleSheet(QStringLiteral(
             "QMainWindow, QWidget { background-color: #f4f6f9; color: #1f242d; }"
